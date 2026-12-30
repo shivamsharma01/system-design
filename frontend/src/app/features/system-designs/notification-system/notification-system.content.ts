@@ -46,7 +46,8 @@ const content: DesignContent = {
         },
         {
           type: 'table',
-          caption: 'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
+          caption:
+            'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
           headers: ['Question', 'Why it matters / sample assumption'],
           rows: [
             [
@@ -775,7 +776,7 @@ dedupe: { store: redis, ttl: 24h }`,
             {
               question: 'What database would you choose for notification records and why?',
               answer:
-                'A wide-column, append-heavy store like **Cassandra**: the workload is high-volume writes keyed by notification id, rarely updated except a status transition, and naturally TTL-able. A relational DB would work at moderate scale but needs sharding middleware to match Cassandra\'s native horizontal write scalability at billions of rows/day. Preferences, which are read far more than written and need strong consistency for opt-out, stay on a relational/document store instead.',
+                "A wide-column, append-heavy store like **Cassandra**: the workload is high-volume writes keyed by notification id, rarely updated except a status transition, and naturally TTL-able. A relational DB would work at moderate scale but needs sharding middleware to match Cassandra's native horizontal write scalability at billions of rows/day. Preferences, which are read far more than written and need strong consistency for opt-out, stay on a relational/document store instead.",
             },
             {
               question: 'How do you scale to a 10× traffic spike (e.g. Black Friday)?',

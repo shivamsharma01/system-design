@@ -45,7 +45,8 @@ const content: DesignContent = {
         },
         {
           type: 'table',
-          caption: 'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
+          caption:
+            'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
           headers: ['Question', 'Why it matters / sample assumption'],
           rows: [
             [
@@ -838,22 +839,26 @@ healthCheck:
                 'Aggressive **CDN caching** with immutable, content-hashed URLs (95%+ hit ratio), responsive sizes + modern formats (WebP/AVIF), and tiered storage that moves cold media to cheaper classes. Origin is only touched on a cache miss.',
             },
             {
-              question: 'Why separate the media plane from the metadata/feed plane instead of one unified service?',
+              question:
+                'Why separate the media plane from the metadata/feed plane instead of one unified service?',
               answer:
                 'They have opposite scaling profiles: media is huge, immutable, write-once/read-many bytes best served by object storage + CDN; metadata/feed is tiny, mutable, relational-ish records best served by databases and caches. Coupling them would force one system to compromise — e.g. a database trying to stream gigabytes, or a CDN trying to do transactional writes. Separating lets each scale on its own axis.',
             },
             {
-              question: 'How do you prevent duplicate uploads of the same photo from wasting storage?',
+              question:
+                'How do you prevent duplicate uploads of the same photo from wasting storage?',
               answer:
                 "Hash the uploaded blob's content and check a content-hash index before storing a new copy; if a match exists, reference the existing blob (dedup by content, not by user intent). This is an optimization, not a requirement — call it out as a nice-to-have if storage cost is raised as a concern.",
             },
             {
-              question: 'What happens if a follow happens right as someone is fanning out a new post?',
+              question:
+                'What happens if a follow happens right as someone is fanning out a new post?',
               answer:
                 'Fan-out uses a **snapshot** of the follower list taken when the event is processed; a follow that lands a moment later is not retroactively applied to that one post. This is an accepted, brief inconsistency — the next post correctly reflects the updated graph. Perfect correctness here is not worth the coordination cost.',
             },
             {
-              question: 'How would you extend this design to support Reels (short video) alongside photos?',
+              question:
+                'How would you extend this design to support Reels (short video) alongside photos?',
               answer:
                 'Route video uploads through a transcoding pipeline analogous to the YouTube design (chunk, encode into an ABR ladder, package for adaptive streaming) instead of simple image resizing. The feed/metadata plane is largely unchanged — a post just carries a `mediaType` and points at either an image variant set or a video manifest.',
             },

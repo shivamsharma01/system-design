@@ -64,10 +64,16 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['Public REST APIs', 'Stripe-style 100 req/s per key; 429 with rate-limit headers'],
-            ['E-commerce partner APIs', 'Per-merchant catalog sync quota; premium tier doubles bucket'],
+            [
+              'E-commerce partner APIs',
+              'Per-merchant catalog sync quota; premium tier doubles bucket',
+            ],
             ['CDN edge', 'Cloudflare rate rules block scraping before origin load'],
             ['Food delivery maps API', 'Per-restaurant geocode quota to control Google Maps spend'],
-            ['Redis-backed limiter', 'Cluster-wide token bucket in Redis for horizontally scaled APIs'],
+            [
+              'Redis-backed limiter',
+              'Cluster-wide token bucket in Redis for horizontally scaled APIs',
+            ],
             ['AI inference gateway', 'Tokens-per-minute per customer on expensive model routes'],
           ],
         },

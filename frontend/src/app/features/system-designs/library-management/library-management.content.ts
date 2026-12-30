@@ -28,10 +28,22 @@ const content: DesignContent = {
           caption: 'System at a glance.',
           headers: ['Piece', 'Role'],
           rows: [
-            ['`Book`', 'Catalog metadata: title, authors, ISBN, subject — one row per distinct work'],
-            ['`BookItem`', 'One physical, barcoded copy of a `Book`; carries loan status and rack location'],
-            ['`Member` / `Librarian`', 'Account holders — members borrow, librarians manage catalog and check-in/out'],
-            ['`Loan`', 'A record of a `BookItem` borrowed by a `Member`, with due date and return date'],
+            [
+              '`Book`',
+              'Catalog metadata: title, authors, ISBN, subject — one row per distinct work',
+            ],
+            [
+              '`BookItem`',
+              'One physical, barcoded copy of a `Book`; carries loan status and rack location',
+            ],
+            [
+              '`Member` / `Librarian`',
+              'Account holders — members borrow, librarians manage catalog and check-in/out',
+            ],
+            [
+              '`Loan`',
+              'A record of a `BookItem` borrowed by a `Member`, with due date and return date',
+            ],
             ['`Reservation`', 'A hold placed by a `Member` on a currently-unavailable `Book`'],
             ['`FineCalculator`', 'Strategy that computes the overdue fine for a `Loan`'],
             ['`Catalog`', 'Search index over `Book`s by title/author/subject/ISBN'],
@@ -48,29 +60,36 @@ const content: DesignContent = {
           title: 'Questions to ask the interviewer',
           items: [
             {
-              question: 'Are we modelling a single branch, or a multi-branch library network with inter-branch transfers?',
+              question:
+                'Are we modelling a single branch, or a multi-branch library network with inter-branch transfers?',
               answer:
                 'Start with a **single branch**. Mention that `BookItem` could carry a `branchId` and a `TransferRequest` entity would extend the design for inter-branch loans — but keep that out of the core model.',
             },
             {
-              question: 'How many copies of a book can be reserved at once, and how is the queue ordered?',
-              answer: 'Any number of members can reserve a `Book`; reservations are served **FIFO** — first to reserve is first offered the next returned copy.',
+              question:
+                'How many copies of a book can be reserved at once, and how is the queue ordered?',
+              answer:
+                'Any number of members can reserve a `Book`; reservations are served **FIFO** — first to reserve is first offered the next returned copy.',
             },
             {
               question: 'What happens if a member does not pick up a reserved book in time?',
-              answer: 'The reservation expires after a hold window (e.g. 3 days) and the copy is offered to the next member in the queue.',
+              answer:
+                'The reservation expires after a hold window (e.g. 3 days) and the copy is offered to the next member in the queue.',
             },
             {
               question: 'Is there a limit on how many books a member can borrow simultaneously?',
-              answer: 'Yes — a per-member-type cap (e.g. 5 for regular members, 10 for faculty) enforced at checkout time.',
+              answer:
+                'Yes — a per-member-type cap (e.g. 5 for regular members, 10 for faculty) enforced at checkout time.',
             },
             {
               question: 'How are fines calculated — flat rate, per day, capped?',
-              answer: 'Per-day-overdue with a cap at the item\'s replacement cost; different member/book types may have different rates, which is why fine calculation should be a swappable strategy.',
+              answer:
+                "Per-day-overdue with a cap at the item's replacement cost; different member/book types may have different rates, which is why fine calculation should be a swappable strategy.",
             },
             {
               question: 'Do lost/damaged books need to be modelled?',
-              answer: 'Yes at a basic level: a `BookItem` can move to a `LOST` status, which stops it from being loanable and can trigger a replacement-cost charge — we will note this as a status value, not build a full claims workflow.',
+              answer:
+                'Yes at a basic level: a `BookItem` can move to a `LOST` status, which stops it from being loanable and can trigger a replacement-cost charge — we will note this as a status value, not build a full claims workflow.',
             },
           ],
         },
@@ -89,11 +108,20 @@ const content: DesignContent = {
           headers: ['#', 'Requirement'],
           rows: [
             ['1', 'Search the catalog by title, author, subject, or ISBN.'],
-            ['2', 'Check out an **available** `BookItem` to a `Member`, creating a `Loan` with a due date.'],
+            [
+              '2',
+              'Check out an **available** `BookItem` to a `Member`, creating a `Loan` with a due date.',
+            ],
             ['3', 'Return a `BookItem`, closing the `Loan` and computing any overdue fine.'],
-            ['4', 'Reserve a `Book` that has no available copies; notify the member when one is returned.'],
+            [
+              '4',
+              'Reserve a `Book` that has no available copies; notify the member when one is returned.',
+            ],
             ['5', 'Enforce a max-books-borrowed cap per member type.'],
-            ['6', 'Librarians can add/remove `Book`s and `BookItem`s, and mark items lost/damaged.'],
+            [
+              '6',
+              'Librarians can add/remove `Book`s and `BookItem`s, and mark items lost/damaged.',
+            ],
             ['7', 'Members can view their current loans, due dates, and outstanding fines.'],
           ],
         },
@@ -105,10 +133,19 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['1', '**Extensibility**: new fine policies or member types should not require changing checkout/return code (OCP).'],
+            [
+              '1',
+              '**Extensibility**: new fine policies or member types should not require changing checkout/return code (OCP).',
+            ],
             ['2', '**Consistency**: a `BookItem` must never be loaned to two members at once.'],
-            ['3', '**Decoupled notifications**: the loan/return flow should not hardcode *how* members are notified (email/SMS/push).'],
-            ['4', '**Fast search**: catalog lookups by title/author/subject should not require scanning every book linearly in a real implementation (index by key).'],
+            [
+              '3',
+              '**Decoupled notifications**: the loan/return flow should not hardcode *how* members are notified (email/SMS/push).',
+            ],
+            [
+              '4',
+              '**Fast search**: catalog lookups by title/author/subject should not require scanning every book linearly in a real implementation (index by key).',
+            ],
           ],
         },
       ],
@@ -127,15 +164,33 @@ const content: DesignContent = {
           caption: 'Entities and their responsibilities.',
           headers: ['Entity', 'Responsibility'],
           rows: [
-            ['`Book`', 'ISBN, title, authors, subject, publication year — shared metadata across all copies'],
-            ['`BookItem`', 'Barcode, rack location, `BookItemStatus` (AVAILABLE/LOANED/RESERVED/LOST), reference to its `Book`'],
-            ['`Member`', 'Member id, contact info, `MemberType` (REGULAR/FACULTY), active loans, outstanding fines'],
+            [
+              '`Book`',
+              'ISBN, title, authors, subject, publication year — shared metadata across all copies',
+            ],
+            [
+              '`BookItem`',
+              'Barcode, rack location, `BookItemStatus` (AVAILABLE/LOANED/RESERVED/LOST), reference to its `Book`',
+            ],
+            [
+              '`Member`',
+              'Member id, contact info, `MemberType` (REGULAR/FACULTY), active loans, outstanding fines',
+            ],
             ['`Librarian`', 'Staff account with catalog-management privileges'],
-            ['`Loan`', 'BookItem, Member, checkout date, due date, return date (nullable), fine (nullable)'],
-            ['`Reservation`', 'Book, Member, reservation date, expiry, status (PENDING/FULFILLED/EXPIRED)'],
+            [
+              '`Loan`',
+              'BookItem, Member, checkout date, due date, return date (nullable), fine (nullable)',
+            ],
+            [
+              '`Reservation`',
+              'Book, Member, reservation date, expiry, status (PENDING/FULFILLED/EXPIRED)',
+            ],
             ['`FineCalculator`', 'Strategy interface: computes fine for a returned `Loan`'],
             ['`Catalog`', 'Indexes `Book`s by title/author/subject/ISBN for search'],
-            ['`NotificationService`', 'Observer subject that publishes book-availability events to interested members'],
+            [
+              '`NotificationService`',
+              'Observer subject that publishes book-availability events to interested members',
+            ],
           ],
         },
         {
@@ -266,7 +321,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Observer pattern: members subscribe to availability events for a book they reserved.',
+          caption:
+            'Observer pattern: members subscribe to availability events for a book they reserved.',
           definition: `classDiagram
   class NotificationService {
     <<subject>>
@@ -318,7 +374,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Return closes the loan, computes an overdue fine via the strategy, and triggers reservation fulfillment.',
+          caption:
+            'Return closes the loan, computes an overdue fine via the strategy, and triggers reservation fulfillment.',
           definition: `sequenceDiagram
   participant L as Librarian/Kiosk
   participant Svc as LibraryService
@@ -372,11 +429,31 @@ const content: DesignContent = {
           caption: 'Where each pattern earns its place.',
           headers: ['Pattern', 'Applied to', 'Why'],
           rows: [
-            ['Strategy', '`FineCalculator`', 'Fine policy (flat daily rate, tiered rate, member-type discounts) varies independently of the checkout/return flow — swap the implementation, not the caller.'],
-            ['Observer', '`NotificationService` + `BookAvailabilityObserver`', 'Members reserving a book should be notified when it becomes available without `LibraryService` knowing *how* (email vs SMS) or *who* is listening.'],
-            ['Singleton (optional)', '`Catalog`', 'A single in-memory search index is a reasonable Singleton candidate in a simple deployment — but prefer DI-managed single instance over a static `getInstance()` in real code.'],
-            ['Facade', '`LibraryService`', 'Presents one simple API (`checkout`, `returnBook`, `reserve`) over `Catalog`, `FineCalculator`, and `NotificationService`, hiding their coordination.'],
-            ['Factory Method', 'Creating the right `Loan`/`Reservation` with default due/expiry dates', 'Centralizes date-policy logic (loan period, hold window) in one place instead of scattering `+14 days` literals.'],
+            [
+              'Strategy',
+              '`FineCalculator`',
+              'Fine policy (flat daily rate, tiered rate, member-type discounts) varies independently of the checkout/return flow — swap the implementation, not the caller.',
+            ],
+            [
+              'Observer',
+              '`NotificationService` + `BookAvailabilityObserver`',
+              'Members reserving a book should be notified when it becomes available without `LibraryService` knowing *how* (email vs SMS) or *who* is listening.',
+            ],
+            [
+              'Singleton (optional)',
+              '`Catalog`',
+              'A single in-memory search index is a reasonable Singleton candidate in a simple deployment — but prefer DI-managed single instance over a static `getInstance()` in real code.',
+            ],
+            [
+              'Facade',
+              '`LibraryService`',
+              'Presents one simple API (`checkout`, `returnBook`, `reserve`) over `Catalog`, `FineCalculator`, and `NotificationService`, hiding their coordination.',
+            ],
+            [
+              'Factory Method',
+              'Creating the right `Loan`/`Reservation` with default due/expiry dates',
+              'Centralizes date-policy logic (loan period, hold window) in one place instead of scattering `+14 days` literals.',
+            ],
           ],
         },
         {
@@ -580,11 +657,26 @@ public class MemberEmailObserver implements BookAvailabilityObserver {
           type: 'table',
           headers: ['Extension', 'Design change'],
           rows: [
-            ['Multi-branch library', 'Add `branchId` on `BookItem`; `Catalog` search becomes branch-aware or global with a "request transfer" flow.'],
-            ['E-books / digital copies', 'Introduce `DigitalBookItem` with concurrent-license count instead of a single physical copy — same `Loan` model, different availability check.'],
-            ['Waitlist fairness / expiry', 'A scheduled job scans `Reservation`s past `expiresAt`, marks them `EXPIRED`, and offers the item to the next member in the FIFO queue.'],
-            ['Different member tiers', 'Borrow cap and loan duration become part of a `MembershipPolicy` looked up by `MemberType` — another Strategy-shaped extension point.'],
-            ['Self-checkout kiosks / RFID', '`BookItem.checkout()`/`returnItem()` stay the same; only the caller (kiosk vs librarian desk) changes, since the domain logic is UI-agnostic.'],
+            [
+              'Multi-branch library',
+              'Add `branchId` on `BookItem`; `Catalog` search becomes branch-aware or global with a "request transfer" flow.',
+            ],
+            [
+              'E-books / digital copies',
+              'Introduce `DigitalBookItem` with concurrent-license count instead of a single physical copy — same `Loan` model, different availability check.',
+            ],
+            [
+              'Waitlist fairness / expiry',
+              'A scheduled job scans `Reservation`s past `expiresAt`, marks them `EXPIRED`, and offers the item to the next member in the FIFO queue.',
+            ],
+            [
+              'Different member tiers',
+              'Borrow cap and loan duration become part of a `MembershipPolicy` looked up by `MemberType` — another Strategy-shaped extension point.',
+            ],
+            [
+              'Self-checkout kiosks / RFID',
+              '`BookItem.checkout()`/`returnItem()` stay the same; only the caller (kiosk vs librarian desk) changes, since the domain logic is UI-agnostic.',
+            ],
           ],
         },
         {
@@ -620,10 +712,11 @@ public class MemberEmailObserver implements BookAvailabilityObserver {
             {
               question: 'Walk through what happens when a reserved book is returned.',
               answer:
-                'On return, `LibraryService` checks the reservation queue for that ISBN. If non-empty, the `BookItem` status becomes `RESERVED` (not `AVAILABLE`) and `NotificationService.notifyAvailable()` pushes an event to the first waiting member\'s observer — they get a fixed window to pick it up before it is offered to the next person.',
+                "On return, `LibraryService` checks the reservation queue for that ISBN. If non-empty, the `BookItem` status becomes `RESERVED` (not `AVAILABLE`) and `NotificationService.notifyAvailable()` pushes an event to the first waiting member's observer — they get a fixed window to pick it up before it is offered to the next person.",
             },
             {
-              question: 'Why Observer for notifications instead of the return flow calling the member directly?',
+              question:
+                'Why Observer for notifications instead of the return flow calling the member directly?',
               answer:
                 '`LibraryService` should not know or care whether notification happens via email, SMS, or push. Observer decouples "an event happened" from "who reacts to it and how" — new notification channels are new `BookAvailabilityObserver` implementations, zero changes to `LibraryService`.',
             },
@@ -643,7 +736,8 @@ public class MemberEmailObserver implements BookAvailabilityObserver {
                 '`Member.canBorrow()` checks `activeLoans.size() < policy.maxBooks(memberType)` before `LibraryService.checkout()` proceeds — a guard clause at the entry point, keeping the cap logic in one place (`MembershipPolicy`) rather than duplicated across call sites.',
             },
             {
-              question: 'How would you extend this design for e-books with limited concurrent licenses?',
+              question:
+                'How would you extend this design for e-books with limited concurrent licenses?',
               answer:
                 'Model a `DigitalBookItem` (or a `licenseCount` on `Book`) where "availability" means `activeDigitalLoans < licenseCount` instead of a single physical status flag — the `Loan`, `Reservation`, and notification flows are reused unchanged; only the availability check differs.',
             },

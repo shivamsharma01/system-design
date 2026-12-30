@@ -64,12 +64,21 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce flash sale', 'Checkout API throttles when order DB connection pool is exhausted'],
+            [
+              'E-commerce flash sale',
+              'Checkout API throttles when order DB connection pool is exhausted',
+            ],
             ['Public APIs', 'Return 503 when origin overload; CDN serves stale product catalog'],
-            ['Food delivery peak dinner', 'Dispatch service sheds low-priority ETA recalculations first'],
+            [
+              'Food delivery peak dinner',
+              'Dispatch service sheds low-priority ETA recalculations first',
+            ],
             ['Search autocomplete', 'Drop suggest requests under load; keep core search path'],
             ['Redis-backed session store', 'App throttles writes when Redis latency exceeds SLO'],
-            ['Service mesh', 'Envoy adaptive concurrency reduces accepted connections on latency rise'],
+            [
+              'Service mesh',
+              'Envoy adaptive concurrency reduces accepted connections on latency rise',
+            ],
           ],
         },
       ],

@@ -25,7 +25,10 @@ const content: DesignContent = {
           headers: ['Approach', 'When'],
           rows: [
             ['Synchronous API', 'Need fresh data for a single request (GET customer by id)'],
-            ['Event replication', 'Denormalized read models — order service stores customer snapshot'],
+            [
+              'Event replication',
+              'Denormalized read models — order service stores customer snapshot',
+            ],
             ['Saga / choreography', 'Cross-service transactions without shared DB'],
             ['API composition', 'BFF aggregates multiple service calls for the UI'],
           ],
@@ -76,12 +79,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Order DB stores line items; inventory DB separate — reserve stock via inventory API'],
-            ['Food delivery', 'Rider location in Redis (dispatch); restaurant menu in Postgres (catalog) — no shared tables'],
-            ['Payments', 'Ledger DB owned by payments team; merchant config in separate merchant service DB'],
-            ['Netflix-style microservices', 'Each bounded context (billing, entitlement, viewing) has dedicated Cassandra/EV cache stores'],
-            ['Legacy modernization', 'Strangler extracts catalog to new Postgres; monolith DB shrinks as services claim tables'],
-            ['Polyglot persistence', 'Order service uses Postgres; recommendation service uses MongoDB — chosen per access pattern'],
+            [
+              'E-commerce checkout',
+              'Order DB stores line items; inventory DB separate — reserve stock via inventory API',
+            ],
+            [
+              'Food delivery',
+              'Rider location in Redis (dispatch); restaurant menu in Postgres (catalog) — no shared tables',
+            ],
+            [
+              'Payments',
+              'Ledger DB owned by payments team; merchant config in separate merchant service DB',
+            ],
+            [
+              'Netflix-style microservices',
+              'Each bounded context (billing, entitlement, viewing) has dedicated Cassandra/EV cache stores',
+            ],
+            [
+              'Legacy modernization',
+              'Strangler extracts catalog to new Postgres; monolith DB shrinks as services claim tables',
+            ],
+            [
+              'Polyglot persistence',
+              'Order service uses Postgres; recommendation service uses MongoDB — chosen per access pattern',
+            ],
           ],
         },
       ],

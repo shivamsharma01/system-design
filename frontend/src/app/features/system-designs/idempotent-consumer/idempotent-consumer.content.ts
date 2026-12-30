@@ -24,10 +24,18 @@ const content: DesignContent = {
           caption: 'Idempotency strategies.',
           headers: ['Strategy', 'Key source', 'Best when'],
           rows: [
-            ['Natural key upsert', 'Business ID in payload', 'State transitions with clear entity key'],
+            [
+              'Natural key upsert',
+              'Business ID in payload',
+              'State transitions with clear entity key',
+            ],
             ['Idempotency-Key header', 'Producer-supplied UUID', 'Payment APIs, REST webhooks'],
             ['Inbox table', 'Broker message ID or event ID', 'DB-backed consumers, saga steps'],
-            ['Redis SETNX dedupe', 'Short-TTL message fingerprint', 'High-throughput, loss-tolerant dedupe window'],
+            [
+              'Redis SETNX dedupe',
+              'Short-TTL message fingerprint',
+              'High-throughput, loss-tolerant dedupe window',
+            ],
           ],
         },
       ],
@@ -71,7 +79,10 @@ const content: DesignContent = {
           rows: [
             ['Payment processing', 'Stripe `Idempotency-Key` — duplicate POST returns same charge'],
             ['E-commerce inventory', 'Kafka `StockReserved` handler keyed by `order_id`'],
-            ['Banking transfers', 'Clearing events processed once per `transfer_ref` despite broker retries'],
+            [
+              'Banking transfers',
+              'Clearing events processed once per `transfer_ref` despite broker retries',
+            ],
             ['Food delivery', 'Rider-assigned event deduped so one rider per order'],
             ['Saga compensations', '`RefundPayment` idempotent on `saga_step_id`'],
             ['Webhook ingestion', 'Store external event ID before side effects (PayPal, Adyen)'],

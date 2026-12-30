@@ -75,12 +75,24 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce pricing service', 'Hazelcast read-through loader pulls tariff rows; write-through on admin price edit'],
+            [
+              'E-commerce pricing service',
+              'Hazelcast read-through loader pulls tariff rows; write-through on admin price edit',
+            ],
             ['CDN edge KV', 'Some edge caches read-through to origin on miss with short TTL'],
             ['Session store', 'Redis with read-through hydration from Postgres on session miss'],
-            ['Food delivery geo-fences', 'LoadingCache read-through for zone polygons; write-through on boundary update'],
-            ['API rate metadata', 'Cache read-through for tenant config; write-through when billing tier changes'],
-            ['Reference data APIs', 'Country/currency lists loaded through cache — always warm after first access'],
+            [
+              'Food delivery geo-fences',
+              'LoadingCache read-through for zone polygons; write-through on boundary update',
+            ],
+            [
+              'API rate metadata',
+              'Cache read-through for tenant config; write-through when billing tier changes',
+            ],
+            [
+              'Reference data APIs',
+              'Country/currency lists loaded through cache — always warm after first access',
+            ],
           ],
         },
       ],

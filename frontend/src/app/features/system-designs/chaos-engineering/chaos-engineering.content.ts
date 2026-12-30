@@ -66,7 +66,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: 'Start small: kill one non-critical pod in staging, then graduate to production with strict abort conditions.',
+          value:
+            'Start small: kill one non-critical pod in staging, then graduate to production with strict abort conditions.',
         },
         {
           type: 'code',

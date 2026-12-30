@@ -45,7 +45,8 @@ const content: DesignContent = {
         },
         {
           type: 'table',
-          caption: 'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
+          caption:
+            'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
           headers: ['Question', 'Why it matters / sample assumption'],
           rows: [
             [
@@ -161,8 +162,16 @@ const content: DesignContent = {
         {
           type: 'metrics',
           items: [
-            { label: 'Monthly / daily active users', value: '~2B', hint: 'MAU/DAU scale, not live sockets' },
-            { label: 'Peak concurrent sockets', value: '~1B', hint: 'assumption for sizing; often hundreds of M' },
+            {
+              label: 'Monthly / daily active users',
+              value: '~2B',
+              hint: 'MAU/DAU scale, not live sockets',
+            },
+            {
+              label: 'Peak concurrent sockets',
+              value: '~1B',
+              hint: 'assumption for sizing; often hundreds of M',
+            },
             { label: 'Messages / day', value: '100B+', hint: 'text + media metadata' },
             { label: 'Messages / sec (avg)', value: '~1.2M', hint: '100B / 86400' },
             { label: 'Peak msgs / sec', value: '~5–8M', hint: 'evening / events spike' },
@@ -955,7 +964,7 @@ healthCheck:
             {
               question: 'How would you scale to a 10,000-member broadcast list?',
               answer:
-                "Do not fan out synchronously to 10,000 sockets on the sender's request path. Persist the message once, publish a fan-out event to Kafka, and let a pool of workers deliver/enqueue per recipient asynchronously — the sender's ACK only waits for durability, not delivery. For very large lists, treat it more like a broadcast/pub-sub pattern than a chat, and consider capping true \"groups\" while offering \"channels\" (one-directional, no reply-all) for the largest audiences.",
+                'Do not fan out synchronously to 10,000 sockets on the sender\'s request path. Persist the message once, publish a fan-out event to Kafka, and let a pool of workers deliver/enqueue per recipient asynchronously — the sender\'s ACK only waits for durability, not delivery. For very large lists, treat it more like a broadcast/pub-sub pattern than a chat, and consider capping true "groups" while offering "channels" (one-directional, no reply-all) for the largest audiences.',
             },
             {
               question: 'What happens if the session registry (Redis) becomes unavailable?',

@@ -132,8 +132,7 @@ ed.restore(history.pop()); // back to "Hello"`,
             },
             {
               question: 'LLD example?',
-              answer:
-                'Text editor undo; form “discard changes”; game save slots.',
+              answer: 'Text editor undo; form “discard changes”; game save slots.',
             },
           ],
         },

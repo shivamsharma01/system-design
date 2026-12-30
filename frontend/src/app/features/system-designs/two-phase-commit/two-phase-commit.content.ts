@@ -26,7 +26,11 @@ const content: DesignContent = {
           rows: [
             ['Prepare', 'Send PREPARE to all', 'Vote YES (write to WAL, hold locks) or NO'],
             ['Commit', 'If all YES → COMMIT; else ABORT', 'Apply commit or release locks on abort'],
-            ['Failure', 'Coordinator logs decision before replying', 'Prepared nodes block until coordinator recovers'],
+            [
+              'Failure',
+              'Coordinator logs decision before replying',
+              'Prepared nodes block until coordinator recovers',
+            ],
           ],
         },
       ],
@@ -75,11 +79,26 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['XA transactions', 'Java EE / Spring JTA spanning two JDBC datasources in one JVM'],
-            ['Distributed databases', 'Shard coordinators commit multi-shard writes (where supported)'],
-            ['Banking core systems', 'Legacy mainframe TP monitors coordinating ledger + settlement stores'],
-            ['E-commerce (legacy)', 'Monolith 2PC across order DB and inventory DB before microservice split'],
-            ['Research / teaching', 'Baseline protocol contrasted with Saga and 3PC in system design courses'],
-            ['When NOT to use', 'Cross-service microservice flows — prefer **Saga** with compensation instead'],
+            [
+              'Distributed databases',
+              'Shard coordinators commit multi-shard writes (where supported)',
+            ],
+            [
+              'Banking core systems',
+              'Legacy mainframe TP monitors coordinating ledger + settlement stores',
+            ],
+            [
+              'E-commerce (legacy)',
+              'Monolith 2PC across order DB and inventory DB before microservice split',
+            ],
+            [
+              'Research / teaching',
+              'Baseline protocol contrasted with Saga and 3PC in system design courses',
+            ],
+            [
+              'When NOT to use',
+              'Cross-service microservice flows — prefer **Saga** with compensation instead',
+            ],
           ],
         },
       ],

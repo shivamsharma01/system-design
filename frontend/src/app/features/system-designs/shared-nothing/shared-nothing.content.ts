@@ -24,9 +24,17 @@ const content: DesignContent = {
           caption: 'Architecture comparison.',
           headers: ['Model', 'Scaling', 'Bottleneck'],
           rows: [
-            ['Shared Nothing', 'Add nodes; partition data/work', 'Cross-partition queries, rebalancing'],
+            [
+              'Shared Nothing',
+              'Add nodes; partition data/work',
+              'Cross-partition queries, rebalancing',
+            ],
             ['Shared Disk', 'Add nodes reading same SAN/NAS', 'Disk I/O and lock contention'],
-            ['Shared Memory', 'Add CPUs to symmetric multiprocessor', 'Memory bus, cache coherence'],
+            [
+              'Shared Memory',
+              'Add CPUs to symmetric multiprocessor',
+              'Memory bus, cache coherence',
+            ],
           ],
         },
       ],
@@ -72,12 +80,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Cassandra order store — each node owns token ranges; scale catalog traffic by adding nodes'],
-            ['Food delivery', 'Dispatch shards riders by geohash partition; each region node is self-contained'],
-            ['Payments', 'DynamoDB-style ledger partitions by merchant_id — no shared RDBMS lock on hot accounts'],
-            ['Netflix-style microservices', 'Thousands of stateless API instances + Cassandra clusters — classic shared-nothing tiers'],
-            ['Legacy modernization', 'Replace shared Oracle RAC with sharded Postgres/Cockroach — eliminate shared-disk contention'],
-            ['Stream processing', 'Kafka partitions spread across brokers; consumers in independent consumer groups'],
+            [
+              'E-commerce checkout',
+              'Cassandra order store — each node owns token ranges; scale catalog traffic by adding nodes',
+            ],
+            [
+              'Food delivery',
+              'Dispatch shards riders by geohash partition; each region node is self-contained',
+            ],
+            [
+              'Payments',
+              'DynamoDB-style ledger partitions by merchant_id — no shared RDBMS lock on hot accounts',
+            ],
+            [
+              'Netflix-style microservices',
+              'Thousands of stateless API instances + Cassandra clusters — classic shared-nothing tiers',
+            ],
+            [
+              'Legacy modernization',
+              'Replace shared Oracle RAC with sharded Postgres/Cockroach — eliminate shared-disk contention',
+            ],
+            [
+              'Stream processing',
+              'Kafka partitions spread across brokers; consumers in independent consumer groups',
+            ],
           ],
         },
       ],

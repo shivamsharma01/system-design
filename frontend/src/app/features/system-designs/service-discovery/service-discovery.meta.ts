@@ -12,7 +12,12 @@ export const SERVICE_DISCOVERY_META: DesignMeta = {
   difficulty: 'intermediate',
   readingTimeMin: 14,
   status: 'published',
-  keywords: ['service registry', 'client-side discovery', 'server-side discovery', 'health-aware routing'],
+  keywords: [
+    'service registry',
+    'client-side discovery',
+    'server-side discovery',
+    'health-aware routing',
+  ],
   dateAdded: '2026-07-10',
   popularity: 84,
   icon: 'SV',

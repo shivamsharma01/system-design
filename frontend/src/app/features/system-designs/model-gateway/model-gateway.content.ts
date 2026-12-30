@@ -68,7 +68,10 @@ const content: DesignContent = {
             ['Multi-model platforms', 'Uber Michelangelo-style unified predict API'],
             ['Fraud + payments', 'One gateway for card fraud, ACH risk, and KYC models'],
             ['Search + ads', 'Route query ranking and ad CTR models from shared search stack'],
-            ['Internal MLOps', 'Data scientists deploy backends; gateway is stable client contract'],
+            [
+              'Internal MLOps',
+              'Data scientists deploy backends; gateway is stable client contract',
+            ],
             ['Edge + cloud', 'Gateway at region edge with backend federation'],
             ['Vendor abstraction', 'Swap SageMaker vs self-hosted without client code changes'],
           ],

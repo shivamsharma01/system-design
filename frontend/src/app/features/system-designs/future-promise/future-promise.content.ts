@@ -70,8 +70,7 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value:
-            'Compose user profile + orders without blocking the calling thread on each hop:',
+          value: 'Compose user profile + orders without blocking the calling thread on each hop:',
         },
         {
           type: 'code',

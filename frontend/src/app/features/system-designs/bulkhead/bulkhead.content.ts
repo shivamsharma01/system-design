@@ -68,11 +68,23 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Dedicated thread pool for payment capture vs catalog browsing'],
+            [
+              'E-commerce checkout',
+              'Dedicated thread pool for payment capture vs catalog browsing',
+            ],
             ['Food delivery', 'Rider GPS updates isolated from order-placement workers'],
-            ['Payments', 'Separate connection pools to primary ledger vs fraud-scoring read replica'],
-            ['Netflix-style microservices', 'Per-dependency thread pools in Hystrix/Resilience4j commands'],
-            ['Kubernetes', 'Resource quotas and limit ranges per namespace as cluster-level bulkheads'],
+            [
+              'Payments',
+              'Separate connection pools to primary ledger vs fraud-scoring read replica',
+            ],
+            [
+              'Netflix-style microservices',
+              'Per-dependency thread pools in Hystrix/Resilience4j commands',
+            ],
+            [
+              'Kubernetes',
+              'Resource quotas and limit ranges per namespace as cluster-level bulkheads',
+            ],
             ['Tomcat / Jetty', 'Separate executor for admin endpoints vs customer API'],
           ],
         },

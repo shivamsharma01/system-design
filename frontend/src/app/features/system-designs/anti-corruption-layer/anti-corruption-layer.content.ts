@@ -67,12 +67,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'ACL maps modern `Cart` aggregate to 1990s COBOL order segments for fulfillment bridge'],
-            ['Food delivery', 'ACL translates third-party restaurant POS menu format into internal `MenuItem` domain entities'],
-            ['Payments', 'ACL converts processor webhook payloads (mixed cents/strings) into typed `PaymentSettled` domain events'],
-            ['Netflix-style microservices', 'ACL at subscription boundary converts billing partner XML into internal gRPC contracts'],
-            ['Legacy modernization', 'New order microservice uses ACL to read/write legacy DB until strangler retires the monolith schema'],
-            ['Third-party SaaS', 'CRM sync ACL maps Salesforce custom objects to internal `CustomerProfile` — no Salesforce fields in domain'],
+            [
+              'E-commerce checkout',
+              'ACL maps modern `Cart` aggregate to 1990s COBOL order segments for fulfillment bridge',
+            ],
+            [
+              'Food delivery',
+              'ACL translates third-party restaurant POS menu format into internal `MenuItem` domain entities',
+            ],
+            [
+              'Payments',
+              'ACL converts processor webhook payloads (mixed cents/strings) into typed `PaymentSettled` domain events',
+            ],
+            [
+              'Netflix-style microservices',
+              'ACL at subscription boundary converts billing partner XML into internal gRPC contracts',
+            ],
+            [
+              'Legacy modernization',
+              'New order microservice uses ACL to read/write legacy DB until strangler retires the monolith schema',
+            ],
+            [
+              'Third-party SaaS',
+              'CRM sync ACL maps Salesforce custom objects to internal `CustomerProfile` — no Salesforce fields in domain',
+            ],
           ],
         },
       ],
@@ -196,7 +214,8 @@ rule: "domain.. should not depend on legacy.."`,
                 'Legacy field names, status codes, and quirks spread through the codebase. **Ubiquitous language** breaks; tests need legacy fixtures everywhere; refactors become risky.',
             },
             {
-              question: 'Design ACL for a new payments service integrating a 20-year-old mainframe.',
+              question:
+                'Design ACL for a new payments service integrating a 20-year-old mainframe.',
               answer:
                 'Define `Payment` domain events internally. Build **LegacyPaymentTranslator** + **mainframe client** in `legacy-acl` module. ArchUnit forbids domain imports of legacy types. All mainframe quirks (EBCDIC, packed decimals) stay in ACL.',
             },

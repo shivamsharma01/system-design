@@ -24,8 +24,16 @@ const content: DesignContent = {
           caption: 'Saga styles compared.',
           headers: ['Style', 'Who coordinates?', 'Best when'],
           rows: [
-            ['Choreography', 'Each service reacts to events', 'Few steps, loose coupling, simple flows'],
-            ['Orchestration', 'Central saga coordinator', 'Many steps, complex branching, visibility needed'],
+            [
+              'Choreography',
+              'Each service reacts to events',
+              'Few steps, loose coupling, simple flows',
+            ],
+            [
+              'Orchestration',
+              'Central saga coordinator',
+              'Many steps, complex branching, visibility needed',
+            ],
           ],
         },
       ],
@@ -79,10 +87,16 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['E-commerce checkout', 'Order → payment → inventory → shipping label'],
-            ['Food delivery', 'Restaurant confirm → rider assign → payment capture → notify customer'],
+            [
+              'Food delivery',
+              'Restaurant confirm → rider assign → payment capture → notify customer',
+            ],
             ['Banking transfers', 'Debit source → credit destination → fee ledger → notification'],
             ['Travel booking', 'Flight hold → hotel hold → charge card; release holds on failure'],
-            ['Subscription billing', 'Create invoice → charge → provision access; revoke on chargeback'],
+            [
+              'Subscription billing',
+              'Create invoice → charge → provision access; revoke on chargeback',
+            ],
             ['Microservice migrations', 'Replace monolith 2PC with choreographed domain events'],
           ],
         },

@@ -26,7 +26,11 @@ const content: DesignContent = {
           rows: [
             ['Ingest', 'Raw clicks, transactions, profiles', 'Event stream / lake files'],
             ['Transform', 'Aggregations, embeddings, joins', 'Feature values per entity'],
-            ['Materialize offline', 'Training snapshots with point-in-time joins', 'Parquet / BigQuery tables'],
+            [
+              'Materialize offline',
+              'Training snapshots with point-in-time joins',
+              'Parquet / BigQuery tables',
+            ],
             ['Materialize online', 'Low-latency lookup at inference', 'Redis / Feast online store'],
           ],
         },
@@ -67,7 +71,10 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['Fraud', '`txn_count_1h`, `device_age_days` materialized per card_id'],
-            ['Recommendations', 'User watch-history embeddings refreshed hourly + live click counter'],
+            [
+              'Recommendations',
+              'User watch-history embeddings refreshed hourly + live click counter',
+            ],
             ['Search LTR', 'Query-document CTR, BM25 features, freshness signals'],
             ['Credit', 'Point-in-time income and balance features for regulatory training'],
             ['Uber marketplace', 'Driver/rider supply-demand features with strict freshness'],

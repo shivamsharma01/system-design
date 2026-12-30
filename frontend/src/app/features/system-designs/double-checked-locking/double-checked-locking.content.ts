@@ -67,7 +67,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: '**Correct DCL in Java** — `volatile` prevents publishing a partially constructed object:',
+          value:
+            '**Correct DCL in Java** — `volatile` prevents publishing a partially constructed object:',
         },
         {
           type: 'code',
@@ -100,7 +101,8 @@ const content: DesignContent = {
         },
         {
           type: 'markdown',
-          value: '**Usually better:** initialization-on-demand holder (class loading is thread-safe):',
+          value:
+            '**Usually better:** initialization-on-demand holder (class loading is thread-safe):',
         },
         {
           type: 'code',

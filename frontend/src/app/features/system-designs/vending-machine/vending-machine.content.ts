@@ -28,10 +28,16 @@ const content: DesignContent = {
           caption: 'Skills demonstrated.',
           headers: ['Skill', 'What to show'],
           rows: [
-            ['State pattern', 'Idle / HasMoney / Dispensing / OutOfStock as objects or enum-driven handlers'],
+            [
+              'State pattern',
+              'Idle / HasMoney / Dispensing / OutOfStock as objects or enum-driven handlers',
+            ],
             ['Invariants', 'Never dispense without payment; never go negative on stock or cash'],
             ['Algorithms', 'Greedy change when denominations allow; mention DP otherwise'],
-            ['Extensibility', 'Card payment and multi-item cart as follow-ups without rewriting the core'],
+            [
+              'Extensibility',
+              'Card payment and multi-item cart as follow-ups without rewriting the core',
+            ],
           ],
         },
       ],
@@ -48,7 +54,10 @@ const content: DesignContent = {
             ['Coin-only or also cards?', 'Coins for core design; card as extension'],
             ['Which denominations?', '1, 5, 10, 25 (cents) — classic US-style'],
             ['One item per transaction or a cart?', 'Single selection for core; cart as extension'],
-            ['Exact change only?', 'Machine makes change from a cash box; fail gracefully if cannot'],
+            [
+              'Exact change only?',
+              'Machine makes change from a cash box; fail gracefully if cannot',
+            ],
             ['How is inventory restocked?', 'Admin `restock` API; OutOfStock until restocked'],
             ['Cancel / refund mid-flow?', 'Yes — return inserted coins from HasMoney'],
           ],

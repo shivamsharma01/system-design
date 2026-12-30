@@ -68,12 +68,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Ambassador retries card-auth calls with jitter; app sees single localhost endpoint'],
-            ['Food delivery', 'Egress proxy routes map API calls through regional endpoint with automatic failover'],
-            ['Payments', 'Ambassador enforces mTLS to processor; PCI scope reduced — app never holds client certs'],
-            ['Netflix-style microservices', 'Envoy egress sidecar per instance — Hystrix-style resilience without JVM libraries'],
-            ['Legacy modernization', 'Ambassador translates REST from new services to legacy HTTP/SOAP upstream during strangler cutover'],
-            ['Istio service mesh', 'istio-proxy handles both ingress and ambassador-style egress via ServiceEntry and DestinationRule'],
+            [
+              'E-commerce checkout',
+              'Ambassador retries card-auth calls with jitter; app sees single localhost endpoint',
+            ],
+            [
+              'Food delivery',
+              'Egress proxy routes map API calls through regional endpoint with automatic failover',
+            ],
+            [
+              'Payments',
+              'Ambassador enforces mTLS to processor; PCI scope reduced — app never holds client certs',
+            ],
+            [
+              'Netflix-style microservices',
+              'Envoy egress sidecar per instance — Hystrix-style resilience without JVM libraries',
+            ],
+            [
+              'Legacy modernization',
+              'Ambassador translates REST from new services to legacy HTTP/SOAP upstream during strangler cutover',
+            ],
+            [
+              'Istio service mesh',
+              'istio-proxy handles both ingress and ambassador-style egress via ServiceEntry and DestinationRule',
+            ],
           ],
         },
       ],

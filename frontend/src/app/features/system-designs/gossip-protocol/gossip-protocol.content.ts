@@ -66,12 +66,27 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['Apache Cassandra', 'GossipStage propagates endpoint states, versions, and schema across ring'],
-            ['HashiCorp Consul / Serf', 'SWIM-based membership and failure detection for service mesh agents'],
-            ['Akka Cluster', 'Cluster gossip spreads member reachability and roles for sharded actors'],
+            [
+              'Apache Cassandra',
+              'GossipStage propagates endpoint states, versions, and schema across ring',
+            ],
+            [
+              'HashiCorp Consul / Serf',
+              'SWIM-based membership and failure detection for service mesh agents',
+            ],
+            [
+              'Akka Cluster',
+              'Cluster gossip spreads member reachability and roles for sharded actors',
+            ],
             ['Amazon Dynamo', 'Membership and failure detection via gossip between storage nodes'],
-            ['CockroachDB', 'Gossip network for node descriptors, store capacity, and topology hints'],
-            ['Redis Cluster', 'PING/PONG with slot maps — lightweight gossip for cluster bus health'],
+            [
+              'CockroachDB',
+              'Gossip network for node descriptors, store capacity, and topology hints',
+            ],
+            [
+              'Redis Cluster',
+              'PING/PONG with slot maps — lightweight gossip for cluster bus health',
+            ],
           ],
         },
       ],

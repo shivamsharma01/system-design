@@ -46,7 +46,10 @@ const content: DesignContent = {
           headers: ['Question', 'Sample assumption'],
           rows: [
             ['Single hotel or chain?', 'One hotel, multiple room types for core LLD'],
-            ['Assign specific room at booking or at check-in?', 'Book by **type**; assign concrete room at check-in'],
+            [
+              'Assign specific room at booking or at check-in?',
+              'Book by **type**; assign concrete room at check-in',
+            ],
             ['Hold duration?', '10–15 minutes pending payment'],
             ['Overbooking allowed?', 'Discuss policy; implement optional % oversell'],
             ['Partial stays / day-use?', 'Full nights only for core'],

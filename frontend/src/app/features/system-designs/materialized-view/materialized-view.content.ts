@@ -69,11 +69,26 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce analytics', 'Daily revenue by category — updated from order-placed events into ClickHouse'],
-            ['Food delivery ops', 'Restaurant SLA dashboard: avg prep time, cancellation rate per zone'],
-            ['Banking reporting', 'Customer balance history timeline denormalized for mobile app queries'],
-            ['Social feeds', 'Fan-out timeline per user — materialized from follow graph + post events'],
-            ['Search indexes', 'Elasticsearch product catalog rebuilt incrementally from catalog change stream'],
+            [
+              'E-commerce analytics',
+              'Daily revenue by category — updated from order-placed events into ClickHouse',
+            ],
+            [
+              'Food delivery ops',
+              'Restaurant SLA dashboard: avg prep time, cancellation rate per zone',
+            ],
+            [
+              'Banking reporting',
+              'Customer balance history timeline denormalized for mobile app queries',
+            ],
+            [
+              'Social feeds',
+              'Fan-out timeline per user — materialized from follow graph + post events',
+            ],
+            [
+              'Search indexes',
+              'Elasticsearch product catalog rebuilt incrementally from catalog change stream',
+            ],
             ['CQRS read models', 'Order summary table separate from normalized order write schema'],
           ],
         },

@@ -68,12 +68,27 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Retry payment auth on 503 with idempotency key — never double-charge'],
+            [
+              'E-commerce checkout',
+              'Retry payment auth on 503 with idempotency key — never double-charge',
+            ],
             ['Food delivery', 'Retry dispatch assignment when rider-matching service times out'],
-            ['Payments', 'Stripe/AWS SDK built-in exponential backoff on rate limits and connection resets'],
-            ['Netflix-style microservices', 'Idempotent POST with `Idempotency-Key` header and bounded retries'],
-            ['Message consumers', 'SQS visibility timeout + backoff before re-processing transient DB errors'],
-            ['gRPC / Envoy', 'Retry policies on `UNAVAILABLE` with max attempts and per-try timeout'],
+            [
+              'Payments',
+              'Stripe/AWS SDK built-in exponential backoff on rate limits and connection resets',
+            ],
+            [
+              'Netflix-style microservices',
+              'Idempotent POST with `Idempotency-Key` header and bounded retries',
+            ],
+            [
+              'Message consumers',
+              'SQS visibility timeout + backoff before re-processing transient DB errors',
+            ],
+            [
+              'gRPC / Envoy',
+              'Retry policies on `UNAVAILABLE` with max attempts and per-try timeout',
+            ],
           ],
         },
       ],

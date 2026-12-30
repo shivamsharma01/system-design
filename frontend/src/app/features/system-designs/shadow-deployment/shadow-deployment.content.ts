@@ -70,10 +70,19 @@ const content: DesignContent = {
           rows: [
             ['Fraud', 'New gradient-boosted model shadowed on all payments for 2 weeks'],
             ['Search ranking', 'Shadow LTR model scores same query-doc pairs — NDCG offline proxy'],
-            ['Recommendations', 'Compare shadow rec model rankings vs production without changing feed'],
+            [
+              'Recommendations',
+              'Compare shadow rec model rankings vs production without changing feed',
+            ],
             ['Ads CTR', 'Shadow bid model logs predicted CTR vs live model'],
-            ['Safety / moderation', 'New classifier shadowed on uploads — measure false negative delta'],
-            ['Autonomous systems', 'Shadow planner logs alternative trajectories (simulation-heavy domains)'],
+            [
+              'Safety / moderation',
+              'New classifier shadowed on uploads — measure false negative delta',
+            ],
+            [
+              'Autonomous systems',
+              'Shadow planner logs alternative trajectories (simulation-heavy domains)',
+            ],
           ],
         },
       ],

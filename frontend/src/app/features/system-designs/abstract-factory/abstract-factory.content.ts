@@ -62,8 +62,14 @@ const content: DesignContent = {
             ['Cloud multi-vendor', 'AWS vs GCP factories for storage + queue + secrets clients'],
             ['Databases', 'SQL vs NoSQL “toolkit” factories in demo apps'],
             ['Games', 'Fantasy vs Sci-fi asset packs (enemy + weapon + UI skin)'],
-            ['Document suites', 'PDF vs HTML renderers that produce header/body/footer consistently'],
-            ['Dependency injection', 'Guice/`@Module` or Spring config that wires a consistent stack'],
+            [
+              'Document suites',
+              'PDF vs HTML renderers that produce header/body/footer consistently',
+            ],
+            [
+              'Dependency injection',
+              'Guice/`@Module` or Spring config that wires a consistent stack',
+            ],
           ],
         },
       ],

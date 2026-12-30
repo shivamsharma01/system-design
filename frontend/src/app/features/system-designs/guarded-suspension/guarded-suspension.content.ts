@@ -55,7 +55,10 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['Bounded buffers', '`BlockingQueue.take` / `put` internals'],
-            ['Thread pools', 'Workers wait for tasks; submitters wait if saturated (policy-dependent)'],
+            [
+              'Thread pools',
+              'Workers wait for tasks; submitters wait if saturated (policy-dependent)',
+            ],
             ['Connection pools', 'Borrow waits until a connection is free'],
             ['Barriers', 'Wait until N peers arrive'],
             ['Init gates', 'Requests wait until warm-up / leader election completes'],
@@ -112,7 +115,8 @@ const content: DesignContent = {
         },
         {
           type: 'markdown',
-          value: 'Prefer `ReentrantLock` + `Condition` when you need separate “notEmpty” / “notFull” wait sets:',
+          value:
+            'Prefer `ReentrantLock` + `Condition` when you need separate “notEmpty” / “notFull” wait sets:',
         },
         {
           type: 'code',
@@ -171,7 +175,11 @@ try {
             },
             {
               feature: 'Use when',
-              values: ['Caller must proceed eventually', 'Duplicate call is useless', 'Standard producer-consumer'],
+              values: [
+                'Caller must proceed eventually',
+                'Duplicate call is useless',
+                'Standard producer-consumer',
+              ],
             },
           ],
         },

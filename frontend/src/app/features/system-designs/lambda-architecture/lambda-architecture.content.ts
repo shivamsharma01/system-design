@@ -39,7 +39,7 @@ const content: DesignContent = {
           type: 'callout',
           variant: 'tip',
           title: 'Real-world analogy',
-          body: '**Streaming analytics for a sports league**: the **nightly stats desk** (batch) recalculates season standings from every game ever played — authoritative but slow. The **live scoreboard** (speed) updates each basket in seconds. Fans query the **serving layer** that shows season totals **plus** tonight\'s live points — like ESPN merging historical tables with the live feed.',
+          body: "**Streaming analytics for a sports league**: the **nightly stats desk** (batch) recalculates season standings from every game ever played — authoritative but slow. The **live scoreboard** (speed) updates each basket in seconds. Fans query the **serving layer** that shows season totals **plus** tonight's live points — like ESPN merging historical tables with the live feed.",
         },
         {
           type: 'mermaid',
@@ -65,7 +65,10 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['Ad analytics', 'Daily batch revenue reports + real-time impression counters'],
-            ['Fraud streaming', 'Batch train on history; speed layer flags anomalous sessions live'],
+            [
+              'Fraud streaming',
+              'Batch train on history; speed layer flags anomalous sessions live',
+            ],
             ['Recommendation features', 'Nightly user embedding refresh + real-time click updates'],
             ['IoT dashboards', 'Spark batch aggregates + Flink windowed alerts'],
             ['LinkedIn-era analytics', 'Classic Lambda for view counts and activity feeds'],

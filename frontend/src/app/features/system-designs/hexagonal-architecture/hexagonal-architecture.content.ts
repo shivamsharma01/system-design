@@ -47,7 +47,11 @@ const content: DesignContent = {
           headers: ['Port type', 'Meaning', 'Example'],
           rows: [
             ['Inbound (driving)', 'How the outside drives the app', '`PlaceOrderUseCase`'],
-            ['Outbound (driven)', 'What the app needs from outside', '`PaymentPort`, `OrderRepository`'],
+            [
+              'Outbound (driven)',
+              'What the app needs from outside',
+              '`PaymentPort`, `OrderRepository`',
+            ],
           ],
         },
       ],

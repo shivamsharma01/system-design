@@ -25,8 +25,18 @@ const content: DesignContent = {
           headers: ['Protocol', 'Phases', 'Blocking?', 'Production use'],
           rows: [
             ['2PC', 'Prepare → Commit/Abort', 'Yes — prepared wait', 'XA, legacy distributed DB'],
-            ['3PC', 'CanCommit → PreCommit → DoCommit', 'Reduced for non-faulty nodes', 'Mostly academic / research'],
-            ['Saga', 'Local TX + compensate', 'No global lock', 'E-commerce, banking microservices'],
+            [
+              '3PC',
+              'CanCommit → PreCommit → DoCommit',
+              'Reduced for non-faulty nodes',
+              'Mostly academic / research',
+            ],
+            [
+              'Saga',
+              'Local TX + compensate',
+              'No global lock',
+              'E-commerce, banking microservices',
+            ],
           ],
         },
       ],
@@ -72,12 +82,24 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['Distributed database research', 'Non-blocking commit protocols in academic replicated stores'],
+            [
+              'Distributed database research',
+              'Non-blocking commit protocols in academic replicated stores',
+            ],
             ['System design interviews', 'Contrast with 2PC blocking and Saga compensation'],
-            ['Legacy XA variants', 'Some TP monitors documented 3PC-style extensions (uncommon today)'],
+            [
+              'Legacy XA variants',
+              'Some TP monitors documented 3PC-style extensions (uncommon today)',
+            ],
             ['Banking textbooks', 'Illustrate coordinator failure recovery vs 2PC prepared state'],
-            ['Not used: e-commerce sagas', 'Checkout flows use **Saga** — not 3PC across payment and inventory'],
-            ['Not used: Kafka consumers', 'At-least-once handling uses **Idempotent Consumer** / **Inbox**, not 3PC'],
+            [
+              'Not used: e-commerce sagas',
+              'Checkout flows use **Saga** — not 3PC across payment and inventory',
+            ],
+            [
+              'Not used: Kafka consumers',
+              'At-least-once handling uses **Idempotent Consumer** / **Inbox**, not 3PC',
+            ],
           ],
         },
       ],

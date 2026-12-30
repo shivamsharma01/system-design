@@ -40,7 +40,7 @@ const content: DesignContent = {
           type: 'callout',
           variant: 'tip',
           title: 'Real-world analogy',
-          body: 'A **pharmacy drug approval pipeline**: lab formulations (dev) undergo clinical trials (staging) before FDA approval (production). Each batch has a **lot number** (version), **ingredient list** (training data lineage), and **shelf label** (metrics). You never swap patients\' prescriptions to an untested compound without passing each gate — same discipline for fraud and recommendation models.',
+          body: "A **pharmacy drug approval pipeline**: lab formulations (dev) undergo clinical trials (staging) before FDA approval (production). Each batch has a **lot number** (version), **ingredient list** (training data lineage), and **shelf label** (metrics). You never swap patients' prescriptions to an untested compound without passing each gate — same discipline for fraud and recommendation models.",
         },
         {
           type: 'mermaid',

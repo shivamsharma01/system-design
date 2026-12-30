@@ -24,8 +24,16 @@ const content: DesignContent = {
           caption: 'Offline vs online store roles.',
           headers: ['Store', 'Purpose', 'Latency'],
           rows: [
-            ['Offline (BigQuery, S3)', 'Historical features + point-in-time joins for training', 'Minutes to hours'],
-            ['Online (Redis, DynamoDB)', 'Latest feature vector per entity key at inference', 'Single-digit ms'],
+            [
+              'Offline (BigQuery, S3)',
+              'Historical features + point-in-time joins for training',
+              'Minutes to hours',
+            ],
+            [
+              'Online (Redis, DynamoDB)',
+              'Latest feature vector per entity key at inference',
+              'Single-digit ms',
+            ],
             ['Registry', 'Schema, owners, freshness SLAs, lineage', 'Metadata only'],
           ],
         },

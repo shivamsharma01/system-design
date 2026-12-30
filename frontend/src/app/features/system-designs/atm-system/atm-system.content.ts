@@ -30,10 +30,16 @@ const content: DesignContent = {
           rows: [
             ['`Card`', 'Card number, expiry, linked account id — inserted to start a session'],
             ['`Account`', 'Balance + account type, owned by a `Customer`, held by the `Bank`'],
-            ['`BankService`', 'Interface the ATM depends on: authenticate, debit, credit, transfer'],
+            [
+              '`BankService`',
+              'Interface the ATM depends on: authenticate, debit, credit, transfer',
+            ],
             ['`CashDispenser`', 'Physical cash inventory; runs the denomination algorithm'],
             ['`ATM` (context)', 'Holds current `ATMState` and delegates all requests to it'],
-            ['`Transaction`', 'Withdraw / Deposit / BalanceInquiry / Transfer — logged for the receipt'],
+            [
+              '`Transaction`',
+              'Withdraw / Deposit / BalanceInquiry / Transfer — logged for the receipt',
+            ],
           ],
         },
       ],
@@ -52,34 +58,41 @@ const content: DesignContent = {
           title: 'Questions to ask the interviewer',
           items: [
             {
-              question: 'Is this a single ATM (one machine, in-process) or a fleet of ATMs talking to a central bank server?',
+              question:
+                'Is this a single ATM (one machine, in-process) or a fleet of ATMs talking to a central bank server?',
               answer:
-                'Assume **one physical ATM** as the focus of the class design, communicating with an abstract `BankService`. We will not model the bank\'s internal distributed ledger — that is out of scope for this LLD.',
+                "Assume **one physical ATM** as the focus of the class design, communicating with an abstract `BankService`. We will not model the bank's internal distributed ledger — that is out of scope for this LLD.",
             },
             {
-              question: 'Does the ATM support multiple banks (interoperable network) or only its own bank\'s cards?',
+              question:
+                "Does the ATM support multiple banks (interoperable network) or only its own bank's cards?",
               answer:
-                'Support **both** conceptually: `BankService` is an interface, so a `CardIssuerRouter` could pick the right bank implementation from the card\'s issuer/BIN. We will keep a single `BankService` for simplicity but call this extension out explicitly.',
+                "Support **both** conceptually: `BankService` is an interface, so a `CardIssuerRouter` could pick the right bank implementation from the card's issuer/BIN. We will keep a single `BankService` for simplicity but call this extension out explicitly.",
             },
             {
               question: 'What operations must be supported?',
-              answer: 'Withdraw cash, deposit cash/cheque, check balance, and transfer funds to another account. PIN change is a stretch goal.',
+              answer:
+                'Withdraw cash, deposit cash/cheque, check balance, and transfer funds to another account. PIN change is a stretch goal.',
             },
             {
               question: 'How is cash physically stored, and which denominations are available?',
-              answer: 'Assume standard denominations (e.g. 2000, 500, 200, 100) loaded in separate cassettes, each with a finite count that decreases as cash is dispensed.',
+              answer:
+                'Assume standard denominations (e.g. 2000, 500, 200, 100) loaded in separate cassettes, each with a finite count that decreases as cash is dispensed.',
             },
             {
-              question: 'What happens if the machine runs out of a denomination needed to make exact change?',
+              question:
+                'What happens if the machine runs out of a denomination needed to make exact change?',
               answer:
                 'The withdrawal must **fail atomically** before any debit is committed — either the exact amount can be dispensed with available notes, or the transaction is rejected up front.',
             },
             {
               question: 'How many PIN attempts are allowed before the card is retained/blocked?',
-              answer: 'Three attempts, consistent with real-world ATMs; the card is retained (or the account temporarily locked) on the third failure.',
+              answer:
+                'Three attempts, consistent with real-world ATMs; the card is retained (or the account temporarily locked) on the third failure.',
             },
             {
-              question: 'Is concurrency a concern (e.g. same card used at two ATMs simultaneously)?',
+              question:
+                'Is concurrency a concern (e.g. same card used at two ATMs simultaneously)?',
               answer:
                 'Worth mentioning that the debit must be atomic at the bank/ledger level (e.g. a DB transaction or optimistic lock on `Account.balance`), but the ATM itself processes one session at a time.',
             },
@@ -100,12 +113,18 @@ const content: DesignContent = {
           headers: ['#', 'Requirement'],
           rows: [
             ['1', 'Authenticate the customer via card + PIN (max 3 attempts).'],
-            ['2', 'Allow **cash withdrawal** in multiples of the smallest denomination, up to the account balance and a daily limit.'],
+            [
+              '2',
+              'Allow **cash withdrawal** in multiples of the smallest denomination, up to the account balance and a daily limit.',
+            ],
             ['3', 'Allow **cash/cheque deposit**, credited to the account after confirmation.'],
             ['4', '**Balance inquiry** without any funds movement.'],
             ['5', '**Fund transfer** between two accounts at the same bank.'],
             ['6', 'Print/display a **receipt** for every completed transaction.'],
-            ['7', 'Eject the card at the end of the session, or retain it after repeated failed PIN attempts.'],
+            [
+              '7',
+              'Eject the card at the end of the session, or retain it after repeated failed PIN attempts.',
+            ],
             ['8', 'Support cancel at any step before a debit is committed.'],
           ],
         },
@@ -117,9 +136,18 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['1', '**Consistency over availability**: never dispense cash without a confirmed debit, and never debit without confirmed dispensing.'],
-            ['2', '**Extensibility**: adding a new transaction type or a new bank integration should not require touching existing classes (OCP).'],
-            ['3', '**Testability**: the ATM must be unit-testable without real hardware — `CashDispenser` and `BankService` are abstractions/mockable.'],
+            [
+              '1',
+              '**Consistency over availability**: never dispense cash without a confirmed debit, and never debit without confirmed dispensing.',
+            ],
+            [
+              '2',
+              '**Extensibility**: adding a new transaction type or a new bank integration should not require touching existing classes (OCP).',
+            ],
+            [
+              '3',
+              '**Testability**: the ATM must be unit-testable without real hardware — `CashDispenser` and `BankService` are abstractions/mockable.',
+            ],
             ['4', '**Auditability**: every state transition and transaction is logged.'],
           ],
         },
@@ -147,19 +175,41 @@ const content: DesignContent = {
           rows: [
             ['`Card`', 'Card number, expiry date, linked account id, card status (active/blocked)'],
             ['`Customer`', 'Name, customer id, list of linked accounts'],
-            ['`Account`', 'Account id, balance, account type (SAVINGS/CURRENT), daily withdrawal limit'],
+            [
+              '`Account`',
+              'Account id, balance, account type (SAVINGS/CURRENT), daily withdrawal limit',
+            ],
             ['`Bank`', 'Owns accounts and cards; implements `BankService`'],
-            ['`ATM`', 'The context object; current cash inventory reference, current `ATMState`, current `Session`'],
-            ['`Session`', 'Transient per-visit state: inserted card, authenticated flag, PIN attempt count'],
-            ['`CashDispenser`', 'Map of denomination → count; dispenses notes via a pluggable strategy'],
-            ['`Transaction`', 'Abstract base for `WithdrawTransaction`, `DepositTransaction`, `BalanceInquiryTransaction`, `TransferTransaction`'],
-            ['`Receipt`', 'Printable summary: transaction type, amount, timestamp, resulting balance'],
-            ['`ATMState`', 'Interface for the state machine: `IdleState`, `CardInsertedState`, `AuthenticatedState`, `TransactionSelectionState`, `DispensingCashState`'],
+            [
+              '`ATM`',
+              'The context object; current cash inventory reference, current `ATMState`, current `Session`',
+            ],
+            [
+              '`Session`',
+              'Transient per-visit state: inserted card, authenticated flag, PIN attempt count',
+            ],
+            [
+              '`CashDispenser`',
+              'Map of denomination → count; dispenses notes via a pluggable strategy',
+            ],
+            [
+              '`Transaction`',
+              'Abstract base for `WithdrawTransaction`, `DepositTransaction`, `BalanceInquiryTransaction`, `TransferTransaction`',
+            ],
+            [
+              '`Receipt`',
+              'Printable summary: transaction type, amount, timestamp, resulting balance',
+            ],
+            [
+              '`ATMState`',
+              'Interface for the state machine: `IdleState`, `CardInsertedState`, `AuthenticatedState`, `TransactionSelectionState`, `DispensingCashState`',
+            ],
           ],
         },
         {
           type: 'mermaid',
-          caption: 'Enum-like transaction types and their attributes (kept as a sketch, not full UML).',
+          caption:
+            'Enum-like transaction types and their attributes (kept as a sketch, not full UML).',
           definition: `classDiagram
   class TransactionType {
     <<enumeration>>
@@ -193,7 +243,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Static structure: ATM, its state machine, banking interface, and cash dispenser.',
+          caption:
+            'Static structure: ATM, its state machine, banking interface, and cash dispenser.',
           definition: `classDiagram
   class ATM {
     -id: String
@@ -370,7 +421,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Debit is confirmed BEFORE cash leaves the dispenser; a dispensing failure triggers reversal.',
+          caption:
+            'Debit is confirmed BEFORE cash leaves the dispenser; a dispensing failure triggers reversal.',
           definition: `sequenceDiagram
   participant U as User
   participant ATM as ATM
@@ -405,7 +457,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Transfer delegates the atomic move to the bank — the ATM never juggles two debits itself.',
+          caption:
+            'Transfer delegates the atomic move to the bank — the ATM never juggles two debits itself.',
           definition: `sequenceDiagram
   participant U as User
   participant ATM as ATM
@@ -430,12 +483,36 @@ const content: DesignContent = {
           caption: 'Where each pattern earns its place.',
           headers: ['Pattern', 'Applied to', 'Why'],
           rows: [
-            ['State', '`ATM` + `ATMState` hierarchy', 'The ATM behaves differently at each step (idle, card-inserted, authenticated, dispensing); each state encapsulates its own valid transitions instead of one giant `if/switch`.'],
-            ['Strategy', '`CashDispenser` + `DenominationStrategy`', 'The note-selection algorithm (greedy, or a smarter DP variant for exotic denominations) is swappable without touching `CashDispenser`.'],
-            ['Chain of Responsibility', 'Authentication pipeline (`AuthStep`)', 'Card status → expiry → PIN → attempt-limit checks are independent, ordered, and each can short-circuit — new checks (e.g. fraud score) slot in without touching existing steps.'],
-            ['Dependency Inversion', '`ATM` depends on `BankService` interface', 'Decouples the machine from a specific bank\'s ledger implementation; enables mocking in tests and multi-bank support.'],
-            ['Factory Method', '`TransactionFactory.create(type, ...)`', 'Centralizes construction of the right `Transaction` subclass from a `TransactionType`, keeping `ATM` free of a big switch statement.'],
-            ['Command (optional)', '`Transaction.execute()`', 'Each transaction is a self-contained, executable, loggable unit — useful if you want an undo/audit trail.'],
+            [
+              'State',
+              '`ATM` + `ATMState` hierarchy',
+              'The ATM behaves differently at each step (idle, card-inserted, authenticated, dispensing); each state encapsulates its own valid transitions instead of one giant `if/switch`.',
+            ],
+            [
+              'Strategy',
+              '`CashDispenser` + `DenominationStrategy`',
+              'The note-selection algorithm (greedy, or a smarter DP variant for exotic denominations) is swappable without touching `CashDispenser`.',
+            ],
+            [
+              'Chain of Responsibility',
+              'Authentication pipeline (`AuthStep`)',
+              'Card status → expiry → PIN → attempt-limit checks are independent, ordered, and each can short-circuit — new checks (e.g. fraud score) slot in without touching existing steps.',
+            ],
+            [
+              'Dependency Inversion',
+              '`ATM` depends on `BankService` interface',
+              "Decouples the machine from a specific bank's ledger implementation; enables mocking in tests and multi-bank support.",
+            ],
+            [
+              'Factory Method',
+              '`TransactionFactory.create(type, ...)`',
+              'Centralizes construction of the right `Transaction` subclass from a `TransactionType`, keeping `ATM` free of a big switch statement.',
+            ],
+            [
+              'Command (optional)',
+              '`Transaction.execute()`',
+              'Each transaction is a self-contained, executable, loggable unit — useful if you want an undo/audit trail.',
+            ],
           ],
         },
         {
@@ -727,25 +804,44 @@ public interface BankService {
       blocks: [
         {
           type: 'markdown',
-          value: 'Interviewers often push into one of these directions after the base design is solid:',
+          value:
+            'Interviewers often push into one of these directions after the base design is solid:',
         },
         {
           type: 'table',
           headers: ['Extension', 'Design change'],
           rows: [
-            ['Multi-bank ATM network', 'Introduce a `BankRouter` that inspects the card BIN/issuer and picks the right `BankService`; `ATM` still only knows the interface.'],
-            ['Multi-currency', '`Money` becomes a value object with currency; `CashDispenser` becomes per-currency, and `DenominationStrategy` operates per currency.'],
-            ['Cardless / mobile withdrawal', 'Add a `WithdrawalCode` entity generated by a mobile app; a new `CodeInsertedState` replaces `CardInsertedState` in that flow — the rest of the state machine is untouched.'],
-            ['Fraud detection', 'Add a `FraudCheckStep` into the `AuthStep` chain (e.g. velocity checks, geo-mismatch) without touching existing steps.'],
-            ['Offline resilience', 'Queue debits locally if the bank link drops, replay on reconnect with idempotency keys per transaction id — call out eventual consistency risk.'],
-            ['Concurrent access to one account', 'Bank-side optimistic locking (`version` column) or a per-account mutex/DB row lock so two ATMs cannot both debit past the balance.'],
+            [
+              'Multi-bank ATM network',
+              'Introduce a `BankRouter` that inspects the card BIN/issuer and picks the right `BankService`; `ATM` still only knows the interface.',
+            ],
+            [
+              'Multi-currency',
+              '`Money` becomes a value object with currency; `CashDispenser` becomes per-currency, and `DenominationStrategy` operates per currency.',
+            ],
+            [
+              'Cardless / mobile withdrawal',
+              'Add a `WithdrawalCode` entity generated by a mobile app; a new `CodeInsertedState` replaces `CardInsertedState` in that flow — the rest of the state machine is untouched.',
+            ],
+            [
+              'Fraud detection',
+              'Add a `FraudCheckStep` into the `AuthStep` chain (e.g. velocity checks, geo-mismatch) without touching existing steps.',
+            ],
+            [
+              'Offline resilience',
+              'Queue debits locally if the bank link drops, replay on reconnect with idempotency keys per transaction id — call out eventual consistency risk.',
+            ],
+            [
+              'Concurrent access to one account',
+              'Bank-side optimistic locking (`version` column) or a per-account mutex/DB row lock so two ATMs cannot both debit past the balance.',
+            ],
           ],
         },
         {
           type: 'callout',
           variant: 'warning',
           title: 'Common pitfall to avoid',
-          body: 'Don\'t let `ATM` know about `Account` internals or SQL — it should only ever talk to `BankService`. Leaking bank-side details into the machine class is the fastest way to fail an LLD interview on separation of concerns.',
+          body: "Don't let `ATM` know about `Account` internals or SQL — it should only ever talk to `BankService`. Leaking bank-side details into the machine class is the fastest way to fail an LLD interview on separation of concerns.",
         },
       ],
     },
@@ -767,7 +863,8 @@ public interface BankService {
                 'With flags (`cardInserted`, `authenticated`, ...) every method needs nested conditionals to check which combination is valid, and invalid combinations are possible by construction. A `State` object makes only the valid operations available in each phase, and adding a new phase (e.g. `DispensingCashState`) does not touch existing state classes — Open/Closed in practice.',
             },
             {
-              question: 'How do you guarantee the bank is never debited without cash being dispensed, or vice versa?',
+              question:
+                'How do you guarantee the bank is never debited without cash being dispensed, or vice versa?',
               answer:
                 'Debit **first**, then dispense. If dispensing throws (jam, denomination shortfall), immediately **credit back** the same amount before returning a failure — a manual compensating transaction, i.e. a lightweight saga. The alternative — dispense first, debit after — risks giving away cash with no way to claw it back, so debit-then-dispense-then-compensate is the safer order.',
             },
@@ -777,14 +874,15 @@ public interface BankService {
                 'The "which notes to use" decision is an algorithm in its own right. Greedy is fast but not optimal/complete for arbitrary denominations; a DP "coin change" variant is complete but slower. Wrapping this behind `DenominationStrategy` lets you swap algorithms (or unit test each in isolation) without touching `CashDispenser`.',
             },
             {
-              question: 'Why Chain of Responsibility for authentication instead of one big if/else?',
+              question:
+                'Why Chain of Responsibility for authentication instead of one big if/else?',
               answer:
                 'Card-status, expiry, PIN, and attempt-limit checks are independent, ordered rules that can each short-circuit the pipeline. Chain of Responsibility lets you add, remove, or reorder checks (e.g. insert a fraud-score step) by rewiring the chain, without editing existing step classes.',
             },
             {
               question: 'How would you support multiple banks from one ATM?',
               answer:
-                'Keep `BankService` as the interface `ATM` depends on. Add a `BankRouter implements BankService` that inspects the card\'s issuer/BIN and delegates to the correct concrete bank client. `ATM` code does not change at all — this is the Dependency Inversion Principle paying off.',
+                "Keep `BankService` as the interface `ATM` depends on. Add a `BankRouter implements BankService` that inspects the card's issuer/BIN and delegates to the correct concrete bank client. `ATM` code does not change at all — this is the Dependency Inversion Principle paying off.",
             },
             {
               question: 'What happens on 3 consecutive wrong PIN attempts?',
@@ -797,14 +895,15 @@ public interface BankService {
                 'Because `ATM` only depends on the `BankService` and `DenominationStrategy` interfaces, tests inject fakes/mocks: a fake `BankService` returning canned balances/auth results, and a fake dispenser inventory. You assert state transitions and `TransactionResult`s without touching any physical device.',
             },
             {
-              question: 'Withdraw vs Transfer — why do they look structurally different in your design?',
+              question:
+                'Withdraw vs Transfer — why do they look structurally different in your design?',
               answer:
                 'Withdrawal moves money **out of the bank into the physical world** (cash), so the ATM must locally coordinate a debit + a dispense + a possible reversal. Transfer moves money **between two bank accounts only** — no physical component — so it can delegate entirely to `bank.transfer(...)` and let the bank guarantee atomicity server-side.',
             },
             {
               question: 'How would you add a daily withdrawal limit?',
               answer:
-                'Track `withdrawnToday` on `Account` (or as a counter in the bank\'s ledger), reset by a scheduled job at midnight. `WithdrawTransaction.execute()` checks `amount + withdrawnToday <= dailyLimit` before debiting — a simple guard clause, no new pattern needed.',
+                "Track `withdrawnToday` on `Account` (or as a counter in the bank's ledger), reset by a scheduled job at midnight. `WithdrawTransaction.execute()` checks `amount + withdrawnToday <= dailyLimit` before debiting — a simple guard clause, no new pattern needed.",
             },
           ],
         },

@@ -478,7 +478,11 @@ CREATE TABLE orders (
             ['Search index', 'Elasticsearch', 'Full-text + facets + ranking'],
             ['Shopping cart', 'DynamoDB', 'Always-writable, conflict merge'],
             ['Inventory', 'Strongly-consistent SQL / Redis', 'Atomic decrement, no oversell, CP'],
-            ['Orders + payments', 'Sharded SQL', 'Transactions, effectively-once via idempotency, CP'],
+            [
+              'Orders + payments',
+              'Sharded SQL',
+              'Transactions, effectively-once via idempotency, CP',
+            ],
             ['Order/inventory events', 'Kafka', 'Decouple fulfillment/notify/analytics'],
             ['Images / assets', 'S3 + CDN', 'Large, static, cacheable'],
           ],

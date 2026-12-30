@@ -24,9 +24,24 @@ const content: DesignContent = {
           caption: 'The three semantics.',
           headers: ['Semantic', 'Deliveries', 'Typical failure mode', 'When to use'],
           rows: [
-            ['At-most-once', '0 or 1', 'Lost messages on crash', 'Metrics, logs, best-effort signals'],
-            ['At-least-once', '≥ 1', 'Duplicates after retry', 'Default for queues + idempotent handlers'],
-            ['Exactly / effectively-once', '1 effect', 'Complex; needs dedupe/txn', 'Payments, inventory, unique emails'],
+            [
+              'At-most-once',
+              '0 or 1',
+              'Lost messages on crash',
+              'Metrics, logs, best-effort signals',
+            ],
+            [
+              'At-least-once',
+              '≥ 1',
+              'Duplicates after retry',
+              'Default for queues + idempotent handlers',
+            ],
+            [
+              'Exactly / effectively-once',
+              '1 effect',
+              'Complex; needs dedupe/txn',
+              'Payments, inventory, unique emails',
+            ],
           ],
         },
       ],
@@ -77,8 +92,16 @@ const content: DesignContent = {
             ['acks', '1', 'Leader ack only; risk of loss on leader fail'],
             ['acks', 'all / -1', 'ISR replicas ack; stronger durability'],
             ['enable.idempotence', 'true', 'Broker dedupes producer retries (PID + seq)'],
-            ['transactional.id', 'set', 'Atomic multi-partition writes + EOS consume-transform-produce'],
-            ['Consumer offset', 'auto vs manual', 'Commit after success → at-least-once; before → at-most-once'],
+            [
+              'transactional.id',
+              'set',
+              'Atomic multi-partition writes + EOS consume-transform-produce',
+            ],
+            [
+              'Consumer offset',
+              'auto vs manual',
+              'Commit after success → at-least-once; before → at-most-once',
+            ],
           ],
         },
         {
@@ -103,11 +126,27 @@ const content: DesignContent = {
           caption: 'When to use each.',
           headers: ['Workload', 'Preferred semantic', 'Why'],
           rows: [
-            ['Clickstream / metrics', 'At-most-once or at-least-once', 'Loss or dupes are tolerable; prioritize throughput'],
-            ['Job queues / emails', 'At-least-once + idempotency', 'Must not lose; dupes filtered by send-id'],
-            ['Payments / inventory', 'Effectively-once', 'Unique constraint or ledger idempotency key'],
+            [
+              'Clickstream / metrics',
+              'At-most-once or at-least-once',
+              'Loss or dupes are tolerable; prioritize throughput',
+            ],
+            [
+              'Job queues / emails',
+              'At-least-once + idempotency',
+              'Must not lose; dupes filtered by send-id',
+            ],
+            [
+              'Payments / inventory',
+              'Effectively-once',
+              'Unique constraint or ledger idempotency key',
+            ],
             ['Log aggregation', 'At-least-once', 'Downstream aggregation often dedupes'],
-            ['CDC / stream ETL', 'At-least-once or Kafka EOS', 'Replay-safe sinks with upsert keys'],
+            [
+              'CDC / stream ETL',
+              'At-least-once or Kafka EOS',
+              'Replay-safe sinks with upsert keys',
+            ],
           ],
         },
         {

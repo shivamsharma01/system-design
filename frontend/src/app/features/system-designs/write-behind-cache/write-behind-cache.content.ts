@@ -71,12 +71,27 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce view counters', 'Increment in Redis; flush aggregated counts to analytics DB every 30s'],
-            ['Food delivery driver GPS pings', 'Write-behind location cache; batch insert trajectory to time-series store'],
-            ['Social like counts', 'Hot counters in cache; periodic merge to Postgres — acceptable slight loss'],
+            [
+              'E-commerce view counters',
+              'Increment in Redis; flush aggregated counts to analytics DB every 30s',
+            ],
+            [
+              'Food delivery driver GPS pings',
+              'Write-behind location cache; batch insert trajectory to time-series store',
+            ],
+            [
+              'Social like counts',
+              'Hot counters in cache; periodic merge to Postgres — acceptable slight loss',
+            ],
             ['CDN edge logs', 'Buffer impressions at edge; async ship to object storage'],
-            ['Session activity timestamps', 'Update last_seen in cache; flush idle sessions on interval'],
-            ['Gaming leaderboards', 'Fast score updates in Redis sorted sets; snapshot to DB for durability'],
+            [
+              'Session activity timestamps',
+              'Update last_seen in cache; flush idle sessions on interval',
+            ],
+            [
+              'Gaming leaderboards',
+              'Fast score updates in Redis sorted sets; snapshot to DB for durability',
+            ],
           ],
         },
       ],

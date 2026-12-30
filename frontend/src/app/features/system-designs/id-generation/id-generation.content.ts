@@ -29,7 +29,12 @@ const content: DesignContent = {
             ['UUID v7', 'Yes (time)', 'None', 'Yes'],
             ['Snowflake', 'Yes (time)', 'Worker ID assignment', 'Yes (per worker)'],
             ['Base62 counter', 'Yes', 'Central counter / ranges', 'No (needs allocator)'],
-            ['Ticket / leaf ranges', 'Yes (within range)', 'Periodic batch fetch', 'Yes between refreshes'],
+            [
+              'Ticket / leaf ranges',
+              'Yes (within range)',
+              'Periodic batch fetch',
+              'Yes between refreshes',
+            ],
           ],
         },
       ],

@@ -68,7 +68,10 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['DynamoDB / Cassandra', 'Quorum writes; reads may be stale without strongly consistent read flag'],
+            [
+              'DynamoDB / Cassandra',
+              'Quorum writes; reads may be stale without strongly consistent read flag',
+            ],
             ['DNS', 'TTL propagation — old IP until caches expire globally'],
             ['CDN', 'Cache invalidation — edge may serve stale asset briefly'],
             ['Social feeds', 'New post visible to author before all followers'],

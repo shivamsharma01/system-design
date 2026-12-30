@@ -49,7 +49,10 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['UI frameworks', 'DOM/button click listeners; RxJS subjects in Angular; Vue watchers — React is not classical Observer'],
+            [
+              'UI frameworks',
+              'DOM/button click listeners; RxJS subjects in Angular; Vue watchers — React is not classical Observer',
+            ],
             ['Reactive libs', 'RxJava / Reactive Streams subscribers'],
             ['Domain events', 'In-process listeners after OrderPlaced'],
             ['MVC classic', 'Views observing model changes'],

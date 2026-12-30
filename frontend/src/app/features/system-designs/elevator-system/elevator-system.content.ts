@@ -29,12 +29,30 @@ const content: DesignContent = {
           caption: 'What a strong answer demonstrates.',
           headers: ['Evaluated skill', 'What to show'],
           rows: [
-            ['State modeling', 'A clean `Direction`/`State` enum-driven car that cannot enter invalid transitions'],
-            ['Scheduling algorithms', 'SCAN/LOOK reasoning: why answering requests "along the way" beats FCFS'],
-            ['Design patterns', 'State (car lifecycle), Strategy (scheduling), Observer (button/display updates)'],
-            ['Multi-car dispatch', 'A controller assigning each hall call to the best car, not just car #1'],
-            ['Concurrency', 'Request queues shared between the controller thread and each car thread must be safe'],
-            ['Extensibility', 'Adding double-deck cars, VIP/express floors, or capacity limits without a rewrite'],
+            [
+              'State modeling',
+              'A clean `Direction`/`State` enum-driven car that cannot enter invalid transitions',
+            ],
+            [
+              'Scheduling algorithms',
+              'SCAN/LOOK reasoning: why answering requests "along the way" beats FCFS',
+            ],
+            [
+              'Design patterns',
+              'State (car lifecycle), Strategy (scheduling), Observer (button/display updates)',
+            ],
+            [
+              'Multi-car dispatch',
+              'A controller assigning each hall call to the best car, not just car #1',
+            ],
+            [
+              'Concurrency',
+              'Request queues shared between the controller thread and each car thread must be safe',
+            ],
+            [
+              'Extensibility',
+              'Adding double-deck cars, VIP/express floors, or capacity limits without a rewrite',
+            ],
           ],
         },
         {
@@ -109,11 +127,26 @@ const content: DesignContent = {
             ['F1', 'A passenger can press a hall button (floor + direction) from any landing'],
             ['F2', 'A passenger inside a car can press a car button (destination floor)'],
             ['F3', 'The controller assigns each hall call to exactly one elevator car'],
-            ['F4', 'Each car serves its pending requests in an efficient order (not necessarily arrival order)'],
-            ['F5', 'A car opens its doors at a floor when it has a pending stop there, then closes after a dwell time'],
-            ['F6', 'The system reports each car\'s current floor, direction, and door state (for displays)'],
-            ['F7', 'A car reverses direction only when it has no further requests ahead in its current direction'],
-            ['F8', 'Support marking a car out-of-service (maintenance) so the controller stops assigning it new hall calls'],
+            [
+              'F4',
+              'Each car serves its pending requests in an efficient order (not necessarily arrival order)',
+            ],
+            [
+              'F5',
+              'A car opens its doors at a floor when it has a pending stop there, then closes after a dwell time',
+            ],
+            [
+              'F6',
+              "The system reports each car's current floor, direction, and door state (for displays)",
+            ],
+            [
+              'F7',
+              'A car reverses direction only when it has no further requests ahead in its current direction',
+            ],
+            [
+              'F8',
+              'Support marking a car out-of-service (maintenance) so the controller stops assigning it new hall calls',
+            ],
           ],
         },
         {
@@ -124,11 +157,26 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['N1', 'Thread safety — concurrent button presses must never be lost or double-counted'],
-            ['N2', 'Fairness/efficiency — average wait time should beat naive first-come-first-served across floors'],
-            ['N3', 'Extensibility — new dispatch/scheduling strategies pluggable without touching the car state machine'],
-            ['N4', 'Consistency — a car is in exactly one `State` at any instant; no illegal transitions (e.g. moving with doors open)'],
-            ['N5', 'Responsiveness — deciding which car answers a hall call should be O(number of cars), not O(all historical requests)'],
+            [
+              'N1',
+              'Thread safety — concurrent button presses must never be lost or double-counted',
+            ],
+            [
+              'N2',
+              'Fairness/efficiency — average wait time should beat naive first-come-first-served across floors',
+            ],
+            [
+              'N3',
+              'Extensibility — new dispatch/scheduling strategies pluggable without touching the car state machine',
+            ],
+            [
+              'N4',
+              'Consistency — a car is in exactly one `State` at any instant; no illegal transitions (e.g. moving with doors open)',
+            ],
+            [
+              'N5',
+              'Responsiveness — deciding which car answers a hall call should be O(number of cars), not O(all historical requests)',
+            ],
           ],
         },
         {
@@ -153,15 +201,39 @@ const content: DesignContent = {
           caption: 'Core classes and their responsibilities.',
           headers: ['Entity', 'Responsibility'],
           rows: [
-            ['`ElevatorController`', 'Owns all `ElevatorCar`s; receives hall calls; dispatches each to the best car via a `DispatchStrategy`'],
-            ['`ElevatorCar`', 'One physical cabin: current floor, `Direction`, `ElevatorState`, `Door`, and its own pending-stops set'],
+            [
+              '`ElevatorController`',
+              'Owns all `ElevatorCar`s; receives hall calls; dispatches each to the best car via a `DispatchStrategy`',
+            ],
+            [
+              '`ElevatorCar`',
+              'One physical cabin: current floor, `Direction`, `ElevatorState`, `Door`, and its own pending-stops set',
+            ],
             ['`Door`', 'Simple state holder: `OPEN` / `CLOSED`, with `open()`/`close()`'],
-            ['`ElevatorState`', 'Enum: `IDLE`, `MOVING_UP`, `MOVING_DOWN`, `DOOR_OPEN` (car-level state machine)'],
-            ['`Direction`', 'Enum: `UP`, `DOWN`, `NONE` (car\'s current or requested travel direction)'],
-            ['`Request`', 'Abstract base for a pending stop; subclasses `HallRequest` (floor + direction) and `CarRequest` (destination floor)'],
-            ['`SchedulingStrategy`', 'Interface: given a car\'s current state + pending requests, what is the next floor to serve? (SCAN/LOOK vs FCFS)'],
-            ['`DispatchStrategy`', 'Interface: given a new hall call + all cars, which car should take it?'],
-            ['`Display` / `ElevatorListener`', 'Observer notified on floor/direction/door changes to update panels'],
+            [
+              '`ElevatorState`',
+              'Enum: `IDLE`, `MOVING_UP`, `MOVING_DOWN`, `DOOR_OPEN` (car-level state machine)',
+            ],
+            [
+              '`Direction`',
+              "Enum: `UP`, `DOWN`, `NONE` (car's current or requested travel direction)",
+            ],
+            [
+              '`Request`',
+              'Abstract base for a pending stop; subclasses `HallRequest` (floor + direction) and `CarRequest` (destination floor)',
+            ],
+            [
+              '`SchedulingStrategy`',
+              "Interface: given a car's current state + pending requests, what is the next floor to serve? (SCAN/LOOK vs FCFS)",
+            ],
+            [
+              '`DispatchStrategy`',
+              'Interface: given a new hall call + all cars, which car should take it?',
+            ],
+            [
+              '`Display` / `ElevatorListener`',
+              'Observer notified on floor/direction/door changes to update panels',
+            ],
           ],
         },
         {
@@ -344,7 +416,7 @@ const content: DesignContent = {
             [
               'State',
               '`ElevatorState` (`IDLE`, `MOVING_UP`, `MOVING_DOWN`, `DOOR_OPEN`) driving `ElevatorCar.step()`',
-              'The car\'s legal next actions depend entirely on its current state — doors cannot open while moving, direction cannot flip while doors are open. Encoding this as explicit states (rather than boolean flags) prevents illegal combinations',
+              "The car's legal next actions depend entirely on its current state — doors cannot open while moving, direction cannot flip while doors are open. Encoding this as explicit states (rather than boolean flags) prevents illegal combinations",
             ],
             [
               'Strategy',
@@ -765,7 +837,7 @@ public final class NearestCarDispatchStrategy implements DispatchStrategy {
             ],
             [
               'Persisting state across a controller restart',
-              'Persist pending requests (hall + car) to a durable queue/DB and recover each car\'s `currentFloor` from a physical position sensor on boot, replaying unfinished requests into fresh in-memory queues.',
+              "Persist pending requests (hall + car) to a durable queue/DB and recover each car's `currentFloor` from a physical position sensor on boot, replaying unfinished requests into fresh in-memory queues.",
             ],
             [
               'Testing the scheduling algorithm',
@@ -783,9 +855,10 @@ public final class NearestCarDispatchStrategy implements DispatchStrategy {
           type: 'interviewQa',
           items: [
             {
-              question: 'Walk through your elevator car\'s state machine — what states exist and what triggers each transition?',
+              question:
+                "Walk through your elevator car's state machine — what states exist and what triggers each transition?",
               answer:
-                'Four states: `IDLE` (no pending stops), `MOVING_UP`/`MOVING_DOWN` (heading toward the next scheduled stop), and `DOOR_OPEN` (stopped, dwelling). `IDLE` → `MOVING_*` when a stop is added; `MOVING_*` → `DOOR_OPEN` when `currentFloor` equals the scheduling strategy\'s chosen stop; `DOOR_OPEN` → `IDLE` or `MOVING_*` after the dwell timer expires, depending on whether more stops remain. Crucially, `addStop()` can never directly flip the door or force reverse mid-transit — only `step()` drives transitions, keeping the machine deterministic.',
+                "Four states: `IDLE` (no pending stops), `MOVING_UP`/`MOVING_DOWN` (heading toward the next scheduled stop), and `DOOR_OPEN` (stopped, dwelling). `IDLE` → `MOVING_*` when a stop is added; `MOVING_*` → `DOOR_OPEN` when `currentFloor` equals the scheduling strategy's chosen stop; `DOOR_OPEN` → `IDLE` or `MOVING_*` after the dwell timer expires, depending on whether more stops remain. Crucially, `addStop()` can never directly flip the door or force reverse mid-transit — only `step()` drives transitions, keeping the machine deterministic.",
             },
             {
               question: 'Why is LOOK better than pure FCFS, and are there cases FCFS still wins?',
@@ -793,27 +866,32 @@ public final class NearestCarDispatchStrategy implements DispatchStrategy {
                 'LOOK serves every pending stop it passes while continuing in one direction, minimizing direction reversals and average wait time under normal load. FCFS can "win" only in a fairness sense — the very first requester is guaranteed to be served first, which some safety-critical or SLA-bound systems might prefer over strict throughput optimization. In practice almost all real elevators use a SCAN/LOOK variant.',
             },
             {
-              question: 'How does the controller decide which of several cars answers a new hall call?',
+              question:
+                'How does the controller decide which of several cars answers a new hall call?',
               answer:
                 'Score each in-service car by estimated ticks/time to reach the requested floor, but first filter out cars that would have to reverse direction to serve it (a car moving up on floor 2 should not be picked for a same-direction call the car has already passed). Pick the minimum-cost car among eligible ones; fall back to nearest-any-car if none qualify without reversing.',
             },
             {
-              question: 'Where exactly could two hall-call requests interfere with each other, and how do you prevent it?',
+              question:
+                'Where exactly could two hall-call requests interfere with each other, and how do you prevent it?',
               answer:
                 '"Select best car" (read all cars\' state) and "commit the stop to that car" (write) must be atomic, or two near-simultaneous requests could both read the same idle car as best before either commits — double-assigning that car and starving another. Wrapping `selectCar` + `addStop` in one `synchronized(dispatchLock)` block in the controller closes that gap.',
             },
             {
-              question: 'Why model HallRequest and CarRequest as separate types instead of one Request class with nullable direction?',
+              question:
+                'Why model HallRequest and CarRequest as separate types instead of one Request class with nullable direction?',
               answer:
                 'A hall call always has a direction (UP/DOWN) but no car yet; a car call always has a car but no direction choice (already committed). Separate subclasses of a common `Request` avoid nullable fields and let each type carry only meaningful data — cleaner than one bag-of-optional-fields class, and it is easy to add a third request type (e.g. a maintenance recall) later.',
             },
             {
-              question: 'How would you unit test the scheduling and dispatch logic without spinning up real threads or timers?',
+              question:
+                'How would you unit test the scheduling and dispatch logic without spinning up real threads or timers?',
               answer:
                 'Keep `SchedulingStrategy.nextStop(car)` and `DispatchStrategy.selectCar(cars, request)` as pure functions over the current observable state (floor, direction, pending stops) — no internal timers or side effects. Construct `ElevatorCar` instances in specific states/queues directly and assert on the returned floor/car, entirely decoupled from the `step()` simulation loop.',
             },
             {
-              question: 'What is the difference between State and Strategy in this design, and could you have used just one?',
+              question:
+                'What is the difference between State and Strategy in this design, and could you have used just one?',
               answer:
                 'State (`ElevatorState`) governs what is mechanically legal right now (can\'t open doors while moving). Strategy (`SchedulingStrategy`, `DispatchStrategy`) governs a policy choice among legal options (which legal next floor is "best"). You could technically fold scheduling logic into the state machine, but that couples safety-critical transitions to a frequently-changing optimization policy — separating them lets you swap LOOK for a smarter ML-based scheduler without touching state-transition code.',
             },
@@ -823,9 +901,10 @@ public final class NearestCarDispatchStrategy implements DispatchStrategy {
                 '`setOutOfService(true)` immediately removes it from `DispatchStrategy` candidate lists for new hall calls, but its currently pending stops should still be honored (passengers already inside deserve to be dropped off) — then the controller reassigns any *not-yet-picked-up* hall calls originally routed to it to other cars.',
             },
             {
-              question: 'How would this design change for destination-dispatch elevators (choose your floor from a lobby kiosk)?',
+              question:
+                'How would this design change for destination-dispatch elevators (choose your floor from a lobby kiosk)?',
               answer:
-                'The hall request gains a destination floor upfront, so the controller can group multiple passengers heading to nearby floors into the same car before boarding — turning dispatch into a bin-packing-like optimization rather than a simple nearest-car lookup. The car-level state machine and `SchedulingStrategy` stay largely the same; only `HallRequest`\'s shape and `DispatchStrategy`\'s scoring function change, which is a good sign the abstraction boundaries were drawn correctly.',
+                "The hall request gains a destination floor upfront, so the controller can group multiple passengers heading to nearby floors into the same car before boarding — turning dispatch into a bin-packing-like optimization rather than a simple nearest-car lookup. The car-level state machine and `SchedulingStrategy` stay largely the same; only `HallRequest`'s shape and `DispatchStrategy`'s scoring function change, which is a good sign the abstraction boundaries were drawn correctly.",
             },
             {
               question: 'SCAN vs LOOK difference?',
@@ -855,10 +934,10 @@ public final class NearestCarDispatchStrategy implements DispatchStrategy {
           variant: 'summary',
           title: 'Key takeaways',
           body:
-            '1. Separate three layers: a car\'s **State** machine (legal transitions), a car\'s **SchedulingStrategy** (serve order, e.g. LOOK), and the controller\'s **DispatchStrategy** (which car gets a new hall call).\n' +
+            "1. Separate three layers: a car's **State** machine (legal transitions), a car's **SchedulingStrategy** (serve order, e.g. LOOK), and the controller's **DispatchStrategy** (which car gets a new hall call).\n" +
             '2. **LOOK/SCAN** beats naive FCFS by serving every pending stop passed along the current direction, minimizing reversals.\n' +
             '3. Model **HallRequest** and **CarRequest** as distinct types — direction belongs to hall calls, not car calls.\n' +
-            '4. Protect the **dispatch decision** (read-all-cars, then write-one-car) with a single lock to prevent double-assignment; protect each car\'s own request set with a concurrent collection.\n' +
+            "4. Protect the **dispatch decision** (read-all-cars, then write-one-car) with a single lock to prevent double-assignment; protect each car's own request set with a concurrent collection.\n" +
             '5. Keep `SchedulingStrategy`/`DispatchStrategy` as pure functions over observable state — it makes them trivially unit-testable and swappable for extensions (zones, capacity, destination-dispatch).',
         },
       ],

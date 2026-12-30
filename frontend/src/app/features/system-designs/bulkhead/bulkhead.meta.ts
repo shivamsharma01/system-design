@@ -12,7 +12,12 @@ export const BULKHEAD_META: DesignMeta = {
   difficulty: 'intermediate',
   readingTimeMin: 12,
   status: 'published',
-  keywords: ['resource isolation', 'thread pool partition', 'connection pool', 'failure containment'],
+  keywords: [
+    'resource isolation',
+    'thread pool partition',
+    'connection pool',
+    'failure containment',
+  ],
   dateAdded: '2026-07-10',
   popularity: 86,
   icon: 'BH',

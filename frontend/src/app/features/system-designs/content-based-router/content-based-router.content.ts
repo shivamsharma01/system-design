@@ -62,7 +62,10 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['E-commerce', 'Route returns by product category to different warehouse systems'],
-            ['Banking', 'Route transactions by amount threshold to standard vs enhanced fraud review'],
+            [
+              'Banking',
+              'Route transactions by amount threshold to standard vs enhanced fraud review',
+            ],
             ['Log ingestion', 'Parse `level=ERROR` to PagerDuty path; DEBUG dropped or sampled'],
             ['IoT', 'Device type in payload → HVAC vs security processing pipelines'],
             ['Global apps', 'Country code in order → region-specific tax and shipping services'],

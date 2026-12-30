@@ -65,7 +65,10 @@ const content: DesignContent = {
             ['Games', 'Per-entity actors for NPCs or sessions'],
             ['IoT', 'Device actors handling telemetry streams'],
             ['Finance', 'Per-account actors serializing balance updates'],
-            ['UI / desktop', 'Actor-like message loops (e.g. historical Smalltalk, modern variants)'],
+            [
+              'UI / desktop',
+              'Actor-like message loops (e.g. historical Smalltalk, modern variants)',
+            ],
           ],
         },
       ],

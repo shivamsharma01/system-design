@@ -35,7 +35,10 @@ const content: DesignContent = {
             ['`MatchingStrategy`', 'Finds the best available driver for a trip request'],
             ['`PricingStrategy`', 'Computes the fare estimate/final fare for a trip'],
             ['`TripState`', 'State machine driving valid transitions of a `Trip`'],
-            ['`NotificationService`', 'Observer subject that pushes trip-status events to rider/driver apps'],
+            [
+              '`NotificationService`',
+              'Observer subject that pushes trip-status events to rider/driver apps',
+            ],
           ],
         },
       ],
@@ -49,29 +52,36 @@ const content: DesignContent = {
           title: 'Questions to ask the interviewer',
           items: [
             {
-              question: 'Are we designing the in-process class model, or the distributed system (geo-sharding, message queues, multi-region)?',
+              question:
+                'Are we designing the in-process class model, or the distributed system (geo-sharding, message queues, multi-region)?',
               answer:
                 'Confirm **LLD**: classes, interfaces, and patterns for matching/pricing/trip lifecycle inside one service. We will treat driver locations as an in-memory index for the class design, and call out that a real system would shard this geospatially — but we will not design that sharding.',
             },
             {
               question: 'Do we need to support multiple vehicle types (auto, sedan, SUV, pool)?',
-              answer: 'Yes — `Vehicle` has a `VehicleType`, and matching filters by the type the rider requested.',
+              answer:
+                'Yes — `Vehicle` has a `VehicleType`, and matching filters by the type the rider requested.',
             },
             {
-              question: 'What is the matching strategy: nearest driver only, or does it factor in ratings/ETA?',
-              answer: 'Start with **nearest available driver** by straight-line distance; mention it as a `MatchingStrategy` so ETA-aware or rating-weighted matching can be swapped in later.',
+              question:
+                'What is the matching strategy: nearest driver only, or does it factor in ratings/ETA?',
+              answer:
+                'Start with **nearest available driver** by straight-line distance; mention it as a `MatchingStrategy` so ETA-aware or rating-weighted matching can be swapped in later.',
             },
             {
               question: 'How is pricing determined — flat rate, distance+time, surge?',
-              answer: 'Base fare + per-km + per-minute, multiplied by a surge factor from current demand — modeled as a `PricingStrategy` so promo codes or flat night-rates can be added independently.',
+              answer:
+                'Base fare + per-km + per-minute, multiplied by a surge factor from current demand — modeled as a `PricingStrategy` so promo codes or flat night-rates can be added independently.',
             },
             {
               question: 'Can a rider or driver cancel mid-trip, and does that affect fare?',
-              answer: 'Yes — cancellation is only valid in certain `TripStatus` values (e.g. not after `IN_PROGRESS`) and may incur a cancellation fee depending on how late it happens.',
+              answer:
+                'Yes — cancellation is only valid in certain `TripStatus` values (e.g. not after `IN_PROGRESS`) and may incur a cancellation fee depending on how late it happens.',
             },
             {
               question: 'Do we need real-time location tracking during the ride?',
-              answer: 'At the class-design level, note that `Driver.location` is updated periodically and the `Trip` can expose it to the rider — we will not design the streaming pipeline for that.',
+              answer:
+                'At the class-design level, note that `Driver.location` is updated periodically and the `Trip` can expose it to the rider — we will not design the streaming pipeline for that.',
             },
           ],
         },
@@ -92,9 +102,18 @@ const content: DesignContent = {
             ['1', 'Rider requests a trip with pickup/drop `Location` and desired `VehicleType`.'],
             ['2', 'System matches the request with the **nearest available** compatible `Driver`.'],
             ['3', 'Driver can **accept** or **reject** a trip offer within a timeout.'],
-            ['4', 'Trip moves through a well-defined lifecycle: requested → driver assigned → arrived → in progress → completed.'],
-            ['5', 'Fare is estimated at request time and finalized at completion via a pluggable pricing algorithm.'],
-            ['6', 'Either party can cancel while the trip is in a cancellable state; a cancellation fee may apply.'],
+            [
+              '4',
+              'Trip moves through a well-defined lifecycle: requested → driver assigned → arrived → in progress → completed.',
+            ],
+            [
+              '5',
+              'Fare is estimated at request time and finalized at completion via a pluggable pricing algorithm.',
+            ],
+            [
+              '6',
+              'Either party can cancel while the trip is in a cancellable state; a cancellation fee may apply.',
+            ],
             ['7', 'Both rider and driver receive real-time notifications of trip-status changes.'],
             ['8', 'Rider rates the driver (and vice versa) after trip completion.'],
           ],
@@ -107,10 +126,22 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['1', '**Extensibility**: new matching or pricing algorithms should not require changes to `Trip` or the booking flow (OCP).'],
-            ['2', '**Correctness of state**: a `Trip` must never skip or reverse an invalid status transition.'],
-            ['3', '**Decoupled notifications**: trip logic should not know how notifications are delivered (push/SMS).'],
-            ['4', '**Testability**: matching and pricing must be unit-testable in isolation from the rest of the flow.'],
+            [
+              '1',
+              '**Extensibility**: new matching or pricing algorithms should not require changes to `Trip` or the booking flow (OCP).',
+            ],
+            [
+              '2',
+              '**Correctness of state**: a `Trip` must never skip or reverse an invalid status transition.',
+            ],
+            [
+              '3',
+              '**Decoupled notifications**: trip logic should not know how notifications are delivered (push/SMS).',
+            ],
+            [
+              '4',
+              '**Testability**: matching and pricing must be unit-testable in isolation from the rest of the flow.',
+            ],
           ],
         },
       ],
@@ -125,15 +156,36 @@ const content: DesignContent = {
           headers: ['Entity', 'Responsibility'],
           rows: [
             ['`Rider`', 'Id, name, payment method, current active trip (if any)'],
-            ['`Driver`', 'Id, name, `Vehicle`, current `Location`, `DriverStatus` (AVAILABLE/ON_TRIP/OFFLINE)'],
+            [
+              '`Driver`',
+              'Id, name, `Vehicle`, current `Location`, `DriverStatus` (AVAILABLE/ON_TRIP/OFFLINE)',
+            ],
             ['`Vehicle`', 'Plate number, `VehicleType` (AUTO/SEDAN/SUV), capacity'],
             ['`Location`', 'Latitude/longitude value object; supports distance calculation'],
-            ['`Trip`', 'The aggregate root: rider, driver, pickup/drop `Location`, `TripStatus`, fare, timestamps'],
-            ['`MatchingStrategy`', 'Interface: given a request and available drivers, returns the chosen driver'],
-            ['`PricingStrategy`', 'Interface: given trip distance/duration/demand, returns a `Fare`'],
-            ['`TripState`', 'Interface backing the state machine: `RequestedState`, `AssignedState`, `InProgressState`, `CompletedState`, `CancelledState`'],
-            ['`NotificationService`', 'Observer subject publishing trip events to subscribed rider/driver observers'],
-            ['`Rating`', 'Score + comment left by rider about driver or vice versa, linked to a `Trip`'],
+            [
+              '`Trip`',
+              'The aggregate root: rider, driver, pickup/drop `Location`, `TripStatus`, fare, timestamps',
+            ],
+            [
+              '`MatchingStrategy`',
+              'Interface: given a request and available drivers, returns the chosen driver',
+            ],
+            [
+              '`PricingStrategy`',
+              'Interface: given trip distance/duration/demand, returns a `Fare`',
+            ],
+            [
+              '`TripState`',
+              'Interface backing the state machine: `RequestedState`, `AssignedState`, `InProgressState`, `CompletedState`, `CancelledState`',
+            ],
+            [
+              '`NotificationService`',
+              'Observer subject publishing trip events to subscribed rider/driver observers',
+            ],
+            [
+              '`Rating`',
+              'Score + comment left by rider about driver or vice versa, linked to a `Trip`',
+            ],
           ],
         },
         {
@@ -337,7 +389,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Each transition is only legal from the state that currently allows it; fare is finalized on completion.',
+          caption:
+            'Each transition is only legal from the state that currently allows it; fare is finalized on completion.',
           definition: `sequenceDiagram
   participant D as Driver
   participant T as Trip
@@ -368,7 +421,8 @@ const content: DesignContent = {
         },
         {
           type: 'mermaid',
-          caption: 'Cancellation is only valid before IN_PROGRESS, and may incur a fee based on elapsed time.',
+          caption:
+            'Cancellation is only valid before IN_PROGRESS, and may incur a fee based on elapsed time.',
           definition: `sequenceDiagram
   participant Actor as Rider or Driver
   participant T as Trip
@@ -395,11 +449,31 @@ const content: DesignContent = {
           caption: 'Where each pattern earns its place.',
           headers: ['Pattern', 'Applied to', 'Why'],
           rows: [
-            ['State', '`Trip` + `TripState` hierarchy', 'A trip\'s valid operations depend entirely on its current status; each state class enforces its own legal transitions instead of a scattered set of status checks in `Trip`.'],
-            ['Strategy', '`MatchingStrategy`, `PricingStrategy`', 'Matching (nearest vs ETA-aware vs rating-weighted) and pricing (flat vs surge vs promo) are independent algorithms that must evolve without touching `RideBookingService` or `Trip`.'],
-            ['Observer', '`NotificationService` + `TripObserver`', 'Rider and driver apps need to react to trip events (assigned, arrived, started, completed, cancelled) without `Trip` knowing about push notification providers or app-specific delivery.'],
-            ['Facade', '`RideBookingService`', 'Presents one entry point (`requestTrip`, `acceptTrip`, `completeTrip`) over matching, pricing, driver indexing, and trip creation.'],
-            ['Factory Method', 'Fare object construction per pricing strategy', 'Different strategies build different `Fare` breakdowns (surge multiplier, promo discount) behind a common `Fare` value object.'],
+            [
+              'State',
+              '`Trip` + `TripState` hierarchy',
+              "A trip's valid operations depend entirely on its current status; each state class enforces its own legal transitions instead of a scattered set of status checks in `Trip`.",
+            ],
+            [
+              'Strategy',
+              '`MatchingStrategy`, `PricingStrategy`',
+              'Matching (nearest vs ETA-aware vs rating-weighted) and pricing (flat vs surge vs promo) are independent algorithms that must evolve without touching `RideBookingService` or `Trip`.',
+            ],
+            [
+              'Observer',
+              '`NotificationService` + `TripObserver`',
+              'Rider and driver apps need to react to trip events (assigned, arrived, started, completed, cancelled) without `Trip` knowing about push notification providers or app-specific delivery.',
+            ],
+            [
+              'Facade',
+              '`RideBookingService`',
+              'Presents one entry point (`requestTrip`, `acceptTrip`, `completeTrip`) over matching, pricing, driver indexing, and trip creation.',
+            ],
+            [
+              'Factory Method',
+              'Fare object construction per pricing strategy',
+              'Different strategies build different `Fare` breakdowns (surge multiplier, promo discount) behind a common `Fare` value object.',
+            ],
           ],
         },
         {
@@ -661,19 +735,37 @@ public class RiderAppNotifier implements TripObserver {
           type: 'table',
           headers: ['Extension', 'Design change'],
           rows: [
-            ['Ride pooling / shared rides', 'A `Trip` gains multiple `Rider` legs with independent pickup/drop and a fare-splitting `PricingStrategy` — the state machine gains a `WAITING_FOR_CO_RIDER` nuance.'],
-            ['Scheduled rides', 'Add a `ScheduledTripRequest` that the matching engine picks up at `T-minus-N minutes`; reuses the same `Trip`/`MatchingStrategy` once activated.'],
-            ['Multiple candidate offers in parallel', 'Instead of offering one driver at a time, `RideBookingService` broadcasts to top-K candidates and takes the first `accept` — matching becomes "first accept wins" with the others auto-declined.'],
-            ['Driver-side trip requests queue', 'A `Driver` could see multiple pending offers; introduce a per-driver offer queue with expiry instead of a single blocking `offer()` call.'],
-            ['Promo codes / loyalty pricing', 'Wrap any `PricingStrategy` with a `PromoDiscountPricing` decorator — composition over modifying `DistanceTimePricing` directly (Decorator pairs naturally with Strategy here).'],
-            ['At-scale geo lookup (HLD boundary)', 'Swap the in-memory `DriverLocationIndex` for a geospatial index (e.g. geohash/quad-tree service, Redis geo) — the `MatchingStrategy` interface is unaffected, only the candidate-fetch step changes.'],
+            [
+              'Ride pooling / shared rides',
+              'A `Trip` gains multiple `Rider` legs with independent pickup/drop and a fare-splitting `PricingStrategy` — the state machine gains a `WAITING_FOR_CO_RIDER` nuance.',
+            ],
+            [
+              'Scheduled rides',
+              'Add a `ScheduledTripRequest` that the matching engine picks up at `T-minus-N minutes`; reuses the same `Trip`/`MatchingStrategy` once activated.',
+            ],
+            [
+              'Multiple candidate offers in parallel',
+              'Instead of offering one driver at a time, `RideBookingService` broadcasts to top-K candidates and takes the first `accept` — matching becomes "first accept wins" with the others auto-declined.',
+            ],
+            [
+              'Driver-side trip requests queue',
+              'A `Driver` could see multiple pending offers; introduce a per-driver offer queue with expiry instead of a single blocking `offer()` call.',
+            ],
+            [
+              'Promo codes / loyalty pricing',
+              'Wrap any `PricingStrategy` with a `PromoDiscountPricing` decorator — composition over modifying `DistanceTimePricing` directly (Decorator pairs naturally with Strategy here).',
+            ],
+            [
+              'At-scale geo lookup (HLD boundary)',
+              'Swap the in-memory `DriverLocationIndex` for a geospatial index (e.g. geohash/quad-tree service, Redis geo) — the `MatchingStrategy` interface is unaffected, only the candidate-fetch step changes.',
+            ],
           ],
         },
         {
           type: 'callout',
           variant: 'warning',
           title: 'Common pitfall to avoid',
-          body: 'Don\'t let `RideBookingService` reach into `Trip`\'s private fields to force a status change. All status transitions must go through `Trip`\'s public methods (`accept`, `start`, `complete`, `cancel`), which delegate to `TripState` — this is what keeps invalid transitions impossible.',
+          body: "Don't let `RideBookingService` reach into `Trip`'s private fields to force a status change. All status transitions must go through `Trip`'s public methods (`accept`, `start`, `complete`, `cancel`), which delegate to `TripState` — this is what keeps invalid transitions impossible.",
         },
       ],
     },
@@ -690,7 +782,8 @@ public class RiderAppNotifier implements TripObserver {
                 '`Trip` is the aggregate root and a **State** context (`TripState`: Requested → Assigned → InProgress → Completed/Cancelled). `RideBookingService` is a facade that owns a `MatchingStrategy` (nearest available driver) and a `PricingStrategy` (distance/time + surge), so `Trip` itself has no matching or pricing logic — just status and delegation.',
             },
             {
-              question: 'Why model Trip status as a State pattern instead of an enum with a switch statement?',
+              question:
+                'Why model Trip status as a State pattern instead of an enum with a switch statement?',
               answer:
                 'With a bare enum, every method (`start`, `cancel`, ...) needs a switch/if-chain checking "is this status allowed to do X", and it is easy to forget a case. Each `TripState` class only implements the transitions valid from that state; illegal calls fall through to a default that throws — invalid transitions become structurally hard to write.',
             },
@@ -705,27 +798,32 @@ public class RiderAppNotifier implements TripObserver {
                 '`RideBookingService` offers to the top candidate with a timeout; on reject/timeout it re-runs `MatchingStrategy` against the remaining candidates (excluding the one that just declined). The `Trip` stays in `REQUESTED` until some driver actually accepts.',
             },
             {
-              question: 'How does surge pricing fit into your PricingStrategy design without duplicating fare logic?',
+              question:
+                'How does surge pricing fit into your PricingStrategy design without duplicating fare logic?',
               answer:
                 '`SurgePricing` **wraps** a base `PricingStrategy` (e.g. `DistanceTimePricing`) and multiplies its result by a demand-based factor — composition over inheritance, so the base distance/time math is written once and surge is a decorator-flavored strategy on top.',
             },
             {
-              question: 'Why Observer for trip notifications instead of Trip directly calling the rider/driver apps?',
+              question:
+                'Why Observer for trip notifications instead of Trip directly calling the rider/driver apps?',
               answer:
                 '`Trip`/`TripState` should only know "an event happened" (arrived, started, completed) — not push-notification providers or delivery channels. `NotificationService` fans events out to whichever `TripObserver`s are subscribed, so adding SMS or in-app chat alerts needs no change to trip logic.',
             },
             {
-              question: 'How would you prevent a rider or driver from cancelling after the trip has started?',
+              question:
+                'How would you prevent a rider or driver from cancelling after the trip has started?',
               answer:
                 '`InProgressState` simply does not override `cancel()`, so it falls back to the `TripState` default that throws — cancellation is only reachable from `RequestedState`/`AssignedState`, enforced structurally rather than via an `if (status == IN_PROGRESS) throw` check scattered around.',
             },
             {
-              question: 'What is the difference between the "nearest driver" MatchingStrategy and a State pattern — why isn\'t matching a State?',
+              question:
+                'What is the difference between the "nearest driver" MatchingStrategy and a State pattern — why isn\'t matching a State?',
               answer:
-                'State describes how one object\'s **own** behavior changes across its lifecycle (a `Trip` transitioning through statuses). Matching is a **one-shot algorithmic decision** made by the service given a snapshot of candidates — it does not have its own lifecycle or self-transition. That is the Strategy/State distinction in concrete terms.',
+                "State describes how one object's **own** behavior changes across its lifecycle (a `Trip` transitioning through statuses). Matching is a **one-shot algorithmic decision** made by the service given a snapshot of candidates — it does not have its own lifecycle or self-transition. That is the Strategy/State distinction in concrete terms.",
             },
             {
-              question: 'How would you extend this design to support ride pooling (multiple riders sharing one trip)?',
+              question:
+                'How would you extend this design to support ride pooling (multiple riders sharing one trip)?',
               answer:
                 'Generalize `Trip` to hold a list of `TripLeg`s (one per rider, each with its own pickup/drop and status), and introduce a fare-splitting `PricingStrategy`. The driver-facing state machine (assigned → in progress → completed) stays largely the same; the rider-facing legs get their own sub-states for pickup/drop-off.',
             },

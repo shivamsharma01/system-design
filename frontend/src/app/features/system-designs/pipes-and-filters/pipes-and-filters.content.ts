@@ -62,7 +62,10 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['ETL / ELT', 'Extract from DB → cleanse → transform → load to data warehouse'],
-            ['Stream processing', 'Kafka Streams / Flink pipeline: parse → filter → aggregate → sink'],
+            [
+              'Stream processing',
+              'Kafka Streams / Flink pipeline: parse → filter → aggregate → sink',
+            ],
             ['Log pipelines', 'Fluent Bit → parse JSON → drop debug → index in Elasticsearch'],
             ['Image processing', 'Upload → resize filter → watermark filter → CDN upload'],
             ['Payment reconciliation', 'Ingest files → normalize → match → flag exceptions'],

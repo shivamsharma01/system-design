@@ -24,9 +24,21 @@ const content: DesignContent = {
           caption: 'Delivery semantics.',
           headers: ['Broker guarantee', 'Without inbox', 'With inbox'],
           rows: [
-            ['At-least-once', 'Duplicate charges, double inventory deduction', 'Second delivery ignored safely'],
-            ['At-most-once', 'Possible message loss', 'Inbox does not fix loss — use ack-after-commit'],
-            ['Exactly-once (broker)', 'Broker-specific, limited', 'Inbox achieves same effect in your DB'],
+            [
+              'At-least-once',
+              'Duplicate charges, double inventory deduction',
+              'Second delivery ignored safely',
+            ],
+            [
+              'At-most-once',
+              'Possible message loss',
+              'Inbox does not fix loss — use ack-after-commit',
+            ],
+            [
+              'Exactly-once (broker)',
+              'Broker-specific, limited',
+              'Inbox achieves same effect in your DB',
+            ],
           ],
         },
       ],
@@ -72,9 +84,18 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['Payment processing', 'Dedupe `PaymentCaptured` so customers are not charged twice'],
-            ['E-commerce inventory', 'Ignore duplicate `StockReserved` events from outbox relay retries'],
-            ['Food delivery dispatch', 'One rider assignment per order event despite Kafka redelivery'],
-            ['Banking transfers', 'Process `TransferCompleted` once even if clearing house retries'],
+            [
+              'E-commerce inventory',
+              'Ignore duplicate `StockReserved` events from outbox relay retries',
+            ],
+            [
+              'Food delivery dispatch',
+              'One rider assignment per order event despite Kafka redelivery',
+            ],
+            [
+              'Banking transfers',
+              'Process `TransferCompleted` once even if clearing house retries',
+            ],
             ['Saga compensations', 'Idempotent `RefundPayment` handler keyed by saga step ID'],
             ['Webhook ingestion', 'Store external event ID before side effects (Stripe, PayPal)'],
           ],

@@ -66,12 +66,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Order service discovers payment and inventory instances after autoscaling events'],
-            ['Food delivery', 'Dispatch service finds live rider-location and pricing services per city shard'],
-            ['Payments', 'Fraud-scoring microservice registry ensures only warmed instances receive auth traffic'],
-            ['Netflix-style microservices', 'Eureka registry with Ribbon client-side load balancing across AWS zones'],
-            ['Kubernetes', 'Cluster DNS `payment-service.default.svc.cluster.local` → ready endpoints only'],
-            ['Consul / AWS Cloud Map', 'Multi-cloud service catalog with health checks and DNS interface'],
+            [
+              'E-commerce checkout',
+              'Order service discovers payment and inventory instances after autoscaling events',
+            ],
+            [
+              'Food delivery',
+              'Dispatch service finds live rider-location and pricing services per city shard',
+            ],
+            [
+              'Payments',
+              'Fraud-scoring microservice registry ensures only warmed instances receive auth traffic',
+            ],
+            [
+              'Netflix-style microservices',
+              'Eureka registry with Ribbon client-side load balancing across AWS zones',
+            ],
+            [
+              'Kubernetes',
+              'Cluster DNS `payment-service.default.svc.cluster.local` → ready endpoints only',
+            ],
+            [
+              'Consul / AWS Cloud Map',
+              'Multi-cloud service catalog with health checks and DNS interface',
+            ],
           ],
         },
       ],

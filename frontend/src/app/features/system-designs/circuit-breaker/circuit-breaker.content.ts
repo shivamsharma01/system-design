@@ -63,12 +63,27 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Open circuit on inventory service → show “limited stock” without blocking payment'],
-            ['Food delivery', 'Breaker on maps API → cached ETA instead of stalling rider assignment'],
-            ['Payments', 'Circuit open on card processor → queue for retry + user message instead of thread pile-up'],
-            ['Netflix-style microservices', 'Hystrix/Resilience4j per dependency with fallbacks for recommendations'],
+            [
+              'E-commerce checkout',
+              'Open circuit on inventory service → show “limited stock” without blocking payment',
+            ],
+            [
+              'Food delivery',
+              'Breaker on maps API → cached ETA instead of stalling rider assignment',
+            ],
+            [
+              'Payments',
+              'Circuit open on card processor → queue for retry + user message instead of thread pile-up',
+            ],
+            [
+              'Netflix-style microservices',
+              'Hystrix/Resilience4j per dependency with fallbacks for recommendations',
+            ],
             ['API Gateway', 'Spring Cloud Gateway CircuitBreaker filter on `/payments/**` routes'],
-            ['Service mesh', 'Envoy/Istio: per-route circuit breakers; outlier detection is host ejection (related, not the same state machine)'],
+            [
+              'Service mesh',
+              'Envoy/Istio: per-route circuit breakers; outlier detection is host ejection (related, not the same state machine)',
+            ],
           ],
         },
       ],

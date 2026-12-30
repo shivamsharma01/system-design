@@ -30,10 +30,16 @@ const content: DesignContent = {
           rows: [
             ['Board representation', '8x8 grid of `Cell`, each optionally holding a `Piece`'],
             ['Piece movement', 'Abstract `Piece.canMove()` overridden per subclass (polymorphism)'],
-            ['Shared movement logic', 'Strategy objects for sliding (linear/diagonal) vs fixed-shape moves'],
+            [
+              'Shared movement logic',
+              'Strategy objects for sliding (linear/diagonal) vs fixed-shape moves',
+            ],
             ['Turn management', '`Game` alternates `currentTurn` between two `Player`s'],
             ['Check safety', 'Every candidate move is simulated; reject if it exposes own King'],
-            ['Piece creation', '`PieceFactory` centralizes `new Piece(...)` for setup and promotion'],
+            [
+              'Piece creation',
+              '`PieceFactory` centralizes `new Piece(...)` for setup and promotion',
+            ],
           ],
         },
       ],
@@ -81,13 +87,28 @@ const content: DesignContent = {
           headers: ['#', 'Requirement'],
           rows: [
             ['FR1', 'Initialize an 8x8 board with standard starting positions for both colors'],
-            ['FR2', 'Each piece type enforces its own legal-move rules (King, Queen, Rook, Bishop, Knight, Pawn)'],
-            ['FR3', 'Players alternate turns; a player can only move their own pieces on their turn'],
+            [
+              'FR2',
+              'Each piece type enforces its own legal-move rules (King, Queen, Rook, Bishop, Knight, Pawn)',
+            ],
+            [
+              'FR3',
+              'Players alternate turns; a player can only move their own pieces on their turn',
+            ],
             ['FR4', 'A move that captures an opponent piece removes it from the board'],
-            ['FR5', 'A move that would leave the mover\u2019s own King in check is illegal and must be rejected'],
-            ['FR6', 'Detect **check** (King attacked), **checkmate** (check + no legal escape), and **stalemate** (no check, no legal move)'],
+            [
+              'FR5',
+              'A move that would leave the mover\u2019s own King in check is illegal and must be rejected',
+            ],
+            [
+              'FR6',
+              'Detect **check** (King attacked), **checkmate** (check + no legal escape), and **stalemate** (no check, no legal move)',
+            ],
             ['FR7', 'Maintain a move history sufficient to support undo and post-game review'],
-            ['FR8', 'Support pawn promotion, castling, and en passant as extensions to the core move pipeline'],
+            [
+              'FR8',
+              'Support pawn promotion, castling, and en passant as extensions to the core move pipeline',
+            ],
           ],
         },
         {
@@ -98,10 +119,22 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['NFR1', 'Move validation should be fast: bounded by the number of pieces on the board, not brute-force board scans'],
-            ['NFR2', 'Extensible: adding a new special rule should not require editing every `Piece` subclass'],
-            ['NFR3', 'Testable: `Piece`, `Board`, and `Game` should be unit-testable in isolation (no static/global game state)'],
-            ['NFR4', 'Thread-safe enough for a single game session; concurrent games should not share mutable state'],
+            [
+              'NFR1',
+              'Move validation should be fast: bounded by the number of pieces on the board, not brute-force board scans',
+            ],
+            [
+              'NFR2',
+              'Extensible: adding a new special rule should not require editing every `Piece` subclass',
+            ],
+            [
+              'NFR3',
+              'Testable: `Piece`, `Board`, and `Game` should be unit-testable in isolation (no static/global game state)',
+            ],
+            [
+              'NFR4',
+              'Thread-safe enough for a single game session; concurrent games should not share mutable state',
+            ],
           ],
         },
         {
@@ -126,13 +159,31 @@ const content: DesignContent = {
           headers: ['Entity', 'Responsibility'],
           rows: [
             ['`Color`', 'Enum: `WHITE`, `BLACK`'],
-            ['`Position` / `Cell`', '`Position` = (row, col) coordinate; `Cell` = a board square that optionally holds one `Piece`'],
-            ['`Piece` (abstract)', 'Base type for all pieces; holds `color`, `captured` flag; declares `canMove()` / `getPossibleMoves()`'],
-            ['`King`, `Queen`, `Rook`, `Bishop`, `Knight`, `Pawn`', 'Concrete pieces, each with its own movement rule'],
-            ['`Board`', 'Owns the 8x8 grid of `Cell`s; knows how to place, move, and query pieces; checks path-clear for sliding pieces'],
-            ['`Move`', 'Value object: `from`, `to`, `movedPiece`, `capturedPiece` (nullable), `MoveType` (NORMAL, CASTLE, EN_PASSANT, PROMOTION)'],
+            [
+              '`Position` / `Cell`',
+              '`Position` = (row, col) coordinate; `Cell` = a board square that optionally holds one `Piece`',
+            ],
+            [
+              '`Piece` (abstract)',
+              'Base type for all pieces; holds `color`, `captured` flag; declares `canMove()` / `getPossibleMoves()`',
+            ],
+            [
+              '`King`, `Queen`, `Rook`, `Bishop`, `Knight`, `Pawn`',
+              'Concrete pieces, each with its own movement rule',
+            ],
+            [
+              '`Board`',
+              'Owns the 8x8 grid of `Cell`s; knows how to place, move, and query pieces; checks path-clear for sliding pieces',
+            ],
+            [
+              '`Move`',
+              'Value object: `from`, `to`, `movedPiece`, `capturedPiece` (nullable), `MoveType` (NORMAL, CASTLE, EN_PASSANT, PROMOTION)',
+            ],
             ['`Player`', 'A participant: `name`, `color`'],
-            ['`Game`', 'Orchestrator: owns `Board`, two `Player`s, `currentTurn`, `moveHistory`, and `GameStatus`'],
+            [
+              '`Game`',
+              'Orchestrator: owns `Board`, two `Player`s, `currentTurn`, `moveHistory`, and `GameStatus`',
+            ],
             ['`PieceFactory`', 'Centralizes piece construction for board setup and pawn promotion'],
             ['`GameStatus`', 'Enum: `IN_PROGRESS`, `CHECK`, `CHECKMATE`, `STALEMATE`, `DRAW`'],
           ],
@@ -306,9 +357,21 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Status', 'Definition', 'How to detect'],
           rows: [
-            ['Check', 'Opposing King is attacked by at least one piece', 'For each of the mover\u2019s pieces, check if the opponent King\u2019s position is a possible move target'],
-            ['Checkmate', 'Check is true **and** the checked player has zero legal moves that escape check', 'For every piece of the checked color, simulate every possible move; if none results in `isKingInCheck == false`, it is checkmate'],
-            ['Stalemate', 'Check is false but the player to move has zero legal moves', 'Same "simulate every candidate move" scan as checkmate, just entered when the King is not currently attacked'],
+            [
+              'Check',
+              'Opposing King is attacked by at least one piece',
+              'For each of the mover\u2019s pieces, check if the opponent King\u2019s position is a possible move target',
+            ],
+            [
+              'Checkmate',
+              'Check is true **and** the checked player has zero legal moves that escape check',
+              'For every piece of the checked color, simulate every possible move; if none results in `isKingInCheck == false`, it is checkmate',
+            ],
+            [
+              'Stalemate',
+              'Check is false but the player to move has zero legal moves',
+              'Same "simulate every candidate move" scan as checkmate, just entered when the King is not currently attacked',
+            ],
           ],
         },
         {
@@ -333,12 +396,36 @@ const content: DesignContent = {
           caption: 'Where each pattern earns its place.',
           headers: ['Pattern', 'Where', 'Why'],
           rows: [
-            ['Polymorphism (abstract method)', '`Piece.canMove()` overridden per subclass', 'Replaces a giant `switch(pieceType)` in `Board`/`Game` with dynamic dispatch — adding a piece type never touches existing code'],
-            ['Strategy', '`MoveStrategy` (`LinearMoveStrategy`, `DiagonalMoveStrategy`, `LShapedMoveStrategy`) composed into pieces', 'Rook/Bishop/Queen share sliding logic without inheriting from each other; Queen simply composes two strategies'],
-            ['Template Method (alternative)', '`Piece.canMove()` as a template calling `isValidShape()` (abstract) then shared `Board.isPathClear()`', 'A valid alternative to Strategy when you prefer inheritance-based reuse of the "check shape, then check path" skeleton'],
-            ['Factory', '`PieceFactory.createPiece(type, color)`', 'Centralizes `new XPiece()` calls for initial board setup **and** pawn promotion — one place to change if piece construction gains dependencies later'],
-            ['Command (extension)', '`Move` objects as undoable commands', 'Enables `undo()`/`redo()` by replaying/reversing recorded `Move`s instead of hand-rolling board diffs'],
-            ['Observer (extension)', '`Game` notifies listeners on check/checkmate/move', 'Lets a UI, logger, or clock subscribe without `Game` knowing about them'],
+            [
+              'Polymorphism (abstract method)',
+              '`Piece.canMove()` overridden per subclass',
+              'Replaces a giant `switch(pieceType)` in `Board`/`Game` with dynamic dispatch — adding a piece type never touches existing code',
+            ],
+            [
+              'Strategy',
+              '`MoveStrategy` (`LinearMoveStrategy`, `DiagonalMoveStrategy`, `LShapedMoveStrategy`) composed into pieces',
+              'Rook/Bishop/Queen share sliding logic without inheriting from each other; Queen simply composes two strategies',
+            ],
+            [
+              'Template Method (alternative)',
+              '`Piece.canMove()` as a template calling `isValidShape()` (abstract) then shared `Board.isPathClear()`',
+              'A valid alternative to Strategy when you prefer inheritance-based reuse of the "check shape, then check path" skeleton',
+            ],
+            [
+              'Factory',
+              '`PieceFactory.createPiece(type, color)`',
+              'Centralizes `new XPiece()` calls for initial board setup **and** pawn promotion — one place to change if piece construction gains dependencies later',
+            ],
+            [
+              'Command (extension)',
+              '`Move` objects as undoable commands',
+              'Enables `undo()`/`redo()` by replaying/reversing recorded `Move`s instead of hand-rolling board diffs',
+            ],
+            [
+              'Observer (extension)',
+              '`Game` notifies listeners on check/checkmate/move',
+              'Lets a UI, logger, or clock subscribe without `Game` knowing about them',
+            ],
           ],
         },
         {
@@ -764,21 +851,49 @@ public class Pawn extends Piece {
       blocks: [
         {
           type: 'markdown',
-          value: 'Interviewers love to layer these on once the core design is solid. Show that your design absorbs them without a rewrite.',
+          value:
+            'Interviewers love to layer these on once the core design is solid. Show that your design absorbs them without a rewrite.',
         },
         {
           type: 'table',
           headers: ['Extension', 'Design impact'],
           rows: [
-            ['Castling', 'Special-cased in `Game`/`Board`: check King/Rook have not moved, squares between are empty and not attacked, then move both pieces atomically as one `Move` of `MoveType.CASTLE`'],
-            ['En passant', 'Track the last move; if it was a pawn double-step, allow the adjacent enemy pawn to capture "through" it — encode as `MoveType.EN_PASSANT` with a custom captured-piece position'],
-            ['Pawn promotion', 'When a pawn reaches the last rank, `Game` asks for a target `PieceType` and uses `PieceFactory.createPiece()` to replace it — no changes to `Pawn` itself'],
-            ['Undo / redo', 'Apply the **Command pattern**: each `Move` knows how to `apply()` and `undo()` on a `Board`; `Game` keeps an undo stack'],
-            ['Draw rules (50-move, threefold repetition, insufficient material)', 'Track a rolling hash of board state per move (Zobrist hashing) and a half-move counter since the last capture/pawn move'],
-            ['Move/turn timers', 'Attach a `Clock` per `Player`, decremented on their turn; on expiry, `Game` ends with a timeout result — Observer pattern to notify UI'],
-            ['AI opponent', 'A `MoveEvaluator` using minimax + alpha-beta pruning over `Board` states; kept as a separate module so human-vs-human logic is untouched'],
-            ['Networked multiplayer', '`Game` exposes `makeMove()` behind an API/WebSocket layer; the domain model here does not need to change, only the transport'],
-            ['Persistence / replay', 'Serialize `moveHistory` to PGN/FEN-like notation; replaying it reconstructs the board deterministically'],
+            [
+              'Castling',
+              'Special-cased in `Game`/`Board`: check King/Rook have not moved, squares between are empty and not attacked, then move both pieces atomically as one `Move` of `MoveType.CASTLE`',
+            ],
+            [
+              'En passant',
+              'Track the last move; if it was a pawn double-step, allow the adjacent enemy pawn to capture "through" it — encode as `MoveType.EN_PASSANT` with a custom captured-piece position',
+            ],
+            [
+              'Pawn promotion',
+              'When a pawn reaches the last rank, `Game` asks for a target `PieceType` and uses `PieceFactory.createPiece()` to replace it — no changes to `Pawn` itself',
+            ],
+            [
+              'Undo / redo',
+              'Apply the **Command pattern**: each `Move` knows how to `apply()` and `undo()` on a `Board`; `Game` keeps an undo stack',
+            ],
+            [
+              'Draw rules (50-move, threefold repetition, insufficient material)',
+              'Track a rolling hash of board state per move (Zobrist hashing) and a half-move counter since the last capture/pawn move',
+            ],
+            [
+              'Move/turn timers',
+              'Attach a `Clock` per `Player`, decremented on their turn; on expiry, `Game` ends with a timeout result — Observer pattern to notify UI',
+            ],
+            [
+              'AI opponent',
+              'A `MoveEvaluator` using minimax + alpha-beta pruning over `Board` states; kept as a separate module so human-vs-human logic is untouched',
+            ],
+            [
+              'Networked multiplayer',
+              '`Game` exposes `makeMove()` behind an API/WebSocket layer; the domain model here does not need to change, only the transport',
+            ],
+            [
+              'Persistence / replay',
+              'Serialize `moveHistory` to PGN/FEN-like notation; replaying it reconstructs the board deterministically',
+            ],
           ],
         },
         {
@@ -802,12 +917,14 @@ public class Pawn extends Piece {
                 'A `switch` in `Board`/`Game` violates **Open/Closed Principle**: every new piece type or rule change means editing that switch. With `piece.canMove(board, from, to)` as a virtual call, `Game` stays ignorant of piece-specific rules — it just asks the piece, and adding a piece type never touches existing callers.',
             },
             {
-              question: 'How do you avoid duplicating "slide until blocked" logic across Rook, Bishop, and Queen?',
+              question:
+                'How do you avoid duplicating "slide until blocked" logic across Rook, Bishop, and Queen?',
               answer:
                 'Extract it into a **Strategy** (`LinearMoveStrategy`, `DiagonalMoveStrategy`) that pieces compose rather than inherit. `Queen` combines both via a `CompositeMoveStrategy`. This also makes each sliding rule independently unit-testable.',
             },
             {
-              question: 'How do you prevent a player from moving into (or leaving their King in) check?',
+              question:
+                'How do you prevent a player from moving into (or leaving their King in) check?',
               answer:
                 'After a candidate move passes shape/path validation, **simulate it on a cloned board** and check whether the mover\u2019s own King is attacked in that simulated state. Only commit the move to the real board if the King stays safe. This one simulation step is what most naive designs miss.',
             },
@@ -817,7 +934,8 @@ public class Pawn extends Piece {
                 'Checkmate is **not** deep search — it is: for every piece of the checked color, generate its possible moves, simulate each, and check if any results in the King no longer being in check. With at most 16 pieces and a handful of moves each, this is a small, bounded scan, distinct from a chess engine\u2019s minimax search for the *best* move.',
             },
             {
-              question: 'What is the difference between check, checkmate, and stalemate in your model?',
+              question:
+                'What is the difference between check, checkmate, and stalemate in your model?',
               answer:
                 '**Check**: King is currently attacked. **Checkmate**: check is true and the player has zero legal moves that escape it (loss). **Stalemate**: check is false but the player has zero legal moves (draw). Both checkmate and stalemate reuse the same "any legal move exists" scan — they differ only in whether `isKingInCheck` was already true.',
             },

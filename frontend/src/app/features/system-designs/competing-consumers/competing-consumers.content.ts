@@ -73,11 +73,20 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['E-commerce fulfillment', 'SQS workers scale pick-pack-ship tasks during flash sales'],
-            ['Kafka stream processing', 'Consumer group `fraud-scoring` with 12 instances across partitions'],
+            [
+              'Kafka stream processing',
+              'Consumer group `fraud-scoring` with 12 instances across partitions',
+            ],
             ['Food delivery', 'Dispatch workers consume `AssignRider` jobs from a shared queue'],
-            ['Banking notifications', 'Email/SMS senders pull from `notifications` queue with autoscaling'],
+            [
+              'Banking notifications',
+              'Email/SMS senders pull from `notifications` queue with autoscaling',
+            ],
             ['Image / ML pipelines', 'Resize workers compete on `media-jobs` SQS queue'],
-            ['Webhook delivery', 'Multiple deliverers retry outbound HTTP with per-message visibility lock'],
+            [
+              'Webhook delivery',
+              'Multiple deliverers retry outbound HTTP with per-message visibility lock',
+            ],
           ],
         },
       ],

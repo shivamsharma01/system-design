@@ -163,7 +163,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'mermaid',
-          caption: 'HashMap gives O(1) lookup; the doubly linked list gives O(1) reordering and eviction.',
+          caption:
+            'HashMap gives O(1) lookup; the doubly linked list gives O(1) reordering and eviction.',
           definition: `classDiagram
   class Node {
     +K key
@@ -234,7 +235,8 @@ const content: DesignContent = {
         },
         {
           type: 'markdown',
-          value: '**`put(key, value)` flow** — update-in-place if the key exists, otherwise insert and evict if over capacity.',
+          value:
+            '**`put(key, value)` flow** — update-in-place if the key exists, otherwise insert and evict if over capacity.',
         },
         {
           type: 'mermaid',
@@ -286,7 +288,7 @@ const content: DesignContent = {
             ],
             [
               'Template Method (JDK)',
-              '`LinkedHashMap.removeEldestEntry()` is a hook method you override — the JDK\'s own take on pluggable eviction.',
+              "`LinkedHashMap.removeEldestEntry()` is a hook method you override — the JDK's own take on pluggable eviction.",
             ],
           ],
         },
@@ -304,7 +306,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: '**From-scratch, generic, doubly linked list implementation** — the version interviewers expect you to write on a whiteboard or in a coding round.',
+          value:
+            '**From-scratch, generic, doubly linked list implementation** — the version interviewers expect you to write on a whiteboard or in a coding round.',
         },
         {
           type: 'code',
@@ -424,7 +427,8 @@ public class LRUCache<K, V> {
         },
         {
           type: 'markdown',
-          value: '**Thread safety discussion.** The `synchronized` methods above are correct but serialize *every* access — a coarse-grained lock that limits throughput under contention. Options, from simplest to most scalable:',
+          value:
+            '**Thread safety discussion.** The `synchronized` methods above are correct but serialize *every* access — a coarse-grained lock that limits throughput under contention. Options, from simplest to most scalable:',
         },
         {
           type: 'table',
@@ -485,7 +489,8 @@ public class ShardedLRUCache<K, V> {
         },
         {
           type: 'markdown',
-          value: '**LFU follow-up.** Interviewers frequently ask you to swap LRU for **LFU (Least Frequently Used)**, tracking access *count* rather than recency, with ties broken by recency. The O(1) trick: a doubly linked list **of frequency buckets**, each bucket holding its own doubly linked list of nodes.',
+          value:
+            '**LFU follow-up.** Interviewers frequently ask you to swap LRU for **LFU (Least Frequently Used)**, tracking access *count* rather than recency, with ties broken by recency. The O(1) trick: a doubly linked list **of frequency buckets**, each bucket holding its own doubly linked list of nodes.',
         },
         {
           type: 'code',
@@ -572,7 +577,7 @@ public class LFUCache<K, V> {
           type: 'callout',
           variant: 'warning',
           title: 'Two users, one key — concurrency corner case',
-          body: 'If two threads `put` the same **new** key concurrently under a coarse lock, only one wins the race and the other\'s write is serialized right after — correct, just sequential. Without a lock (or with a lock-free map), you risk two nodes for the same key existing in the linked list simultaneously, corrupting `prev`/`next` pointers. Always reason about **this specific race** out loud in interviews.',
+          body: "If two threads `put` the same **new** key concurrently under a coarse lock, only one wins the race and the other's write is serialized right after — correct, just sequential. Without a lock (or with a lock-free map), you risk two nodes for the same key existing in the linked list simultaneously, corrupting `prev`/`next` pointers. Always reason about **this specific race** out loud in interviews.",
         },
       ],
     },
@@ -609,7 +614,8 @@ public class LFUCache<K, V> {
                 'The simplest correct approach is a single lock (`synchronized` methods or a `ReentrantLock`) around `get`/`put`, since `get` mutates the list (move-to-front) so it cannot be a pure reader. This serializes all access. For higher throughput, shard the keyspace into N independently-locked sub-caches, accepting an approximate global capacity.',
             },
             {
-              question: 'Two threads call `put` on the same brand-new key at the same time — what happens?',
+              question:
+                'Two threads call `put` on the same brand-new key at the same time — what happens?',
               answer:
                 'With a single lock, one call fully completes (creates node, inserts into map and list, possibly evicts) before the other starts — no corruption, just serialized. Without synchronization, both could pass the `cache.get(key) == null` check simultaneously, then both insert nodes, leaving the map with a valid entry but the linked list with two colliding/inconsistent nodes for one key.',
             },

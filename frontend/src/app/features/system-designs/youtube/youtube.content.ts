@@ -52,7 +52,8 @@ const content: DesignContent = {
         },
         {
           type: 'table',
-          caption: 'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
+          caption:
+            'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
           headers: ['Question', 'Why it matters / sample assumption'],
           rows: [
             [
@@ -856,7 +857,8 @@ healthCheck:
                 'Predicted **watch time / satisfaction**, not raw clicks — optimizing for clicks breeds clickbait. Generate candidates (co-watch graph, history, trending), rank with an ML model offline, cache per-user candidate sets, and diversify/filter for quality.',
             },
             {
-              question: 'Why chunk at keyframe boundaries specifically, rather than arbitrary byte ranges?',
+              question:
+                'Why chunk at keyframe boundaries specifically, rather than arbitrary byte ranges?',
               answer:
                 'Video compression relies on keyframes (I-frames) as independently decodable reference points; frames in between (P/B-frames) are deltas relative to a keyframe. Splitting anywhere else would produce chunks that cannot be decoded independently. Cutting at keyframe boundaries is what makes **parallel, independent encoding** of chunks possible in the first place.',
             },
@@ -866,9 +868,10 @@ healthCheck:
                 'The client uploads in fixed-size chunks with sequence numbers; the server tracks which chunks have been durably received (e.g. in a small per-upload-session record) and exposes an endpoint to query the last received offset. On reconnect, the client asks "what do you have?" and resumes from there instead of restarting — similar to how HTTP range requests or multipart upload APIs (e.g. S3 multipart) work.',
             },
             {
-              question: 'How would you prioritize transcoding jobs when the queue is backed up (e.g. a traffic spike)?',
+              question:
+                'How would you prioritize transcoding jobs when the queue is backed up (e.g. a traffic spike)?',
               answer:
-                "Prioritize by expected impact: videos from large/verified channels, videos already queued the longest (avoid starvation), and the **lowest rendition first** for every video (so everything becomes minimally watchable quickly) before spending compute on 4K for less-viewed content. This is a scheduling problem on top of the transcoding DAG, not a change to the pipeline architecture itself.",
+                'Prioritize by expected impact: videos from large/verified channels, videos already queued the longest (avoid starvation), and the **lowest rendition first** for every video (so everything becomes minimally watchable quickly) before spending compute on 4K for less-viewed content. This is a scheduling problem on top of the transcoding DAG, not a change to the pipeline architecture itself.',
             },
             {
               question: 'How do you know which rendition to serve a given viewer?',

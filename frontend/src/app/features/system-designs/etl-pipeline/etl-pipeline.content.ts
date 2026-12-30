@@ -24,9 +24,21 @@ const content: DesignContent = {
           caption: 'ETL vs ELT.',
           headers: ['Approach', 'Transform where?', 'Best for'],
           rows: [
-            ['ETL', 'External tool (Spark, Python) before warehouse', 'Legacy DBs, strict PII masking pre-load'],
-            ['ELT', 'SQL/dbt inside warehouse after raw load', 'Snowflake, BigQuery — elastic compute'],
-            ['Reverse ETL', 'Warehouse → SaaS (Salesforce, ads)', 'Operationalizing analytics back to apps'],
+            [
+              'ETL',
+              'External tool (Spark, Python) before warehouse',
+              'Legacy DBs, strict PII masking pre-load',
+            ],
+            [
+              'ELT',
+              'SQL/dbt inside warehouse after raw load',
+              'Snowflake, BigQuery — elastic compute',
+            ],
+            [
+              'Reverse ETL',
+              'Warehouse → SaaS (Salesforce, ads)',
+              'Operationalizing analytics back to apps',
+            ],
             ['CDC pipelines', 'Debezium → Kafka → warehouse', 'Near-real-time replication'],
           ],
         },

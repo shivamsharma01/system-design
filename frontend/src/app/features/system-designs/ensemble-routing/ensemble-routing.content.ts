@@ -25,9 +25,21 @@ const content: DesignContent = {
           headers: ['Strategy', 'How it works', 'Typical use'],
           rows: [
             ['Hard voting', 'Majority class label wins', 'Fraud classifiers with diverse features'],
-            ['Soft voting', 'Average predicted probabilities', 'Risk scoring across gradient-boosted trees'],
-            ['Weighted average', 'Fixed or learned weights per model', 'Search ranking blend of LTR + heuristics'],
-            ['Stacking', 'Meta-model learns from base outputs', 'Recommendation click-through prediction'],
+            [
+              'Soft voting',
+              'Average predicted probabilities',
+              'Risk scoring across gradient-boosted trees',
+            ],
+            [
+              'Weighted average',
+              'Fixed or learned weights per model',
+              'Search ranking blend of LTR + heuristics',
+            ],
+            [
+              'Stacking',
+              'Meta-model learns from base outputs',
+              'Recommendation click-through prediction',
+            ],
           ],
         },
       ],

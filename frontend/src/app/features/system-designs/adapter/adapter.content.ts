@@ -169,11 +169,21 @@ gateway.charge(Money.of("INR", 49900), "cus_42");`,
             },
             {
               feature: 'Changes interface?',
-              values: ['Yes (to Target)', 'Usually yes (simpler)', 'No (same interface)', 'Separates two hierarchies'],
+              values: [
+                'Yes (to Target)',
+                'Usually yes (simpler)',
+                'No (same interface)',
+                'Separates two hierarchies',
+              ],
             },
             {
               feature: 'Typical trigger',
-              values: ['Third-party / legacy', 'Too many moving parts', 'Cross-cutting extras', 'Independent variation'],
+              values: [
+                'Third-party / legacy',
+                'Too many moving parts',
+                'Cross-cutting extras',
+                'Independent variation',
+              ],
             },
           ],
         },

@@ -25,10 +25,16 @@ const content: DesignContent = {
           headers: ['Source', 'Example'],
           rows: [
             ['Different code paths', 'Python UDF in training, Java string split in serving'],
-            ['Data freshness', 'Training uses T-1 warehouse; serving uses live Redis — OK if intentional, fatal if not'],
+            [
+              'Data freshness',
+              'Training uses T-1 warehouse; serving uses live Redis — OK if intentional, fatal if not',
+            ],
             ['Null handling', 'Training imputes median; serving sends null → model default break'],
             ['Encoding', 'Training rare-category bucket; serving unseen category → OOV'],
-            ['Bug in one path', 'Search ranking: log-normalized click rate in train, raw count in serve'],
+            [
+              'Bug in one path',
+              'Search ranking: log-normalized click rate in train, raw count in serve',
+            ],
           ],
         },
       ],
@@ -70,7 +76,10 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['Search ranking', 'Click-through rate features must match between LTR train and query server'],
+            [
+              'Search ranking',
+              'Click-through rate features must match between LTR train and query server',
+            ],
             ['Fraud', 'Velocity features computed identically in batch retrain and payment API'],
             ['Recommendations', 'Watch-history embeddings from same Feast view train and serve'],
             ['Ads CTR', 'User segment encoding shared via protobuf contract'],

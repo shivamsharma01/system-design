@@ -108,10 +108,7 @@ public class User {
             'Interaction policy lives in one place.',
             'Easier to change communication rules.',
           ],
-          cons: [
-            'Mediator can become a god object.',
-            'Indirection can obscure call flow.',
-          ],
+          cons: ['Mediator can become a god object.', 'Indirection can obscure call flow.'],
         },
       ],
     },

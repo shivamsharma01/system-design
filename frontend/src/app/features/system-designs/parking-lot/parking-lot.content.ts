@@ -29,11 +29,23 @@ const content: DesignContent = {
           headers: ['Evaluated skill', 'What to show'],
           rows: [
             ['Requirement gathering', 'Ask clarifying questions before writing any class'],
-            ['Entity modeling', 'Clean nouns → classes, verbs → methods, variability → enums/interfaces'],
-            ['Design patterns', 'Strategy for pricing, Factory for spot assignment, Singleton for the lot manager'],
-            ['Extensibility (OCP)', 'Adding a new spot type or pricing model needs no `if/else` surgery'],
+            [
+              'Entity modeling',
+              'Clean nouns → classes, verbs → methods, variability → enums/interfaces',
+            ],
+            [
+              'Design patterns',
+              'Strategy for pricing, Factory for spot assignment, Singleton for the lot manager',
+            ],
+            [
+              'Extensibility (OCP)',
+              'Adding a new spot type or pricing model needs no `if/else` surgery',
+            ],
             ['Concurrency', 'Two cars cannot be assigned the same spot under load'],
-            ['API surface', 'A few clean public methods: `parkVehicle`, `unparkVehicle`, `getTicket`'],
+            [
+              'API surface',
+              'A few clean public methods: `parkVehicle`, `unparkVehicle`, `getTicket`',
+            ],
           ],
         },
         {
@@ -55,7 +67,8 @@ const content: DesignContent = {
         },
         {
           type: 'table',
-          caption: 'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
+          caption:
+            'Questions to ask, and reasonable assumptions if the interviewer says "you decide".',
           headers: ['Question', 'Sample answer / assumption'],
           rows: [
             [
@@ -106,10 +119,19 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['F1', 'Park a vehicle by assigning it the best-fit available spot and issuing a ticket'],
-            ['F2', 'Unpark a vehicle: validate the ticket, compute the fee, free the spot, close the ticket'],
+            [
+              'F1',
+              'Park a vehicle by assigning it the best-fit available spot and issuing a ticket',
+            ],
+            [
+              'F2',
+              'Unpark a vehicle: validate the ticket, compute the fee, free the spot, close the ticket',
+            ],
             ['F3', 'Support multiple floors, each with a mix of spot types'],
-            ['F4', 'Support multiple vehicle types (motorcycle, car, bus) with size-based spot matching'],
+            [
+              'F4',
+              'Support multiple vehicle types (motorcycle, car, bus) with size-based spot matching',
+            ],
             ['F5', 'Display real-time available-spot counts per floor and per type'],
             ['F6', 'Support pluggable pricing strategies (hourly vs flat/day-pass)'],
             ['F7', 'Reject entry when the lot (or matching spot type) is full'],
@@ -125,10 +147,19 @@ const content: DesignContent = {
           headers: ['#', 'Requirement'],
           rows: [
             ['N1', 'Thread safety — concurrent entries must never double-assign a spot'],
-            ['N2', 'Low latency for `parkVehicle`/`unparkVehicle` — O(1)–O(floors) spot lookup, not a full scan'],
-            ['N3', 'Extensibility — new spot types, vehicle types, or pricing models should not require editing existing classes (Open/Closed Principle)'],
+            [
+              'N2',
+              'Low latency for `parkVehicle`/`unparkVehicle` — O(1)–O(floors) spot lookup, not a full scan',
+            ],
+            [
+              'N3',
+              'Extensibility — new spot types, vehicle types, or pricing models should not require editing existing classes (Open/Closed Principle)',
+            ],
             ['N4', 'Consistency — a spot is either FREE or OCCUPIED, never both views at once'],
-            ['N5', 'Auditable — every ticket records entry time, exit time, spot, and fee for reporting'],
+            [
+              'N5',
+              'Auditable — every ticket records entry time, exit time, spot, and fee for reporting',
+            ],
           ],
         },
         {
@@ -153,17 +184,44 @@ const content: DesignContent = {
           caption: 'Core classes and their responsibilities.',
           headers: ['Entity', 'Responsibility'],
           rows: [
-            ['`ParkingLot`', 'Top-level aggregate; owns floors, entry/exit panels; orchestrates park/unpark (often a Singleton)'],
-            ['`ParkingFloor`', 'Owns a collection of `ParkingSpot`s for one level; tracks per-type free-spot counts'],
-            ['`ParkingSpot`', 'A single physical spot: id, `SpotType`, occupied flag, currently-parked `Vehicle`'],
-            ['`Vehicle`', 'Abstract base with `VehicleType`, license plate; subclasses `Motorcycle`, `Car`, `Bus`'],
+            [
+              '`ParkingLot`',
+              'Top-level aggregate; owns floors, entry/exit panels; orchestrates park/unpark (often a Singleton)',
+            ],
+            [
+              '`ParkingFloor`',
+              'Owns a collection of `ParkingSpot`s for one level; tracks per-type free-spot counts',
+            ],
+            [
+              '`ParkingSpot`',
+              'A single physical spot: id, `SpotType`, occupied flag, currently-parked `Vehicle`',
+            ],
+            [
+              '`Vehicle`',
+              'Abstract base with `VehicleType`, license plate; subclasses `Motorcycle`, `Car`, `Bus`',
+            ],
             ['`SpotType`', 'Enum: `COMPACT`, `LARGE`, `HANDICAPPED`, `EV`'],
             ['`VehicleType`', 'Enum: `MOTORCYCLE`, `CAR`, `BUS`'],
-            ['`Ticket`', 'Immutable-ish record: id, vehicle, spot, entry time, exit time, fee, status'],
-            ['`SpotAssignmentStrategy` / `SpotFactory`', 'Decides which free spot a vehicle gets (best-fit policy)'],
-            ['`FeeStrategy`', 'Interface for fee calculation: `HourlyFeeStrategy`, `FlatRateFeeStrategy`'],
-            ['`EntrancePanel` / `ExitPanel`', 'Gate hardware boundary — calls into `ParkingLot` for park/unpark'],
-            ['`ParkingLotManager` (optional Singleton)', 'Process-wide access point to the one `ParkingLot` instance'],
+            [
+              '`Ticket`',
+              'Immutable-ish record: id, vehicle, spot, entry time, exit time, fee, status',
+            ],
+            [
+              '`SpotAssignmentStrategy` / `SpotFactory`',
+              'Decides which free spot a vehicle gets (best-fit policy)',
+            ],
+            [
+              '`FeeStrategy`',
+              'Interface for fee calculation: `HourlyFeeStrategy`, `FlatRateFeeStrategy`',
+            ],
+            [
+              '`EntrancePanel` / `ExitPanel`',
+              'Gate hardware boundary — calls into `ParkingLot` for park/unpark',
+            ],
+            [
+              '`ParkingLotManager` (optional Singleton)',
+              'Process-wide access point to the one `ParkingLot` instance',
+            ],
           ],
         },
         {
@@ -727,7 +785,8 @@ public final class BestFitSpotAssignmentStrategy implements SpotAssignmentStrate
       blocks: [
         {
           type: 'markdown',
-          value: 'Interviewers almost always follow up with "how would you extend this for X?" Have quick, structured answers ready:',
+          value:
+            'Interviewers almost always follow up with "how would you extend this for X?" Have quick, structured answers ready:',
         },
         {
           type: 'table',
@@ -777,12 +836,14 @@ public final class BestFitSpotAssignmentStrategy implements SpotAssignmentStrate
           type: 'interviewQa',
           items: [
             {
-              question: 'How do you decide which class owns the "find a spot" logic — ParkingLot, ParkingFloor, or ParkingSpot?',
+              question:
+                'How do you decide which class owns the "find a spot" logic — ParkingLot, ParkingFloor, or ParkingSpot?',
               answer:
-                'Push the decision as close to the data as possible: `ParkingSpot` knows only how to atomically claim itself; `ParkingFloor` iterates its own spots to find a candidate; `ParkingLot` iterates floors and delegates. This keeps each class\'s responsibility tight (Single Responsibility) and keeps the lock scope minimal (per-spot, not per-lot), which is exactly the difference between a slow, single-threaded design and a scalable one.',
+                "Push the decision as close to the data as possible: `ParkingSpot` knows only how to atomically claim itself; `ParkingFloor` iterates its own spots to find a candidate; `ParkingLot` iterates floors and delegates. This keeps each class's responsibility tight (Single Responsibility) and keeps the lock scope minimal (per-spot, not per-lot), which is exactly the difference between a slow, single-threaded design and a scalable one.",
             },
             {
-              question: 'Why use enums (SpotType, VehicleType) instead of subclassing spots or using strings?',
+              question:
+                'Why use enums (SpotType, VehicleType) instead of subclassing spots or using strings?',
               answer:
                 'Spot **type** is a closed, small set of categories with no distinct behavior per type — a perfect enum. Vehicle **type** does have distinct behavior (size, compatible spots), so it becomes a class hierarchy (`Vehicle` → `Car`/`Bus`/`Motorcycle`) instead. Strings would lose compile-time safety and invite typo bugs like `"compact "` vs `"COMPACT"`.',
             },
@@ -797,22 +858,26 @@ public final class BestFitSpotAssignmentStrategy implements SpotAssignmentStrate
                 'It would be correct but kills throughput — every entry gate serializes behind one global lock even though two drivers heading to different floors have nothing to contend over. Locking at the spot level lets unrelated assignments proceed in parallel; contention only happens when two threads truly compete for the same spot.',
             },
             {
-              question: 'How would you calculate the fee if a vehicle stays 25 minutes vs 65 minutes, hourly billing?',
+              question:
+                'How would you calculate the fee if a vehicle stays 25 minutes vs 65 minutes, hourly billing?',
               answer:
                 'Round up to the next billable hour with a 1-hour minimum: 25 minutes → 1 hour charged, 65 minutes → 2 hours charged. Implement with `Math.ceil(minutes / 60.0)` and a `Math.max(1, ...)` floor, exactly as in `HourlyFeeStrategy`. Always clarify rounding rules with the interviewer — it is an easy, concrete detail that shows precision.',
             },
             {
-              question: 'How do Strategy and Factory patterns both show up here, and how do they differ?',
+              question:
+                'How do Strategy and Factory patterns both show up here, and how do they differ?',
               answer:
                 '`FeeStrategy` and `SpotAssignmentStrategy` are Strategy — pluggable *algorithms* selected at construction/config time and invoked repeatedly. A `VehicleFactory` (or spot-provisioning factory) is Factory — centralizes *object construction* so callers never say `new Car(...)` directly, making it easy to add new vehicle types without touching client code.',
             },
             {
-              question: 'What happens if the process crashes mid-transaction — does a car get "stuck" with no ticket, or does a spot leak as occupied forever?',
+              question:
+                'What happens if the process crashes mid-transaction — does a car get "stuck" with no ticket, or does a spot leak as occupied forever?',
               answer:
                 'With pure in-memory state, yes — a crash loses all active tickets and spot state, which is unacceptable in production. Mitigate by persisting ticket creation and spot claim as a single transaction (or via an outbox/event log) to a database, and running a reconciliation job on restart that reconstructs occupied spots from open tickets.',
             },
             {
-              question: 'How would you support a "find nearest available spot to the elevator" feature?',
+              question:
+                'How would you support a "find nearest available spot to the elevator" feature?',
               answer:
                 'Give each `ParkingSpot` a `distanceFromEntrance` (or coordinates), and add a `NearestSpotAssignmentStrategy` implementing the same `SpotAssignmentStrategy` interface, sorting compatible free spots by distance before attempting `tryAssign`. Because assignment policy is already behind an interface, this is a pure addition — no existing class changes (Open/Closed Principle in action).',
             },

@@ -24,10 +24,22 @@ const content: DesignContent = {
           caption: 'When CQRS pays off.',
           headers: ['Signal', 'Example'],
           rows: [
-            ['Read/write ratio skew', 'Food delivery: millions of menu/browse queries, fewer order writes'],
-            ['Different read shapes', 'Banking: OLTP ledger writes vs regulatory reporting aggregates'],
-            ['Independent scaling', 'E-commerce product catalog reads on Elasticsearch, orders on PostgreSQL'],
-            ['Complex domain writes', 'Checkout command model separate from order history timeline query'],
+            [
+              'Read/write ratio skew',
+              'Food delivery: millions of menu/browse queries, fewer order writes',
+            ],
+            [
+              'Different read shapes',
+              'Banking: OLTP ledger writes vs regulatory reporting aggregates',
+            ],
+            [
+              'Independent scaling',
+              'E-commerce product catalog reads on Elasticsearch, orders on PostgreSQL',
+            ],
+            [
+              'Complex domain writes',
+              'Checkout command model separate from order history timeline query',
+            ],
           ],
         },
       ],
@@ -68,11 +80,26 @@ const content: DesignContent = {
           headers: ['Domain', 'Example'],
           rows: [
             ['E-commerce', 'Write: order service; Read: order tracking page, recommendation feed'],
-            ['Food delivery', 'Write: place/cancel order; Read: live map, restaurant listings, ETA'],
-            ['Banking', 'Write: transfer command; Read: balance history, spending analytics dashboard'],
-            ['Social feeds', 'Write: post/like commands; Read: fan-out timeline materialized views'],
-            ['Booking systems', 'Write: reservation holds; Read: availability calendar optimized for search'],
-            ['With Event Sourcing', 'Events as write log; multiple read models rebuilt from stream'],
+            [
+              'Food delivery',
+              'Write: place/cancel order; Read: live map, restaurant listings, ETA',
+            ],
+            [
+              'Banking',
+              'Write: transfer command; Read: balance history, spending analytics dashboard',
+            ],
+            [
+              'Social feeds',
+              'Write: post/like commands; Read: fan-out timeline materialized views',
+            ],
+            [
+              'Booking systems',
+              'Write: reservation holds; Read: availability calendar optimized for search',
+            ],
+            [
+              'With Event Sourcing',
+              'Events as write log; multiple read models rebuilt from stream',
+            ],
           ],
         },
       ],

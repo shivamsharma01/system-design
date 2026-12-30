@@ -75,12 +75,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce search', 'Scatter query to catalog, inventory, and sponsored-ads services; gather ranked results with stock badges'],
-            ['Product detail API', 'Parallel fetch price, reviews, recommendations, and CDN image metadata for one PDP response'],
-            ['Food delivery', 'Gather restaurant menu, ETA from maps, promotions, and rider availability for checkout screen'],
-            ['Travel aggregators', 'Fan-out to airline/hotel providers; merge cheapest options within SLA'],
-            ['GraphQL / BFF', 'Resolver layer naturally scatter-gathers field requests to microservices'],
-            ['CDN origin shield', 'Edge asks origin aggregator that scatter-gathers shard APIs before caching'],
+            [
+              'E-commerce search',
+              'Scatter query to catalog, inventory, and sponsored-ads services; gather ranked results with stock badges',
+            ],
+            [
+              'Product detail API',
+              'Parallel fetch price, reviews, recommendations, and CDN image metadata for one PDP response',
+            ],
+            [
+              'Food delivery',
+              'Gather restaurant menu, ETA from maps, promotions, and rider availability for checkout screen',
+            ],
+            [
+              'Travel aggregators',
+              'Fan-out to airline/hotel providers; merge cheapest options within SLA',
+            ],
+            [
+              'GraphQL / BFF',
+              'Resolver layer naturally scatter-gathers field requests to microservices',
+            ],
+            [
+              'CDN origin shield',
+              'Edge asks origin aggregator that scatter-gathers shard APIs before caching',
+            ],
           ],
         },
       ],

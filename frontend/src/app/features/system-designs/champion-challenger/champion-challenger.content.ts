@@ -66,7 +66,10 @@ const content: DesignContent = {
             ['Ads CTR', 'Champion logistic regression vs challenger deep CTR — promote on RPM'],
             ['Credit scoring', 'Regulatory champion; challenger must beat Gini + fairness bounds'],
             ['Fraud', 'Champion on block/allow; challenger compared on precision at fixed recall'],
-            ['Recommendations', 'Champion matrix factorization vs challenger two-tower on watch-through'],
+            [
+              'Recommendations',
+              'Champion matrix factorization vs challenger two-tower on watch-through',
+            ],
             ['Insurance pricing', 'Champion GLM vs challenger GBM with actuarial sign-off'],
             ['Search ranking', 'Champion LambdaMART vs challenger on interleaving metrics'],
           ],

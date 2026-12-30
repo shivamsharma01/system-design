@@ -65,12 +65,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Envoy sidecar adds mTLS and retry policy between order and payment pods'],
-            ['Food delivery', 'Fluent Bit sidecar ships rider GPS and dispatch logs to centralized observability'],
-            ['Payments', 'Vault Agent sidecar renews PCI-scoped DB credentials without app restart'],
-            ['Netflix-style microservices', 'Zuoy/Envoy sidecars per instance — traffic policy without library coupling'],
-            ['Legacy modernization', 'NGINX sidecar terminates TLS in front of unmodified monolith container during strangler migration'],
-            ['Kubernetes platform', 'Istio injects istio-proxy sidecar into every pod in the mesh automatically'],
+            [
+              'E-commerce checkout',
+              'Envoy sidecar adds mTLS and retry policy between order and payment pods',
+            ],
+            [
+              'Food delivery',
+              'Fluent Bit sidecar ships rider GPS and dispatch logs to centralized observability',
+            ],
+            [
+              'Payments',
+              'Vault Agent sidecar renews PCI-scoped DB credentials without app restart',
+            ],
+            [
+              'Netflix-style microservices',
+              'Zuoy/Envoy sidecars per instance — traffic policy without library coupling',
+            ],
+            [
+              'Legacy modernization',
+              'NGINX sidecar terminates TLS in front of unmodified monolith container during strangler migration',
+            ],
+            [
+              'Kubernetes platform',
+              'Istio injects istio-proxy sidecar into every pod in the mesh automatically',
+            ],
           ],
         },
       ],
@@ -206,7 +224,8 @@ public class PaymentClient {
                 '**Resource overhead** per pod, **latency hop** through proxy, **operational complexity** (mTLS certs, config drift), and **cold start** time when injecting many containers.',
             },
             {
-              question: 'How would you add observability to 200 legacy Java services without code changes?',
+              question:
+                'How would you add observability to 200 legacy Java services without code changes?',
               answer:
                 'Inject an **Envoy or OpenTelemetry collector sidecar** via admission webhook. Capture traffic at localhost, emit metrics/traces centrally. Optionally pair with a **log shipper sidecar** for stdout forwarding.',
             },

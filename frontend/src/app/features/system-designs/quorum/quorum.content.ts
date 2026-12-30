@@ -70,12 +70,24 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['Amazon Dynamo / DynamoDB', 'N=3 default; `W` and `R` tunable per request via consistency params'],
+            [
+              'Amazon Dynamo / DynamoDB',
+              'N=3 default; `W` and `R` tunable per request via consistency params',
+            ],
             ['Apache Cassandra', '`ONE`, `QUORUM`, `ALL` consistency levels map to R/W semantics'],
             ['Riak', 'PR/W values per bucket; sloppy quorum with hinted handoff on node failure'],
-            ['CockroachDB', 'Raft quorum for consensus — related overlap principle for linearizability'],
-            ['Distributed config (etcd)', 'Majority quorum for linearizable writes and leader election'],
-            ['Multi-region replication', 'LOCAL_QUORUM in Cassandra — quorum within DC for latency'],
+            [
+              'CockroachDB',
+              'Raft quorum for consensus — related overlap principle for linearizability',
+            ],
+            [
+              'Distributed config (etcd)',
+              'Majority quorum for linearizable writes and leader election',
+            ],
+            [
+              'Multi-region replication',
+              'LOCAL_QUORUM in Cassandra — quorum within DC for latency',
+            ],
           ],
         },
       ],

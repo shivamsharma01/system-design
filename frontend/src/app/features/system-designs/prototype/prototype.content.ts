@@ -74,7 +74,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: 'Email campaign templates: clone a base campaign, then customize subject and audience.',
+          value:
+            'Email campaign templates: clone a base campaign, then customize subject and audience.',
         },
         {
           type: 'code',

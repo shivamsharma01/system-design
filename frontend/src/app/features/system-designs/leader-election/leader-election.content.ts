@@ -24,10 +24,26 @@ const content: DesignContent = {
           caption: 'Common election backends.',
           headers: ['Technology', 'Mechanism', 'Typical use'],
           rows: [
-            ['Raft (etcd, Consul)', 'Majority vote + term numbers', 'Config store, service mesh control plane'],
-            ['ZooKeeper / Curator', 'Ephemeral sequential znodes', 'Kafka controller, Hadoop HA, job schedulers'],
-            ['Kubernetes Lease', 'API server optimistic concurrency', 'Controller-manager leader, operator reconciliation'],
-            ['Database advisory lock', 'Single-row lease with TTL', 'Simple cron leader in small teams'],
+            [
+              'Raft (etcd, Consul)',
+              'Majority vote + term numbers',
+              'Config store, service mesh control plane',
+            ],
+            [
+              'ZooKeeper / Curator',
+              'Ephemeral sequential znodes',
+              'Kafka controller, Hadoop HA, job schedulers',
+            ],
+            [
+              'Kubernetes Lease',
+              'API server optimistic concurrency',
+              'Controller-manager leader, operator reconciliation',
+            ],
+            [
+              'Database advisory lock',
+              'Single-row lease with TTL',
+              'Simple cron leader in small teams',
+            ],
           ],
         },
       ],
@@ -71,12 +87,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['Distributed databases', 'MongoDB replica set primary, CockroachDB range lease holder'],
-            ['Kafka', 'Cluster controller elected via ZooKeeper/KRaft — manages partition leadership'],
-            ['Kubernetes', 'kube-controller-manager and scheduler run active/passive via Lease API'],
-            ['Banking batch jobs', 'One instance runs end-of-day interest accrual; followers standby'],
-            ['E-commerce search index', 'Single indexer coordinates full reindex while replicas serve reads'],
-            ['etcd / Consul', 'Core consensus layer for service discovery and distributed configuration'],
+            [
+              'Distributed databases',
+              'MongoDB replica set primary, CockroachDB range lease holder',
+            ],
+            [
+              'Kafka',
+              'Cluster controller elected via ZooKeeper/KRaft — manages partition leadership',
+            ],
+            [
+              'Kubernetes',
+              'kube-controller-manager and scheduler run active/passive via Lease API',
+            ],
+            [
+              'Banking batch jobs',
+              'One instance runs end-of-day interest accrual; followers standby',
+            ],
+            [
+              'E-commerce search index',
+              'Single indexer coordinates full reindex while replicas serve reads',
+            ],
+            [
+              'etcd / Consul',
+              'Core consensus layer for service discovery and distributed configuration',
+            ],
           ],
         },
       ],

@@ -30,8 +30,14 @@ const content: DesignContent = {
           rows: [
             ['Add expense split 3+ ways', 'Strategy pattern per split type + rounding correctness'],
             ['Track balances per user pair', 'BalanceSheet: incremental ledger vs. recomputed net'],
-            ['Settle up with fewest transactions', 'Greedy max-creditor/max-debtor matching (min cash flow)'],
-            ['Group expenses (trip, flat)', 'Group aggregates members + expenses, not balances directly'],
+            [
+              'Settle up with fewest transactions',
+              'Greedy max-creditor/max-debtor matching (min cash flow)',
+            ],
+            [
+              'Group expenses (trip, flat)',
+              'Group aggregates members + expenses, not balances directly',
+            ],
           ],
         },
       ],
@@ -112,13 +118,41 @@ const content: DesignContent = {
           headers: ['Entity', 'Key fields', 'Notes'],
           rows: [
             ['User', 'id, name, email', 'A person who can owe or be owed money.'],
-            ['Group', 'id, name, members[]', 'Optional container for related expenses (a trip, a flat); not required for a 1:1 expense.'],
-            ['Expense', 'id, description, amount, paidBy (map userId→amount), splitType, splits[]', 'One shared cost event and how it was divided.'],
-            ['ExpenseSplit', 'userId, amount owed', 'One participant\'s share of a single expense — the output of a `SplitStrategy`.'],
-            ['SplitStrategy', 'EQUAL / EXACT / PERCENT / SHARES', 'Encapsulates how `amount` is divided into `ExpenseSplit`s.'],
-            ['Balance', 'fromUser, toUser, amount', 'A directed, net amount one user owes another — the ledger unit `BalanceSheet` maintains.'],
-            ['BalanceSheet', 'balances: Map<pairKey, amount>', 'Owns all pairwise balances; updated on every expense/settlement.'],
-            ['Settlement', 'id, fromUser, toUser, amount, timestamp', 'A recorded real-world payment that reduces a balance.'],
+            [
+              'Group',
+              'id, name, members[]',
+              'Optional container for related expenses (a trip, a flat); not required for a 1:1 expense.',
+            ],
+            [
+              'Expense',
+              'id, description, amount, paidBy (map userId→amount), splitType, splits[]',
+              'One shared cost event and how it was divided.',
+            ],
+            [
+              'ExpenseSplit',
+              'userId, amount owed',
+              "One participant's share of a single expense — the output of a `SplitStrategy`.",
+            ],
+            [
+              'SplitStrategy',
+              'EQUAL / EXACT / PERCENT / SHARES',
+              'Encapsulates how `amount` is divided into `ExpenseSplit`s.',
+            ],
+            [
+              'Balance',
+              'fromUser, toUser, amount',
+              'A directed, net amount one user owes another — the ledger unit `BalanceSheet` maintains.',
+            ],
+            [
+              'BalanceSheet',
+              'balances: Map<pairKey, amount>',
+              'Owns all pairwise balances; updated on every expense/settlement.',
+            ],
+            [
+              'Settlement',
+              'id, fromUser, toUser, amount, timestamp',
+              'A recorded real-world payment that reduces a balance.',
+            ],
           ],
         },
         {
@@ -135,7 +169,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'mermaid',
-          caption: 'Strategy for splitting; BalanceSheet as the single source of truth for who owes whom.',
+          caption:
+            'Strategy for splitting; BalanceSheet as the single source of truth for who owes whom.',
           definition: `classDiagram
   class User {
     +String id
@@ -220,7 +255,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: '**Add expense** — factory picks a strategy, computes splits, and the balance sheet is updated.',
+          value:
+            '**Add expense** — factory picks a strategy, computes splits, and the balance sheet is updated.',
         },
         {
           type: 'mermaid',
@@ -240,7 +276,8 @@ const content: DesignContent = {
         },
         {
           type: 'markdown',
-          value: '**Settle up** — greedy min-cash-flow: repeatedly match the largest creditor with the largest debtor.',
+          value:
+            '**Settle up** — greedy min-cash-flow: repeatedly match the largest creditor with the largest debtor.',
         },
         {
           type: 'mermaid',
@@ -302,7 +339,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: '**Split strategies.** Each strategy validates its own input and must return splits that sum exactly to `amount` — the single most important correctness rule in this LLD.',
+          value:
+            '**Split strategies.** Each strategy validates its own input and must return splits that sum exactly to `amount` — the single most important correctness rule in this LLD.',
         },
         {
           type: 'code',
@@ -536,7 +574,8 @@ public class BalanceSheet {
         },
         {
           type: 'markdown',
-          value: '**Settle-up: greedy minimum cash flow.** Repeatedly settle the largest creditor against the largest debtor using two max-heaps — a classic greedy algorithm that minimizes the number of transactions.',
+          value:
+            '**Settle-up: greedy minimum cash flow.** Repeatedly settle the largest creditor against the largest debtor using two max-heaps — a classic greedy algorithm that minimizes the number of transactions.',
         },
         {
           type: 'code',
@@ -592,7 +631,7 @@ public class BalanceSheet {
           type: 'callout',
           variant: 'tip',
           title: 'Complexity of the settle-up algorithm',
-          body: 'With n participants, each iteration fully clears at least one person\'s balance, so there are at most **n - 1** settlements. Each iteration is `O(log n)` (heap poll/insert), giving **O(n log n)** total — efficient even though *finding the provably minimum number of transactions* is NP-hard in the general case; this greedy heuristic is the standard, practical answer.',
+          body: "With n participants, each iteration fully clears at least one person's balance, so there are at most **n - 1** settlements. Each iteration is `O(log n)` (heap poll/insert), giving **O(n log n)** total — efficient even though *finding the provably minimum number of transactions* is NP-hard in the general case; this greedy heuristic is the standard, practical answer.",
         },
       ],
     },
@@ -606,7 +645,7 @@ public class BalanceSheet {
           practices: [
             '**SHARES split** — e.g. splitting rent by 2:1:1 "shares" instead of percentages; add a `SharesSplitStrategy` with zero changes elsewhere (Strategy pattern payoff).',
             '**Multi-currency** — convert every expense to a base currency using a `CurrencyConverter` before touching `BalanceSheet`, and store the original currency for display.',
-            '**Simplify debts scoped to a group vs. globally** — a user may be in multiple groups; decide whether settle-up nets balances within one group or across all of a user\'s relationships.',
+            "**Simplify debts scoped to a group vs. globally** — a user may be in multiple groups; decide whether settle-up nets balances within one group or across all of a user's relationships.",
             '**Edit/delete an expense** — requires reversing the original `recordExpense` effect (apply the inverse deltas) before applying the edited version, or keep an append-only ledger and recompute balances from scratch.',
             '**Partial settlement** — `recordSettlement` already supports amounts smaller than the full balance; expose it directly for "pay ₹200 of the ₹500 I owe."',
             '**Notifications** — Observer pattern: notify group members when a new expense is added, or when someone is close to settling their whole balance.',
@@ -628,7 +667,8 @@ public class BalanceSheet {
           type: 'interviewQa',
           items: [
             {
-              question: 'How do you design for multiple ways of splitting an expense without a giant if/else?',
+              question:
+                'How do you design for multiple ways of splitting an expense without a giant if/else?',
               answer:
                 'A `SplitStrategy` interface with `computeSplits(amount, participants, input)`, implemented per type (Equal/Exact/Percent/Shares), selected by an `ExpenseFactory`. Adding a new split type means adding one new class — no changes to `Expense` or `BalanceSheet` (Strategy + Factory working together).',
             },
@@ -638,39 +678,42 @@ public class BalanceSheet {
                 'Work in integer minor units (paise/cents), compute `base = total / n` and `remainder = total % n`, then give one extra unit to the first `remainder` participants. This guarantees the splits sum exactly to the original amount, unlike naive floating-point division.',
             },
             {
-              question: 'Should balances be stored as a ledger of every expense, or a single running net per pair?',
+              question:
+                'Should balances be stored as a ledger of every expense, or a single running net per pair?',
               answer:
                 'A running net (one signed amount per unordered user pair, updated incrementally) is O(1) to read and is what the design above uses. A full ledger is more auditable (you can show "why" a balance is what it is) but requires summing on every read unless you cache the net alongside it. Many real systems keep both: the ledger for audit/undo, and a materialized net for fast reads.',
             },
             {
               question: 'Walk through the settle-up / simplify-debts algorithm.',
               answer:
-                'Compute each user\'s **net balance** (total owed to them minus total they owe). Put positive balances in a max-heap of creditors and negative balances in a max-heap of debtors (by magnitude). Repeatedly pop the largest creditor and largest debtor, settle `min(|credit|, |debt|)` between them, push back whichever side has a remaining balance, and repeat until both heaps are empty.',
+                "Compute each user's **net balance** (total owed to them minus total they owe). Put positive balances in a max-heap of creditors and negative balances in a max-heap of debtors (by magnitude). Repeatedly pop the largest creditor and largest debtor, settle `min(|credit|, |debt|)` between them, push back whichever side has a remaining balance, and repeat until both heaps are empty.",
             },
             {
-              question: 'Why does the greedy min-cash-flow algorithm work, and is it provably minimal?',
+              question:
+                'Why does the greedy min-cash-flow algorithm work, and is it provably minimal?',
               answer:
                 'Each step fully zeroes out at least one participant\'s balance, so the algorithm terminates in at most n-1 transactions for n participants and runs in O(n log n). It is a good practical heuristic, but the true "minimum number of transactions to settle a set of balances" problem is NP-hard in general (related to subset-sum/partition) — call this out if asked to prove optimality.',
             },
             {
               question: 'How would you handle an expense that is later edited or deleted?',
               answer:
-                'Reverse the original expense\'s effect on `BalanceSheet` by re-applying the same deltas with the sign flipped, then apply the new expense\'s deltas (if edited) or nothing (if deleted). This only works cleanly if `BalanceSheet` updates are simple additive deltas — which is exactly why the design keeps `recordExpense` purely additive.',
+                "Reverse the original expense's effect on `BalanceSheet` by re-applying the same deltas with the sign flipped, then apply the new expense's deltas (if edited) or nothing (if deleted). This only works cleanly if `BalanceSheet` updates are simple additive deltas — which is exactly why the design keeps `recordExpense` purely additive.",
             },
             {
               question: 'How do you support an expense paid by more than one person?',
               answer:
-                '`paidBy` is a `Map<userId, amountPaid>` instead of a single payer field. When distributing each participant\'s owed split, prorate it across the payers by their share of the total amount paid, as shown in `BalanceSheet.recordExpense`.',
+                "`paidBy` is a `Map<userId, amountPaid>` instead of a single payer field. When distributing each participant's owed split, prorate it across the payers by their share of the total amount paid, as shown in `BalanceSheet.recordExpense`.",
             },
             {
-              question: 'Where does Factory add value here beyond just calling `new EqualSplitStrategy()` directly?',
+              question:
+                'Where does Factory add value here beyond just calling `new EqualSplitStrategy()` directly?',
               answer:
                 'The factory centralizes the mapping from `SplitType` to concrete strategy and performs shared validation (e.g. payer total must equal expense total) once, regardless of split type. Callers depend only on `SplitType` — an enum — not on concrete strategy classes, which keeps `Expense` creation decoupled from strategy implementations.',
             },
             {
               question: 'How would you scale balance lookups if a group has thousands of members?',
               answer:
-                'Avoid storing/maintaining an O(n²) pairwise balance matrix; most real expenses involve a handful of participants, so pairwise balances stay sparse — only store entries that are actually nonzero (as the `HashMap`-based design already does), and compute per-user net balances by aggregating that user\'s sparse entries rather than scanning all pairs.',
+                "Avoid storing/maintaining an O(n²) pairwise balance matrix; most real expenses involve a handful of participants, so pairwise balances stay sparse — only store entries that are actually nonzero (as the `HashMap`-based design already does), and compute per-user net balances by aggregating that user's sparse entries rather than scanning all pairs.",
             },
             {
               question: 'How would multi-currency change the design?',
@@ -685,7 +728,7 @@ public class BalanceSheet {
             {
               question: 'Group-scoped settle-up only?',
               answer:
-                'Run the simplify-debts algorithm on **only the pairwise balances inside that group**, not the user\'s global nets across all groups. Store balances keyed by `(groupId, userA, userB)` (or filter the sparse map by group) so settling Trip A cannot accidentally clear money owed from Roommate B.',
+                "Run the simplify-debts algorithm on **only the pairwise balances inside that group**, not the user's global nets across all groups. Store balances keyed by `(groupId, userA, userB)` (or filter the sparse map by group) so settling Trip A cannot accidentally clear money owed from Roommate B.",
             },
           ],
         },

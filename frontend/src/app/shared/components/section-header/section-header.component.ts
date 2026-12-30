@@ -12,7 +12,11 @@ import { IconComponent } from '../icon/icon.component';
       <h2 class="section-header__title">
         {{ title() }}
         @if (anchor(); as id) {
-          <a class="section-header__anchor" [href]="toc.sectionUrl(id)" aria-label="Link to section">
+          <a
+            class="section-header__anchor"
+            [href]="toc.sectionUrl(id)"
+            aria-label="Link to section"
+          >
             <app-icon name="link" [size]="16" />
           </a>
         }

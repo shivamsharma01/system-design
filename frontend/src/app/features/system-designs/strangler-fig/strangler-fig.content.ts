@@ -26,7 +26,10 @@ const content: DesignContent = {
           rows: [
             ['Coexistence', '100% legacy; new services handle zero production traffic'],
             ['Parallel run', 'Shadow or canary — new path validated, legacy still authoritative'],
-            ['Incremental cutover', 'Route features (e.g., search, checkout) to new stack by path/header'],
+            [
+              'Incremental cutover',
+              'Route features (e.g., search, checkout) to new stack by path/header',
+            ],
             ['Retirement', 'Legacy powered down; facade routes 100% to new services'],
           ],
         },
@@ -67,12 +70,30 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['E-commerce checkout', 'Gateway routes `/v2/checkout` to new payment orchestrator; `/v1/*` still on monolith'],
-            ['Food delivery', 'Strangler routes restaurant search to Elasticsearch service; orders still on legacy dispatch'],
-            ['Payments', 'New fraud service handles `/fraud/score`; settlement remains on mainframe bridge'],
-            ['Netflix-style microservices', 'Edge proxy migrates recommendation API off monolith one endpoint group at a time'],
-            ['Legacy modernization', 'Retail bank strangler moves account inquiry to microservices while wire transfers stay on COBOL'],
-            ['Feature flags', 'LaunchDarkly toggles route target per customer segment during phased cutover'],
+            [
+              'E-commerce checkout',
+              'Gateway routes `/v2/checkout` to new payment orchestrator; `/v1/*` still on monolith',
+            ],
+            [
+              'Food delivery',
+              'Strangler routes restaurant search to Elasticsearch service; orders still on legacy dispatch',
+            ],
+            [
+              'Payments',
+              'New fraud service handles `/fraud/score`; settlement remains on mainframe bridge',
+            ],
+            [
+              'Netflix-style microservices',
+              'Edge proxy migrates recommendation API off monolith one endpoint group at a time',
+            ],
+            [
+              'Legacy modernization',
+              'Retail bank strangler moves account inquiry to microservices while wire transfers stay on COBOL',
+            ],
+            [
+              'Feature flags',
+              'LaunchDarkly toggles route target per customer segment during phased cutover',
+            ],
           ],
         },
       ],

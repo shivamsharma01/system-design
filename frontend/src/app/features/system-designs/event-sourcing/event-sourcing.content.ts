@@ -66,12 +66,21 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Domain', 'Example'],
           rows: [
-            ['Banking & ledger', 'Every debit/credit as immutable event — audit and regulatory replay'],
+            [
+              'Banking & ledger',
+              'Every debit/credit as immutable event — audit and regulatory replay',
+            ],
             ['E-commerce orders', 'OrderPlaced → Paid → Shipped → Delivered event timeline'],
-            ['Food delivery', 'Order lifecycle events power customer tracking and dispute resolution'],
+            [
+              'Food delivery',
+              'Order lifecycle events power customer tracking and dispute resolution',
+            ],
             ['Payment wallets', 'Append-only transaction log; balance derived from events'],
             ['Collaborative editing', 'Event log enables undo, history, and conflict analysis'],
-            ['With CQRS', 'Single event stream feeds search index, analytics, and admin dashboards'],
+            [
+              'With CQRS',
+              'Single event stream feeds search index, analytics, and admin dashboards',
+            ],
           ],
         },
       ],

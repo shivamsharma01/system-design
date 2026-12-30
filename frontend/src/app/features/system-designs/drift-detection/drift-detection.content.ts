@@ -11,7 +11,7 @@ const content: DesignContent = {
         {
           type: 'markdown',
           value:
-            'The **Drift Detection** pattern continuously compares **production data and predictions** against a training baseline to detect when a model\'s world has changed. **Data drift** shifts input distributions; **prediction drift** shifts output distributions; **concept drift** changes the relationship between inputs and labels. Detected drift triggers **alerts, investigation, and retraining**.',
+            "The **Drift Detection** pattern continuously compares **production data and predictions** against a training baseline to detect when a model's world has changed. **Data drift** shifts input distributions; **prediction drift** shifts output distributions; **concept drift** changes the relationship between inputs and labels. Detected drift triggers **alerts, investigation, and retraining**.",
         },
         {
           type: 'callout',
@@ -26,8 +26,16 @@ const content: DesignContent = {
           rows: [
             ['Data drift', 'Input feature distribution', 'PSI on `transaction_amount`'],
             ['Prediction drift', 'Model output distribution', 'KL divergence on fraud scores'],
-            ['Concept drift', 'P(label | features) relationship', 'Rising false negatives after policy change'],
-            ['Label drift', 'Ground-truth rate over time', 'Chargeback rate spike vs predicted fraud'],
+            [
+              'Concept drift',
+              'P(label | features) relationship',
+              'Rising false negatives after policy change',
+            ],
+            [
+              'Label drift',
+              'Ground-truth rate over time',
+              'Chargeback rate spike vs predicted fraud',
+            ],
           ],
         },
       ],
@@ -40,7 +48,7 @@ const content: DesignContent = {
           type: 'callout',
           variant: 'tip',
           title: 'Real-world analogy',
-          body: 'A **fraud model** trained before contactless payments went mainstream is like a bouncer who memorized last year\'s fake IDs. New card-present patterns look unfamiliar — not because the bouncer is lazy, but because the **crowd changed**. Drift detection is the nightly headcount and ID-spot-check that tells security when to **retrain the playbook**.',
+          body: "A **fraud model** trained before contactless payments went mainstream is like a bouncer who memorized last year's fake IDs. New card-present patterns look unfamiliar — not because the bouncer is lazy, but because the **crowd changed**. Drift detection is the nightly headcount and ID-spot-check that tells security when to **retrain the playbook**.",
         },
         {
           type: 'mermaid',

@@ -29,10 +29,19 @@ const content: DesignContent = {
           headers: ['Aspect', 'Decision'],
           rows: [
             ['Board representation', 'Linear sequence of cells 1..N (default 100), not a 2D grid'],
-            ['Snakes/ladders lookup', 'A single `Map<Integer, Integer> jumpMap` merges both — O(1) lookup per landing cell'],
-            ['Dice', '`Dice` interface with `FairDice` and `LoadedDice` implementations (Strategy pattern)'],
+            [
+              'Snakes/ladders lookup',
+              'A single `Map<Integer, Integer> jumpMap` merges both — O(1) lookup per landing cell',
+            ],
+            [
+              'Dice',
+              '`Dice` interface with `FairDice` and `LoadedDice` implementations (Strategy pattern)',
+            ],
             ['Turn management', '`Game` cycles through a queue/list of `Player`s'],
-            ['Overshoot rule', 'If `position + roll > boardSize`, the move is skipped (configurable)'],
+            [
+              'Overshoot rule',
+              'If `position + roll > boardSize`, the move is skipped (configurable)',
+            ],
             ['Win condition', 'First player to land exactly on the final cell wins'],
           ],
         },
@@ -80,12 +89,27 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['FR1', 'Initialize a board of configurable size with a set of non-overlapping snakes and ladders'],
+            [
+              'FR1',
+              'Initialize a board of configurable size with a set of non-overlapping snakes and ladders',
+            ],
             ['FR2', 'Support 2 or more players, each tracked by their current cell position'],
-            ['FR3', 'On a player\u2019s turn, roll the dice and advance their position by the rolled value'],
-            ['FR4', 'If the new position has a snake head, move the player down to the snake\u2019s tail'],
-            ['FR5', 'If the new position has a ladder bottom, move the player up to the ladder\u2019s top'],
-            ['FR6', 'If a move would overshoot the last cell, the player stays in place (forfeits the move)'],
+            [
+              'FR3',
+              'On a player\u2019s turn, roll the dice and advance their position by the rolled value',
+            ],
+            [
+              'FR4',
+              'If the new position has a snake head, move the player down to the snake\u2019s tail',
+            ],
+            [
+              'FR5',
+              'If the new position has a ladder bottom, move the player up to the ladder\u2019s top',
+            ],
+            [
+              'FR6',
+              'If a move would overshoot the last cell, the player stays in place (forfeits the move)',
+            ],
             ['FR7', 'The first player to land exactly on the final cell wins and the game ends'],
             ['FR8', 'Turns rotate among all active players until someone wins'],
           ],
@@ -98,10 +122,22 @@ const content: DesignContent = {
           type: 'table',
           headers: ['#', 'Requirement'],
           rows: [
-            ['NFR1', 'Snake/ladder lookup must be O(1) per move, not a linear scan over all snakes and ladders'],
-            ['NFR2', 'Dice behavior must be swappable (fair vs. weighted) without changing `Game` or `Board` code'],
-            ['NFR3', 'Board configuration should be validated: no snake head/ladder bottom on cell 1 or the last cell, no two entities sharing a start cell, no jump that leads nowhere'],
-            ['NFR4', 'The design should support multiple independent, concurrently running games without shared mutable state'],
+            [
+              'NFR1',
+              'Snake/ladder lookup must be O(1) per move, not a linear scan over all snakes and ladders',
+            ],
+            [
+              'NFR2',
+              'Dice behavior must be swappable (fair vs. weighted) without changing `Game` or `Board` code',
+            ],
+            [
+              'NFR3',
+              'Board configuration should be validated: no snake head/ladder bottom on cell 1 or the last cell, no two entities sharing a start cell, no jump that leads nowhere',
+            ],
+            [
+              'NFR4',
+              'The design should support multiple independent, concurrently running games without shared mutable state',
+            ],
           ],
         },
         {
@@ -124,14 +160,35 @@ const content: DesignContent = {
           type: 'table',
           headers: ['Entity', 'Responsibility'],
           rows: [
-            ['`Cell`', 'A numbered board square (1..N); mostly a value used for indexing, occasionally holds metadata'],
-            ['`Snake`', 'Value object: `head` (higher number) and `tail` (lower number) — landing on `head` sends you to `tail`'],
-            ['`Ladder`', 'Value object: `bottom` (lower number) and `top` (higher number) — landing on `bottom` sends you to `top`'],
-            ['`Board`', 'Owns board `size` and a merged `jumpMap` built from all snakes and ladders; exposes `getDestination(position)`'],
-            ['`Dice`', 'Interface: `roll()` returns an int; implementations decide the distribution'],
-            ['`FairDice` / `LoadedDice`', 'Concrete strategies — uniform random vs. weighted/rigged outcomes'],
+            [
+              '`Cell`',
+              'A numbered board square (1..N); mostly a value used for indexing, occasionally holds metadata',
+            ],
+            [
+              '`Snake`',
+              'Value object: `head` (higher number) and `tail` (lower number) — landing on `head` sends you to `tail`',
+            ],
+            [
+              '`Ladder`',
+              'Value object: `bottom` (lower number) and `top` (higher number) — landing on `bottom` sends you to `top`',
+            ],
+            [
+              '`Board`',
+              'Owns board `size` and a merged `jumpMap` built from all snakes and ladders; exposes `getDestination(position)`',
+            ],
+            [
+              '`Dice`',
+              'Interface: `roll()` returns an int; implementations decide the distribution',
+            ],
+            [
+              '`FairDice` / `LoadedDice`',
+              'Concrete strategies — uniform random vs. weighted/rigged outcomes',
+            ],
             ['`Player`', 'A participant: `id`, `name`, `currentPosition`'],
-            ['`Game`', 'Orchestrator: owns `Board`, `Dice`, the player turn order, and `GameStatus`'],
+            [
+              '`Game`',
+              'Orchestrator: owns `Board`, `Dice`, the player turn order, and `GameStatus`',
+            ],
             ['`GameStatus`', 'Enum: `NOT_STARTED`, `IN_PROGRESS`, `FINISHED`'],
           ],
         },
@@ -234,7 +291,8 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: '`Game.playTurn()` is the single method that runs one player\u2019s turn: roll \u2192 move \u2192 resolve jump \u2192 check win \u2192 advance turn.',
+          value:
+            '`Game.playTurn()` is the single method that runs one player\u2019s turn: roll \u2192 move \u2192 resolve jump \u2192 check win \u2192 advance turn.',
         },
         {
           type: 'mermaid',
@@ -277,17 +335,34 @@ const content: DesignContent = {
       blocks: [
         {
           type: 'markdown',
-          value: 'This LLD is small enough that pattern usage should be deliberate and justified, not decorative.',
+          value:
+            'This LLD is small enough that pattern usage should be deliberate and justified, not decorative.',
         },
         {
           type: 'table',
           caption: 'Where each pattern earns its place.',
           headers: ['Pattern', 'Where', 'Why'],
           rows: [
-            ['Strategy', '`Dice` interface with `FairDice` / `LoadedDice`', 'The classic twist question is "what if the dice is loaded/cheats?" — swapping the strategy object answers it without touching `Game`'],
-            ['Builder (optional)', '`BoardBuilder` to assemble snakes/ladders with validation before constructing an immutable `Board`', 'Board setup has several invariants to check (no overlaps, no head/tail on boundary cells) — a builder keeps `Board`\u2019s constructor simple and the validation in one place'],
-            ['Singleton (optional, debated)', 'A single shared `Game` instance for a single-process, single-game demo', 'Only reach for this if the task is explicitly "one game per process." For anything realistic (a server hosting many games), Singleton is the **wrong** choice — see callout below'],
-            ['State (optional)', '`GameStatus` transitions (`NOT_STARTED` \u2192 `IN_PROGRESS` \u2192 `FINISHED`)', 'Keeps status-dependent behavior (e.g., rejecting `playTurn()` after `FINISHED`) explicit rather than scattered `if` checks'],
+            [
+              'Strategy',
+              '`Dice` interface with `FairDice` / `LoadedDice`',
+              'The classic twist question is "what if the dice is loaded/cheats?" — swapping the strategy object answers it without touching `Game`',
+            ],
+            [
+              'Builder (optional)',
+              '`BoardBuilder` to assemble snakes/ladders with validation before constructing an immutable `Board`',
+              'Board setup has several invariants to check (no overlaps, no head/tail on boundary cells) — a builder keeps `Board`\u2019s constructor simple and the validation in one place',
+            ],
+            [
+              'Singleton (optional, debated)',
+              'A single shared `Game` instance for a single-process, single-game demo',
+              'Only reach for this if the task is explicitly "one game per process." For anything realistic (a server hosting many games), Singleton is the **wrong** choice — see callout below',
+            ],
+            [
+              'State (optional)',
+              '`GameStatus` transitions (`NOT_STARTED` \u2192 `IN_PROGRESS` \u2192 `FINISHED`)',
+              'Keeps status-dependent behavior (e.g., rejecting `playTurn()` after `FINISHED`) explicit rather than scattered `if` checks',
+            ],
           ],
         },
         {
@@ -525,13 +600,34 @@ public record MoveResult(
           type: 'table',
           headers: ['Extension', 'Design impact'],
           rows: [
-            ['Multiple dice / extra roll on a 6', '`Game` calls `dice.roll()` N times per turn (or loops while the result is 6); `Dice` interface itself does not change'],
-            ['Configurable board size and custom snake/ladder sets', 'Already supported via the `Board` constructor + `BoardBuilder` validation; just parameterize at setup time'],
-            ['More than 2 players / spectators', 'The `Deque<Player>` turn queue already generalizes to N players; spectators are simply excluded from the queue'],
-            ['Concurrent games (server hosting many rooms)', 'Each `Game` instance is independent and holds no static/shared state — instantiate one per room/session, keyed by a `gameId` in a `GameManager`'],
-            ['Networked/turn-based online play', '`Game.playTurn()` sits behind an API/WebSocket handler; the domain model is unchanged, only the transport and per-request auth (whose turn is it, really?) are added'],
-            ['Save / resume a game', 'Serialize `Board` config, `turnQueue` order, and each `Player.currentPosition` — deterministic enough to reconstruct exactly'],
-            ['Leaderboard / stats', 'Layer an `Observer` that listens for `MoveResult`/game-end events and records wins, average rolls, etc., without touching `Game` internals'],
+            [
+              'Multiple dice / extra roll on a 6',
+              '`Game` calls `dice.roll()` N times per turn (or loops while the result is 6); `Dice` interface itself does not change',
+            ],
+            [
+              'Configurable board size and custom snake/ladder sets',
+              'Already supported via the `Board` constructor + `BoardBuilder` validation; just parameterize at setup time',
+            ],
+            [
+              'More than 2 players / spectators',
+              'The `Deque<Player>` turn queue already generalizes to N players; spectators are simply excluded from the queue',
+            ],
+            [
+              'Concurrent games (server hosting many rooms)',
+              'Each `Game` instance is independent and holds no static/shared state — instantiate one per room/session, keyed by a `gameId` in a `GameManager`',
+            ],
+            [
+              'Networked/turn-based online play',
+              '`Game.playTurn()` sits behind an API/WebSocket handler; the domain model is unchanged, only the transport and per-request auth (whose turn is it, really?) are added',
+            ],
+            [
+              'Save / resume a game',
+              'Serialize `Board` config, `turnQueue` order, and each `Player.currentPosition` — deterministic enough to reconstruct exactly',
+            ],
+            [
+              'Leaderboard / stats',
+              'Layer an `Observer` that listens for `MoveResult`/game-end events and records wins, average rolls, etc., without touching `Game` internals',
+            ],
           ],
         },
         {
@@ -555,7 +651,8 @@ public record MoveResult(
                 'Merge both into a single `Map<Integer, Integer> jumpMap` at board setup: every snake head and ladder bottom is a key, its tail/top is the value. Movement then costs one `getOrDefault()` lookup — O(1) — instead of scanning two separate lists every turn.',
             },
             {
-              question: 'How would you support a "loaded" or cheating dice without changing `Game`?',
+              question:
+                'How would you support a "loaded" or cheating dice without changing `Game`?',
               answer:
                 'Make `Dice` an interface with a single `roll()` method. `FairDice` returns a uniform `1..faces` value; `LoadedDice` returns from a weighted outcome array. `Game` depends only on the `Dice` interface, so swapping implementations (even at runtime) requires zero changes to the turn loop — textbook Strategy pattern.',
             },
@@ -575,12 +672,14 @@ public record MoveResult(
                 'Usually **no**. A Singleton would mean only one game can ever run per process, which breaks the moment you need multiple concurrent games (e.g., a server hosting many rooms). Prefer a `GameManager` that holds a `Map<GameId, Game>`, each `Game` being an ordinary, independently constructed object.',
             },
             {
-              question: 'Can a player land on a cell that is simultaneously a ladder top and another snake\u2019s head?',
+              question:
+                'Can a player land on a cell that is simultaneously a ladder top and another snake\u2019s head?',
               answer:
                 'That depends on how you build the `jumpMap` and how many times you apply it per turn. The safe, most common design applies **at most one** jump per turn — call `getDestination()` once after the raw dice move, and do not loop it, unless the rules explicitly require chaining.',
             },
             {
-              question: 'How would you extend this to more than one dice, or an "extra roll on 6" rule?',
+              question:
+                'How would you extend this to more than one dice, or an "extra roll on 6" rule?',
               answer:
                 'Keep `Dice.roll()` returning a single value, and let `Game.playTurn()` decide how many times to call it (e.g., sum two calls for two dice, or loop while the result is 6 for an extra-turn rule). The dice abstraction itself does not need to change — only the orchestration in `Game`.',
             },
@@ -590,12 +689,14 @@ public record MoveResult(
                 'Each `Game` instance already encapsulates its own `Board`, `Dice`, and player turn queue with no static state. A `GameManager` (or a simple `Map<String, Game>` keyed by room/session id) can host arbitrarily many independent games; no changes are needed inside `Game` itself.',
             },
             {
-              question: 'How would you unit test the turn loop deterministically, given dice are random?',
+              question:
+                'How would you unit test the turn loop deterministically, given dice are random?',
               answer:
                 'Inject a **fake `Dice`** (e.g., one that returns a fixed sequence of values) via the constructor — this is exactly why `Dice` is an interface rather than a static `Random` call inside `Game`. Tests can then assert exact position transitions, snake bites, and win conditions without flakiness.',
             },
             {
-              question: 'Why keep `Snake`/`Ladder` as separate types instead of just storing the merged jump map?',
+              question:
+                'Why keep `Snake`/`Ladder` as separate types instead of just storing the merged jump map?',
               answer:
                 'The merged `jumpMap` is an optimization for the **hot path** (every roll). Keeping `Snake` and `Ladder` as distinct value objects preserves semantic information needed for **setup validation, rendering, and analytics** (e.g., "how many times was this specific snake hit?") that would be lost if you only ever stored `Integer -> Integer` pairs.',
             },

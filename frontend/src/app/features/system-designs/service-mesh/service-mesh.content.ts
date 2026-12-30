@@ -24,9 +24,21 @@ const content: DesignContent = {
           caption: 'Mesh building blocks.',
           headers: ['Plane', 'Role', 'Examples'],
           rows: [
-            ['Data plane', 'Proxies that carry traffic and enforce policy', 'Envoy sidecars (Istio), Linkerd2-proxy'],
-            ['Control plane', 'Config, certificates, discovery, policy APIs', 'Istiod, Linkerd control plane'],
-            ['Observability sink', 'Metrics, traces, access logs from proxies', 'Prometheus, Jaeger/Tempo, OpenTelemetry'],
+            [
+              'Data plane',
+              'Proxies that carry traffic and enforce policy',
+              'Envoy sidecars (Istio), Linkerd2-proxy',
+            ],
+            [
+              'Control plane',
+              'Config, certificates, discovery, policy APIs',
+              'Istiod, Linkerd control plane',
+            ],
+            [
+              'Observability sink',
+              'Metrics, traces, access logs from proxies',
+              'Prometheus, Jaeger/Tempo, OpenTelemetry',
+            ],
           ],
         },
       ],
@@ -67,7 +79,10 @@ const content: DesignContent = {
             ['Route 10% traffic to v2', 'VirtualService / TrafficSplit → proxy config'],
             ['Retry idempotent GETs', 'Proxy retry policy'],
             ['Collect golden metrics (RPS, latency, errors)', 'Proxy stats → Prometheus'],
-            ['Issue short-lived workload certificates', 'Control plane CA (SPIFFE-style identities)'],
+            [
+              'Issue short-lived workload certificates',
+              'Control plane CA (SPIFFE-style identities)',
+            ],
           ],
         },
         {
@@ -208,8 +223,14 @@ spec:
           headers: ['Symptom', 'Likely cause'],
           rows: [
             ['Sudden 503s cluster-wide', 'DestinationRule / mTLS mode mismatch'],
-            ['High sidecar CPU', 'Huge filter chains, access logging everything, or too many clusters'],
-            ['App works without mesh, fails with it', 'App expects plaintext localhost; wrong outbound port'],
+            [
+              'High sidecar CPU',
+              'Huge filter chains, access logging everything, or too many clusters',
+            ],
+            [
+              'App works without mesh, fails with it',
+              'App expects plaintext localhost; wrong outbound port',
+            ],
             ['Control plane down, old pods OK', 'Cached config; new pods cannot get certs'],
           ],
         },
