@@ -2019,6 +2019,317 @@ public class ApiExceptionHandler {
         },
       ],
     },
+    {
+      id: 'additional-interview-questions',
+      title: 'Additional Interview Questions',
+      blocks: [
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Spring fundamentals',
+          items: [
+            {
+              question: 'What is the Spring Framework?',
+              answer:
+                'Spring is a Java application framework providing infrastructure such as dependency injection, web support, transaction management, and integration with data access technologies. It lets applications assemble behavior from managed components rather than implementing all infrastructure themselves.',
+            },
+            {
+              question: 'What is Spring Boot?',
+              answer:
+                'Spring Boot builds on Spring to simplify application setup and operation through auto-configuration, starter dependencies, embedded server support, and production-oriented features. It does not replace the underlying Spring Framework.',
+            },
+            {
+              question: 'What is inversion of control?',
+              answer:
+                'Inversion of control means a framework or container takes responsibility for coordinating object creation and lifecycle rather than application code manually wiring everything. Dependency injection is a common way to implement this principle. For example, a controller declares an OrderService dependency. At startup Spring builds the service and supplies it to the controller; at request time the web framework calls the controller rather than the controller running its own HTTP loop.',
+            },
+            {
+              question: 'What is a Spring bean?',
+              answer:
+                "A Spring bean is an object created and managed by a Spring container according to its configuration. The container resolves dependencies and applies lifecycle and other configured behavior to managed beans. Constructing another instance with new does not automatically give it the bean's injected collaborators or proxy advice. This matters when a manually created service appears to ignore @Transactional.",
+            },
+            {
+              question: 'What is ApplicationContext?',
+              answer:
+                "ApplicationContext is Spring's central container abstraction for accessing beans and supporting features such as events, resource loading, and internationalization. It extends the lower-level BeanFactory with additional application-oriented capabilities.",
+            },
+            {
+              question: 'What is the difference between @Component and @Bean?',
+              answer:
+                '@Component marks a class for discovery through component scanning. @Bean marks a factory method that returns an object for the container, useful when configuring third-party types or when construction needs explicit logic. I would use @Bean to construct an HTTP client with a configured timeout and connection pool, then inject that client into several @Service classes. This keeps construction details out of business code.',
+            },
+            {
+              question: 'Why is constructor injection commonly preferred?',
+              answer:
+                'Constructor injection makes required dependencies explicit, supports immutable fields, and allows objects to be created directly in tests. It also exposes circular dependencies early rather than hiding them behind mutable field injection.',
+            },
+            {
+              question: 'What are common Spring bean scopes?',
+              answer:
+                'Singleton is one instance per bean definition per container; prototype creates a new instance for each lookup. Web-aware contexts also offer scopes such as request and session; a Spring singleton is not necessarily one object per JVM. A singleton is shared by concurrent requests; Spring does not make mutable fields thread-safe. Also, a prototype injected directly into a singleton is resolved once. Inject an ObjectProvider and call getObject() for a fresh instance per use.',
+            },
+            {
+              question: "What happens during a bean's lifecycle?",
+              answer:
+                'In order: the container instantiates the bean (constructor), injects its dependencies, calls any `Aware` callbacks (bean name, application context), and runs `BeanPostProcessor.postProcessBeforeInitialization`. Then come the initialization callbacks — `@PostConstruct`, `InitializingBean.afterPropertiesSet()`, and a custom init method — followed by `postProcessAfterInitialization`, which is where AOP proxies are typically created. The bean is then in service. On context shutdown, singletons receive `@PreDestroy`, `DisposableBean.destroy()`, and any custom destroy method. Prototype beans are handed over after initialization, and the container does not call their destruction callbacks. Because the proxy is created after initialization, a `@Transactional` method invoked from `@PostConstruct` runs without a transaction.',
+            },
+            {
+              question: 'How do @Primary and @Qualifier resolve ambiguous dependencies?',
+              answer:
+                'When multiple beans match a dependency, @Primary indicates a preferred candidate and @Qualifier narrows selection using a qualifier. Design explicit interfaces and names so wiring remains understandable as configurations grow. For example, mark a default payment processor @Primary and use @Qualifier("refunds") at the injection point that needs the refunds processor. The qualifier narrows the candidate set before Spring chooses a preferred match.',
+            },
+            {
+              question: 'What is a circular dependency?',
+              answer:
+                'A circular dependency exists when beans depend on each other directly (A → B → A) or through a chain. With constructor injection Spring cannot create either bean first and fails at startup with `BeanCurrentlyInCreationException`. With setter or field injection, Spring could historically resolve singleton cycles by exposing a partly initialized bean, but since Spring Boot 2.6 circular references are prohibited by default (`spring.main.allow-circular-references=false`). The proper fix is a design change: extract the shared logic into a third bean, invert one direction with an event or an interface, or merge classes that are really one responsibility. `@Lazy` on one injection point, or re-enabling circular references, only hides the coupling.',
+            },
+          ],
+        },
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Boot & configuration',
+          items: [
+            {
+              question: 'What does @SpringBootApplication include?',
+              answer:
+                "It is a shortcut for three annotations: `@SpringBootConfiguration` (a `@Configuration` class), `@EnableAutoConfiguration` (apply the auto-configurations whose conditions match the classpath and existing beans), and `@ComponentScan` (scan the annotated class's package and its sub-packages). That is why the main class conventionally sits in the root package: if it lives in `com.shop.web`, components in a sibling `com.shop.orders` package are not found unless you set `scanBasePackages`. Specific auto-configurations can be switched off with the `exclude` attribute.",
+            },
+            {
+              question: 'What is a Spring Boot starter?',
+              answer:
+                'A starter is a curated dependency descriptor that brings together commonly used libraries for a capability, such as web or data access. Dependency management aligns compatible versions, but you should still review the resulting dependency tree.',
+            },
+            {
+              question: 'What is externalized configuration?',
+              answer:
+                'Externalized configuration lets the same build run in every environment by reading settings from outside the code. Spring Boot merges many property sources into the `Environment`. From lowest to highest precedence, the common ones are: `application.properties` / `.yml` packaged in the jar, profile-specific files such as `application-prod.yml`, the same files outside the jar, OS environment variables, Java system properties (`-D`), and command-line arguments (`--server.port=9000`). Higher sources override lower ones property by property. Relaxed binding maps `SPRING_DATASOURCE_URL` to `spring.datasource.url`. When a value is not what you expect, the Actuator `env` endpoint shows which source supplied it.',
+            },
+            {
+              question: 'What is the difference between @Value and @ConfigurationProperties?',
+              answer:
+                '@Value injects individual expressions or property values. @ConfigurationProperties binds a structured group of properties to a typed object and is generally better for cohesive configuration, validation, and maintainability. For example, bind payments.timeout to a Duration and payments.maxAttempts to a validated positive integer. With validation enabled, a bad retry limit stops startup instead of failing on the first payment.',
+            },
+            {
+              question: 'What are Spring profiles?',
+              answer:
+                'Profiles select configuration or beans for named environments or conditions, such as development and production. Keep environment differences explicit and do not treat profile selection as a replacement for secret management.',
+            },
+            {
+              question: 'What is Spring Boot Actuator?',
+              answer:
+                'Actuator adds production endpoints for monitoring and management: `health` (with liveness and readiness groups for Kubernetes probes), `metrics` and `prometheus` (Micrometer metrics), `info`, `env`, `loggers` (change log levels at runtime), `threaddump`, `heapdump`, and more. By default only `health` is exposed over HTTP; the others are opted in with `management.endpoints.web.exposure.include`. Because several endpoints reveal configuration or memory contents, expose only what is needed, secure them with Spring Security, and consider serving them on a separate management port that is not publicly routable. Liveness says the process should not be restarted; readiness says it can accept traffic — keep checks of external dependencies out of liveness.',
+            },
+            {
+              question: 'How do you diagnose unexpected auto-configuration?',
+              answer:
+                "Inspect the condition evaluation report, application logs, dependency tree, and relevant configuration properties. Boot's debug mode can show why conditional configuration matched or did not match; avoid exposing detailed reports publicly.",
+            },
+            {
+              question: 'What is an embedded server?',
+              answer:
+                "Spring Boot packages a web server inside the application, so `java -jar app.jar` starts a complete service with no separately installed application server. `spring-boot-starter-web` brings in Tomcat by default; Jetty can be swapped in by excluding the Tomcat starter and adding Jetty's, and WebFlux applications use Reactor Netty. The server is configured through `server.*` properties (port, TLS, compression, thread and connection limits, graceful shutdown) or customizer beans. An application can still be built as a WAR for an external servlet container, but the executable jar is the norm for containers.",
+            },
+            {
+              question: 'What changed in Spring Boot 3?',
+              answer:
+                'Spring Boot 3 is built on Spring Framework 6 and requires Java 17 or later. The most visible change is the move from Java EE to Jakarta EE APIs: every `javax.*` import for servlet, persistence, and validation becomes `jakarta.*`. Other changes: GraalVM native-image support through ahead-of-time processing; observability unified on Micrometer Observation and Micrometer Tracing, replacing Spring Cloud Sleuth; RFC 7807 `ProblemDetail` error responses; declarative HTTP clients with `@HttpExchange`; Spring Security 6, which drops `WebSecurityConfigurerAdapter` in favor of `SecurityFilterChain` beans; and auto-configurations registered in an `AutoConfiguration.imports` file instead of `spring.factories`. Later 3.x releases added virtual-thread support and `RestClient` (both in 3.2).',
+            },
+          ],
+        },
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Web & APIs',
+          items: [
+            {
+              question: 'What is Spring MVC?',
+              answer:
+                "Spring MVC is Spring's servlet-based web framework for mapping HTTP requests to handlers and producing responses. Its DispatcherServlet coordinates handler mapping, argument resolution, and response rendering. For a JSON POST, a handler mapping selects the controller method. An argument resolver uses a message converter to deserialize the body, validation runs, then a return-value handler arranges serialization of the result.",
+            },
+            {
+              question: 'How are path variables, query parameters, and request bodies bound?',
+              answer:
+                '@PathVariable binds a value from the URL path, @RequestParam binds a request parameter, and @RequestBody deserializes a request body using a suitable message converter. Validate inputs and handle conversion errors explicitly.',
+            },
+            {
+              question: 'What is ResponseEntity used for?',
+              answer:
+                'ResponseEntity lets a controller specify the response body, status, and headers explicitly. It is useful when an endpoint needs to return different status codes or response metadata.',
+            },
+            {
+              question: 'How do you handle API exceptions centrally?',
+              answer:
+                'A @ControllerAdvice or @RestControllerAdvice can use @ExceptionHandler methods to map exceptions to consistent error responses. Do not expose stack traces or sensitive internals to clients, and log enough context for diagnosis. For example, map missing orders to 404 and conflicting updates to 409. A ProblemDetail body can carry a stable problem type and a safe explanation so clients need not parse an exception message.',
+            },
+            {
+              question:
+                'What is the difference between a servlet filter and a Spring MVC interceptor?',
+              answer:
+                "A servlet filter operates in the servlet container's request/response chain, including work outside a specific MVC handler. A HandlerInterceptor participates in MVC handler execution and can access handler-related context.",
+            },
+            {
+              question: 'What is Spring WebFlux?',
+              answer:
+                "WebFlux is Spring's reactive web framework, designed around non-blocking processing and reactive streams. It can help with suitable high-concurrency I/O workloads, but blocking dependencies still consume resources and must be handled appropriately. For example, JDBC blocks the calling thread even if its result is wrapped in Mono.just(). Prefer a non-blocking driver for that path or defer and isolate unavoidable blocking work on a bounded scheduler.",
+            },
+            {
+              question: 'How do MVC and WebFlux differ?',
+              answer:
+                'Spring MVC commonly uses the servlet request model and can handle blocking operations, while WebFlux uses a reactive programming model with types such as Mono and Flux. Choose based on workload and ecosystem needs, not an assumption that reactive is always faster. A Mono emits at most one item; a Flux can emit many. For a service built around blocking JPA repositories, MVC is often simpler than introducing reactive operators and then blocking on every database call.',
+            },
+          ],
+        },
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Data & transactions',
+          items: [
+            {
+              question: 'What is Spring Data JPA?',
+              answer:
+                'Spring Data JPA provides repository abstractions and integrations that simplify data access using JPA. A JPA provider such as Hibernate implements persistence behavior; understanding SQL and transaction boundaries remains essential. A method like findByStatus can derive a query from its name. For a dashboard needing only counts by status, a grouped projection avoids loading every matching entity into the persistence context.',
+            },
+            {
+              question: 'What is the difference between JPA and Hibernate?',
+              answer:
+                'JPA, now Jakarta Persistence, defines a specification and API for object-relational persistence. Hibernate is a provider implementing that specification, with additional provider-specific capabilities.',
+            },
+            {
+              question: 'What does @Transactional do?',
+              answer:
+                '`@Transactional` marks a method (or every public method of a class) as a transaction boundary. Spring wraps the bean in a proxy that, on entry, asks the transaction manager to begin or join a transaction and binds the connection to the current thread. When the method returns, the transaction commits; if the method throws an unchecked exception (`RuntimeException` or `Error`), it rolls back. Checked exceptions commit by default unless `rollbackFor` says otherwise. Attributes control propagation, isolation, timeout, and `readOnly`. Because it is proxy-based, it applies only to calls that arrive through the proxy from another bean. Put the boundary around a whole business operation — debiting and crediting two accounts — rather than around individual repository calls.',
+            },
+            {
+              question: 'What is the self-invocation limitation of @Transactional?',
+              answer:
+                "With the usual proxy-based configuration, a call from one method to another on the same object bypasses the proxy, so the inner method's transactional advice is not applied. Move the boundary to a separate bean or use another appropriate design or interception mode. For example, this.writeAudit() does not activate a new REQUIRES_NEW transaction through the usual proxy. Calling an injected AuditService instead crosses the proxy, allowing its propagation rule to take effect.",
+            },
+            {
+              question: 'What are transaction propagation modes?',
+              answer:
+                'Propagation controls how a transactional method relates to an existing transaction. For example, REQUIRED joins an existing transaction or creates one, while REQUIRES_NEW uses an independent transaction and suspends the existing one when supported. An independently committed audit row can survive rollback of the outer order transaction. With JDBC, the outer connection can remain checked out while the inner operation needs another, so allow for concurrent connection demand.',
+            },
+            {
+              question: 'What is the N+1 query problem?',
+              answer:
+                "N+1 occurs when one query loads a set of records and additional queries are executed per record to fetch related data. Detect it with SQL and metrics, then choose an appropriate fetch join, entity graph, batch strategy, or projection. Loading 100 orders and then lazily reading each order's lines can issue 101 queries. A collection fetch join may multiply rows and complicate pagination; one alternative is to page order IDs first and fetch details for those IDs.",
+            },
+            {
+              question: 'What are lazy and eager fetching?',
+              answer:
+                "Lazy fetching loads an association only when it is first accessed; eager fetching loads it together with the owning entity. JPA's defaults are `EAGER` for `@ManyToOne` and `@OneToOne`, and `LAZY` for `@OneToMany` and `@ManyToMany`. Eager associations are loaded on every query whether needed or not and often cause N+1 selects, so a common practice is to declare all associations `LAZY` and fetch what each use case needs explicitly with `JOIN FETCH`, an entity graph, or a DTO projection. Touching an unloaded lazy association after the persistence context has closed throws `LazyInitializationException`; fix that by fetching inside the transaction, not by switching to eager loading or relying on open-session-in-view.",
+            },
+            {
+              question: 'What is optimistic locking?',
+              answer:
+                'Optimistic locking detects conflicting concurrent updates, commonly using a version field. If the stored version changed, the update fails instead of silently overwriting another transaction; the application must choose an appropriate retry or conflict response. With @Version, two readers might both see version 7. The first update advances it to 8; the second update conditioned on 7 affects no rows. Reload and recheck the business rule rather than blindly overwriting the winner.',
+            },
+            {
+              question: 'How should database migrations be managed?',
+              answer:
+                'Use versioned, repeatable migration practices with tools such as Flyway or Liquibase, and test upgrades against representative data. Plan backward-compatible changes when multiple application versions may run simultaneously.',
+            },
+          ],
+        },
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Security',
+          items: [
+            {
+              question: 'How does Spring Security integrate with a web application?',
+              answer:
+                "Spring Security applies configured security filters to requests to authenticate callers and enforce authorization. Define a SecurityFilterChain appropriate to the application, and use the framework's established mechanisms rather than implementing credential handling ad hoc. When multiple SecurityFilterChain beans match, the first matching chain handles the request. Order narrow API matchers before a broad fallback so the intended authentication policy actually runs.",
+            },
+            {
+              question: 'What is CSRF and when does it matter?',
+              answer:
+                "Cross-site request forgery makes a victim's browser send a state-changing request to a site where the user is already authenticated. The browser attaches the session cookie automatically, so the server cannot tell that the user did not intend the request. Spring Security enables CSRF protection by default: unsafe methods (POST, PUT, PATCH, DELETE) must carry a token that the attacker's page cannot read. It matters whenever authentication relies on something the browser sends automatically, such as session cookies or HTTP Basic credentials. A stateless API authenticated only by a bearer token in the `Authorization` header is not exposed in the same way, so CSRF protection is commonly disabled there — but not if that token is kept in a cookie. `SameSite` cookies add defense in depth.",
+            },
+            {
+              question: 'How should passwords be stored?',
+              answer:
+                'Never store passwords in plaintext or with reversible encryption, and do not use fast hashes such as MD5 or plain SHA-256. Use an adaptive, salted password-hashing function — bcrypt, Argon2id, scrypt, or PBKDF2 — whose work factor makes each guess expensive and can be raised over time. In Spring Security a `PasswordEncoder` does this: `BCryptPasswordEncoder` and `Argon2PasswordEncoder` generate a random salt per password and store it inside the hash. The default `DelegatingPasswordEncoder` prefixes each hash with its algorithm ID (for example `{bcrypt}`), so old hashes keep working and can be upgraded on the next successful login. Verify with `matches()`, never by hashing again and comparing strings.',
+            },
+            {
+              question: 'What is method security?',
+              answer:
+                'Method security enforces authorization on method calls rather than on URLs. Enable it with `@EnableMethodSecurity` and annotate methods with `@PreAuthorize`, `@PostAuthorize`, or `@PreFilter` / `@PostFilter`. Expressions can reference arguments and the authenticated principal — for example `@PreAuthorize("#order.ownerId == authentication.name")` — which makes it suitable for object-level rules that URL patterns cannot express. It complements request-level rules as defense in depth, keeping the check next to the business logic regardless of which controller or message listener calls it. It is proxy-based: calls within the same class, and methods on objects that Spring does not manage, are not intercepted.',
+            },
+          ],
+        },
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Testing',
+          items: [
+            {
+              question: 'What is the difference between a unit test and @SpringBootTest?',
+              answer:
+                'A unit test constructs a small unit with controlled collaborators and usually does not start a Spring context. @SpringBootTest loads an application context for broader integration testing, giving more realistic wiring at a higher runtime cost.',
+            },
+            {
+              question: 'What is a Spring test slice?',
+              answer:
+                'A test slice loads a focused subset of application configuration, such as MVC or JPA components, instead of the full application. Provide required collaborators and use broader tests where cross-layer behavior matters. Use @WebMvcTest for JSON binding and controller behavior with a controlled service collaborator, and @DataJpaTest for repository queries and mappings. A passing MVC slice says nothing about the SQL generated in production.',
+            },
+            {
+              question: 'What is MockMvc?',
+              answer:
+                'MockMvc exercises Spring MVC request handling using mock servlet infrastructure without starting a full HTTP server. It is useful for controller mappings, validation, security integration, and response assertions within its configured test context.',
+            },
+            {
+              question: 'Why use Testcontainers with Spring applications?',
+              answer:
+                'Testcontainers can run real dependencies such as databases in containers during integration tests, revealing behavior that in-memory substitutes may miss. It requires a working container runtime and thoughtful setup, cleanup, and test isolation. For example, PostgreSQL-specific JSON queries and uniqueness constraints should run against PostgreSQL in tests. Apply the real migrations to an empty container so a missing migration cannot be hidden by an automatically generated schema.',
+            },
+            {
+              question: 'How do you test configuration-dependent behavior?',
+              answer:
+                "Load a focused context with representative properties and assert the resulting bean or behavior; separately test validation failures. Avoid relying on the developer's local environment or real production secrets.",
+            },
+            {
+              question: 'How do you replace a bean with a mock in a Spring test?',
+              answer:
+                "Annotate a test field with `@MockitoBean` (Spring Framework 6.2 and Spring Boot 3.4 onward; it replaces the now-deprecated `@MockBean`), and Spring swaps the matching bean in the test's application context for a Mockito mock; `@MockitoSpyBean` wraps the real bean instead. Stub and verify it as usual. Each distinct combination of mocked beans produces a different application context that cannot be reused from the context cache, so heavy use slows the suite — group tests around a few shared configurations. For plain unit tests, skip Spring entirely and pass mocks through the constructor; for HTTP dependencies, a stub server such as WireMock exercises real serialization and error handling.",
+            },
+          ],
+        },
+        {
+          type: 'interviewQa',
+          variant: 'sketch',
+          title: 'Advanced & operations',
+          items: [
+            {
+              question: 'What is Spring AOP?',
+              answer:
+                'Spring AOP applies cross-cutting behavior through advice around selected method executions, commonly using proxies. Transactions and method security often rely on similar interception concepts, so proxy boundaries affect when advice runs. A pointcut selects methods, such as public service operations. Around advice can start a timer, invoke proceed() and stop the timer in finally, recording both successful and failed calls without changing the return value.',
+            },
+            {
+              question: 'How does caching affect data consistency?',
+              answer:
+                "A cache trades freshness for speed: once a value is cached, readers can see stale data until it expires or is evicted. `@Cacheable` stores a method's result, `@CachePut` updates it, and `@CacheEvict` removes it, but none of them solves consistency for you. Decide per cache how stale is acceptable, and set a TTL as a safety net. Evict or update after the database transaction commits: evicting before commit lets a concurrent reader repopulate the cache with the old value. With several application instances, a local in-memory cache on each one diverges, so use a shared cache such as Redis or broadcast invalidations. Protect against a stampede when a hot key expires, and remember that the annotations are proxy-based, so self-invocation bypasses them.",
+            },
+            {
+              question: 'How do you run scheduled and asynchronous work?',
+              answer:
+                "`@EnableScheduling` with `@Scheduled` runs methods on a timer: `fixedDelay` measures from the end of the previous run, `fixedRate` from its start, and `cron` follows a calendar expression. `@EnableAsync` with `@Async` runs a method on an executor and returns immediately (return a `CompletableFuture` when the caller needs the result). Things to get right: scheduled tasks share a single thread by default, so one slow job delays the others — configure a pool; `@Async` is proxy-based, so calling it from the same class runs synchronously; the caller's transaction does not follow the work onto the other thread; and exceptions from `void` async methods need an `AsyncUncaughtExceptionHandler`. With several instances, every instance fires the same schedule, so use a distributed lock (for example ShedLock) or an external scheduler, and make jobs idempotent.",
+            },
+            {
+              question: 'How do you prepare a Spring Boot application for production?',
+              answer:
+                'A checklist: externalize and validate configuration; keep secrets in a secret manager; expose only the Actuator endpoints you need, with liveness and readiness probes; enable graceful shutdown (`server.shutdown=graceful`) so that in-flight requests finish during rollouts; set timeouts on every outbound call and size connection and thread pools deliberately; emit structured logs with correlation IDs, Micrometer metrics, and traces; run on a supported Spring Boot and Java version and patch dependencies; set container memory limits and size the JVM heap relative to them; disable `spring.jpa.open-in-view` and review the generated SQL; manage the schema with Flyway or Liquibase; and test startup, shutdown, failure, and load behavior before the first release rather than after it.',
+            },
+            {
+              question: 'How do virtual threads change a Spring Boot application?',
+              answer:
+                'With Java 21 or later and `spring.threads.virtual.enabled=true` (Spring Boot 3.2 onward), Tomcat or Jetty handles each request on a virtual thread, and `@Async`, scheduling, and message-listener containers use virtual-thread executors. A virtual thread that blocks on I/O is unmounted from its carrier OS thread, so ordinary blocking code — Spring MVC, JDBC, `RestClient` — scales to many concurrent requests without adopting the reactive programming model. Virtual threads do not make individual requests faster or create capacity downstream: the database connection pool, rather than the thread pool, becomes the limit, so bound concurrency explicitly. Do not pool virtual threads, watch for heavy `ThreadLocal` use, and note that blocking inside `synchronized` pins the carrier thread on JDK 21 to 23 (fixed in JDK 24). CPU-bound work gains nothing.',
+            },
+          ],
+        },
+      ],
+    },
   ],
 };
 

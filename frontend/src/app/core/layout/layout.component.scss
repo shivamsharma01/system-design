@@ -1,5 +1,9 @@
 @use 'mixins' as mix;
 
+:host {
+  display: block;
+}
+
 .shell {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -8,7 +12,18 @@
   align-items: start;
 
   &.has-toc {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+    background: var(--color-surface);
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      .shell__sidebar {
+        grid-row: 1 / span 2;
+      }
+      grid-template-rows: auto 1fr;
+    }
+  }
+  @include mix.above(1200px) {
+    &.has-toc {
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+    }
   }
 
   @include mix.below(mix.$bp-lg) {
@@ -21,9 +36,10 @@
 }
 
 .shell__sidebar {
+  background: var(--color-surface);
   position: sticky;
   top: var(--header-height);
-  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
   overflow-y: auto;
   border-right: 1px solid var(--color-border);
   @include mix.scrollbar;
@@ -35,12 +51,13 @@
     width: var(--sidebar-width);
     max-width: 84vw;
     z-index: var(--z-sidebar);
-    background: var(--color-bg);
+    visibility: hidden;
     transform: translateX(-105%);
     transition: transform var(--transition-base);
     box-shadow: var(--shadow-lg);
 
     &.open {
+      visibility: visible;
       transform: translateX(0);
     }
   }
@@ -64,9 +81,8 @@
 }
 
 .shell__content {
-  max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-6) var(--space-12);
+  padding: 2rem clamp(1.5rem, 3vw, 3rem) 4rem;
   width: 100%;
 
   @include mix.below(mix.$bp-sm) {
@@ -75,8 +91,7 @@
 }
 
 .shell.has-toc .shell__content {
-  // On wide design pages let content breathe a bit more.
-  max-width: 760px;
+  max-width: var(--content-max-width);
 }
 
 .shell__toc {
@@ -87,8 +102,14 @@
   padding: var(--space-6) var(--space-4);
   @include mix.scrollbar;
 
-  @include mix.below(mix.$bp-lg) {
-    display: none;
+  @include mix.below(1200px) {
+    grid-row: 1;
+    grid-column: -2;
+    height: auto;
+    padding: 8px 16px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 10;
   }
 }
 

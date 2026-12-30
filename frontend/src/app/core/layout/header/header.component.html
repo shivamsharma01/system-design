@@ -6,8 +6,10 @@
         class="header__menu"
         (click)="toggleSidebar.emit()"
         aria-label="Toggle navigation"
+        aria-controls="library"
+        [attr.aria-expanded]="menuOpen()"
       >
-        <app-icon name="menu" [size]="20" />
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="20" />
       </button>
 
       <a class="logo" routerLink="/" aria-label="Home">

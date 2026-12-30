@@ -39,3 +39,8 @@ Classic HLD interview problems under the **High Level Design** section (`section
 
 - [x] **File Storage (Dropbox)** — Sync, chunking, metadata, and conflict handling. `slug: dropbox`
 - [x] **Distributed Cache** — Consistent hashing, replication, eviction, and hot keys. `slug: distributed-cache`
+
+## Interview Practice
+
+- [x] **High-Level Design Interview Guide** — Core concepts, examples, calculations, and trade-offs. `slug: hld-interview-guide`
+- [x] **System Design Practice Exercises** — Distinct prompts with scope, scale, architecture, and trade-offs. `slug: system-design-practice`

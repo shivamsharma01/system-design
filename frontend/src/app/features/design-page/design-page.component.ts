@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -37,6 +38,7 @@ import { ScrollSpyDirective } from '../../shared/directives/scroll-spy.directive
   styleUrl: './design-page.component.scss',
 })
 export class DesignPageComponent {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly contentSource = inject(ContentSource);
   private readonly registry = inject(DesignRegistryService);
   private readonly toc = inject(TocService);
@@ -53,7 +55,7 @@ export class DesignPageComponent {
     const section = meta ? this.registry.getSection(meta.section) : undefined;
     return [
       { label: 'Home', link: '/' },
-      ...(section ? [{ label: section.title }] : []),
+      ...(section ? [{ label: section.title, link: '/', section: section.id }] : []),
       { label: meta?.title ?? '…' },
     ];
   });
@@ -72,6 +74,7 @@ export class DesignPageComponent {
   });
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.toc.clear());
     effect(() => {
       const slug = this.slug();
       void this.load(slug);
@@ -84,6 +87,7 @@ export class DesignPageComponent {
     this.toc.clear();
 
     const content = await this.contentSource.getContent(slug);
+    if (this.destroyRef.destroyed || this.slug() !== slug) return;
     this.content.set(content ?? null);
     this.loading.set(false);
 

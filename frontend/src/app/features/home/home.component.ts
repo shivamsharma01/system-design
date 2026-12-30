@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { DesignRegistryService } from '../../core/services/design-registry.service';
 import { SeoService } from '../../core/services/seo.service';
-import { ContentSectionId } from '../../shared/models';
 import { DesignCardComponent } from '../../shared/components/design-card/design-card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 
@@ -9,7 +9,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DesignCardComponent, IconComponent],
+  imports: [DesignCardComponent, IconComponent, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -18,32 +18,34 @@ export class HomeComponent {
   private readonly seo = inject(SeoService);
 
   protected readonly sections = this.registry.getSections();
-  protected readonly selectedSection = signal<ContentSectionId>('system-design');
-  protected readonly selectedCategory = signal('All');
-
-  protected readonly publishedCount = this.registry.getPublishedMeta().length;
-  protected readonly totalCount = this.registry.getAllMeta().length;
-
-  protected readonly categories = computed(() => {
-    const section = this.selectedSection();
-    return ['All', ...this.registry.getCategories(section)];
-  });
-
-  protected readonly activeSectionMeta = computed(() =>
-    this.registry.getSection(this.selectedSection()),
+  private readonly router = inject(Router);
+  readonly section = input<string>();
+  readonly category = input<string>();
+  readonly sort = input<string>();
+  protected readonly current = computed(
+    () =>
+      this.sections.find((s) => s.id === this.section()) ??
+      this.registry.getSection('system-design')!,
+  );
+  protected readonly categories = computed(() => this.registry.getCategories(this.current().id));
+  protected readonly selectedCategory = computed(
+    () => this.categories().find((c) => c === this.category()) ?? '',
   );
 
   protected readonly filtered = computed(() => {
-    const section = this.selectedSection();
+    const section = this.current().id;
     const category = this.selectedCategory();
     let list = this.registry.getBySection(section);
-    if (category !== 'All') {
+    if (category) {
       list = list.filter((m) => m.category === category);
     }
-    return [...list].sort((a, b) => {
+    const sort = this.sort();
+    return list.sort((a, b) => {
       if (a.status !== b.status) {
         return a.status === 'published' ? -1 : 1;
       }
+      if (sort === 'title') return a.title.localeCompare(b.title);
+      if (sort === 'time') return a.readingTimeMin - b.readingTimeMin;
       return (b.popularity ?? 0) - (a.popularity ?? 0);
     });
   });
@@ -52,12 +54,10 @@ export class HomeComponent {
     this.seo.setDefault();
   }
 
-  selectSection(section: ContentSectionId): void {
-    this.selectedSection.set(section);
-    this.selectedCategory.set('All');
-  }
-
-  selectCategory(category: string): void {
-    this.selectedCategory.set(category);
+  update(key: 'section' | 'category' | 'sort', value: string): void {
+    void this.router.navigate(['/'], {
+      queryParams: key === 'section' ? { section: value } : { [key]: value || null },
+      queryParamsHandling: key === 'section' ? 'replace' : 'merge',
+    });
   }
 }

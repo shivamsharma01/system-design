@@ -1,12 +1,15 @@
 @use 'mixins' as mix;
 
-.header {
+:host {
+  display: block;
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+}
+
+.header {
   height: var(--header-height);
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -18,6 +21,10 @@
   max-width: var(--layout-max-width);
   margin: 0 auto;
   padding: 0 var(--space-5);
+  @include mix.below(mix.$bp-sm) {
+    gap: 8px;
+    padding: 0 10px;
+  }
 }
 
 .header__left {
@@ -44,6 +51,7 @@
 }
 
 .logo {
+  letter-spacing: -0.04em;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -64,7 +72,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: var(--color-brand);
+  background: linear-gradient(135deg, #0f9483, #06544f);
   color: #fff;
 }
 
@@ -79,6 +87,7 @@
 }
 
 .header__search {
+  min-width: 0;
   flex: 1;
   display: flex;
   justify-content: center;
@@ -91,6 +100,9 @@
 }
 
 .header__link {
+  @include mix.below(mix.$bp-sm) {
+    padding: 0 4px;
+  }
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);

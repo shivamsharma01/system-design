@@ -1,7 +1,7 @@
-<app-header (toggleSidebar)="toggleSidebar()" />
+<app-header [menuOpen]="sidebarOpen()" (toggleSidebar)="toggleSidebar()" />
 
 <div class="shell" [class.has-toc]="toc.entries().length > 0">
-  <aside class="shell__sidebar" [class.open]="sidebarOpen()">
+  <aside id="library" class="shell__sidebar" [class.open]="sidebarOpen()">
     <app-sidebar />
   </aside>
 

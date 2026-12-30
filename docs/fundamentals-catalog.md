@@ -24,6 +24,7 @@ Building-block topics under the **Fundamentals** section
 ## Interview prep
 
 - [x] **Back-of-Envelope Estimation** — Powers of two, latency numbers, QPS/storage/bandwidth formulas, and worked mini examples. `slug: back-of-envelope`
+- [x] **DSA Practice** — 86 unique linked problems across 20 patterns, with difficulty and pattern labels, plus pattern-recognition Q&A. `slug: dsa-practice`
 
 ---
 

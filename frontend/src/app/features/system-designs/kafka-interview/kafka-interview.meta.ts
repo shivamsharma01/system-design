@@ -10,7 +10,7 @@ export const KAFKA_INTERVIEW_META: DesignMeta = {
   tags: ['kafka', 'messaging', 'event-driven', 'streaming', 'interview'],
   technologies: ['Apache Kafka'],
   difficulty: 'intermediate',
-  readingTimeMin: 16,
+  readingTimeMin: 36,
   status: 'published',
   keywords: ['kafka interview', 'consumer lag', 'kafka exactly once', 'dead letter topic'],
   dateAdded: '2026-07-17',

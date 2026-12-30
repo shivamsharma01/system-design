@@ -54,6 +54,10 @@ export class ScrollSpyDirective implements AfterViewInit, OnDestroy {
     );
 
     sections.forEach((section) => this.observer?.observe(section));
+    // The router may have tried to scroll before the lazy article rendered.
+    sections
+      .find((section) => `#${encodeURIComponent(section.id)}` === location.hash)
+      ?.scrollIntoView();
   }
 
   ngOnDestroy(): void {

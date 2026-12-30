@@ -1,82 +1,50 @@
+<select
+  class="sections"
+  aria-label="Library section"
+  #picker
+  (change)="update('section', picker.value)"
+>
+  @for (item of sections; track item.id) {
+    <option [value]="item.id" [selected]="item.id === current().id">{{ item.title }}</option>
+  }
+</select>
 <section class="hero">
-  <div class="hero__inner">
-    <p class="hero__eyebrow"><app-icon name="layers" [size]="16" /> Open-source learning library</p>
-    <h1 class="hero__title">
-      Learn <span class="accent">system design</span>, SOLID, and patterns.
-    </h1>
-    <p class="hero__subtitle">
-      Deep-dive architectures, object-oriented principles, and interview prep — with diagrams,
-      trade-offs, capacity math, and worked examples.
-    </p>
-    <div class="hero__stats">
-      <span
-        ><strong>{{ publishedCount }}</strong> published</span
-      >
-      <span class="dot">•</span>
-      <span
-        ><strong>{{ totalCount }}</strong> total topics</span
-      >
-      <span class="dot">•</span>
-      <span>Community-driven</span>
-    </div>
+  <div>
+    <p class="eyebrow"><app-icon name="book" [size]="16" /> Open-source learning library</p>
+    <h1>{{ current().title }}</h1>
+    <p>{{ current().description }}</p>
+    @if (current().id === 'system-design') {
+      <a routerLink="/designs/interview-framework"
+        >Interview framework <app-icon name="arrow-right" [size]="17"
+      /></a>
+    }
   </div>
+  <img src="architecture.svg" alt="" width="360" height="220" />
 </section>
-
-<section class="catalog">
-  <div class="catalog__head">
-    <h2 class="catalog__title">Explore</h2>
-    <div class="catalog__filters" role="tablist" aria-label="Filter by section">
-      @for (section of sections; track section.id) {
-        <button
-          type="button"
-          class="filter filter--section"
-          role="tab"
-          [class.active]="selectedSection() === section.id"
-          [attr.aria-selected]="selectedSection() === section.id"
-          (click)="selectSection(section.id)"
-        >
-          {{ section.title }}
-        </button>
-      }
-    </div>
+<section>
+  <div class="toolbar">
+    <h2>
+      Explore topics <span aria-live="polite">{{ filtered().length }}</span>
+    </h2>
+    @if (categories().length > 1) {
+      <select aria-label="Filter by category" #filter (change)="update('category', filter.value)">
+        <option value="" [selected]="!selectedCategory()">All categories</option>
+        @for (item of categories(); track item) {
+          <option [value]="item" [selected]="selectedCategory() === item">{{ item }}</option>
+        }
+      </select>
+    }
+    <select aria-label="Sort topics" #order (change)="update('sort', order.value)">
+      <option value="" [selected]="sort() !== 'title' && sort() !== 'time'">Most popular</option>
+      <option value="title" [selected]="sort() === 'title'">Title A–Z</option>
+      <option value="time" [selected]="sort() === 'time'">Shortest first</option>
+    </select>
   </div>
-
-  @if (activeSectionMeta(); as sectionMeta) {
-    <p class="catalog__section-desc">{{ sectionMeta.description }}</p>
-  }
-
-  @if (selectedSection() === 'system-design' && categories().length > 1) {
-    <div
-      class="catalog__filters catalog__filters--secondary"
-      role="tablist"
-      aria-label="Filter by category"
-    >
-      @for (category of categories(); track category) {
-        <button
-          type="button"
-          class="filter"
-          role="tab"
-          [class.active]="selectedCategory() === category"
-          [attr.aria-selected]="selectedCategory() === category"
-          (click)="selectCategory(category)"
-        >
-          {{ category }}
-        </button>
-      }
-    </div>
-  }
-
   <div class="catalog__grid">
     @for (meta of filtered(); track meta.slug) {
       <app-design-card [meta]="meta" />
     } @empty {
-      <p class="catalog__empty">
-        @if (selectedSection() === 'design-patterns') {
-          Design patterns are coming soon. Check back later.
-        } @else {
-          No topics in this section yet.
-        }
-      </p>
+      <p>No topics in this section yet.</p>
     }
   </div>
 </section>

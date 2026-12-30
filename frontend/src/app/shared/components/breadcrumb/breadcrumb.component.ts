@@ -5,6 +5,7 @@ import { IconComponent } from '../icon/icon.component';
 export interface Crumb {
   label: string;
   link?: string;
+  section?: string;
 }
 
 /** Breadcrumb trail. The last crumb is rendered as the current (non-link) page. */
@@ -18,7 +19,11 @@ export interface Crumb {
         @for (crumb of crumbs(); track crumb.label; let last = $last) {
           <li>
             @if (crumb.link && !last) {
-              <a [routerLink]="crumb.link">{{ crumb.label }}</a>
+              <a
+                [routerLink]="crumb.link"
+                [queryParams]="crumb.section ? { section: crumb.section } : null"
+                >{{ crumb.label }}</a
+              >
             } @else {
               <span [attr.aria-current]="last ? 'page' : null">{{ crumb.label }}</span>
             }

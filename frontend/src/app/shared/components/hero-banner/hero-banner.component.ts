@@ -4,16 +4,22 @@ import { DifficultyBadgeComponent } from '../difficulty-badge/difficulty-badge.c
 import { ReadingTimeComponent } from '../reading-time/reading-time.component';
 import { TechnologyBadgeComponent } from '../technology-badge/technology-badge.component';
 
-/** Large gradient banner at the top of a design page. */
+/** Article introduction and reading metadata. */
 @Component({
   selector: 'app-hero-banner',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DifficultyBadgeComponent, ReadingTimeComponent, TechnologyBadgeComponent],
   template: `
-    <header class="hero" [style.background]="meta().heroGradient || defaultGradient">
+    <header class="hero">
       <div class="hero__overlay">
         @if (meta().icon) {
-          <div class="hero__icon">{{ meta().icon }}</div>
+          <div
+            class="hero__icon"
+            aria-hidden="true"
+            [style.background]="meta().heroGradient || defaultGradient"
+          >
+            {{ meta().icon }}
+          </div>
         }
         <p class="hero__category">{{ meta().category }}</p>
         <h1 class="hero__title">{{ meta().title }}</h1>

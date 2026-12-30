@@ -14,7 +14,23 @@ test.describe('System Design platform smoke', () => {
   test('can open the Netflix design', async ({ page }) => {
     await page.goto('/designs/netflix');
     await expect(page.getByRole('heading', { name: 'Design Netflix' })).toBeVisible();
-    await expect(page.getByText('Overview')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Overview' }).first()).toBeVisible();
+  });
+
+  test('mobile section jumps keep the article URL and Back restores the catalog', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 820 });
+    await page.goto('/');
+    await page.getByLabel('Filter by category').selectOption('Media & Streaming');
+    await page.getByLabel('Sort topics').selectOption('title');
+    await page.getByRole('heading', { name: 'Design Netflix' }).click();
+    await page.getByLabel('On this page').selectOption({ label: 'Overview' });
+    await expect(page).toHaveURL(/\/designs\/netflix#overview$/);
+    await page.goBack();
+    await expect(page.getByLabel('Filter by category')).toHaveValue('Media & Streaming');
+    await expect(page.getByLabel('Sort topics')).toHaveValue('title');
+    await expect(page.getByLabel('On this page')).toHaveCount(0);
   });
 
   test('search finds a design', async ({ page }) => {

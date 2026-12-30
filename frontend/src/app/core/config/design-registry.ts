@@ -185,6 +185,14 @@ import { VENDING_MACHINE_META } from '../../features/system-designs/vending-mach
 import { HOTEL_RESERVATION_META } from '../../features/system-designs/hotel-reservation/hotel-reservation.meta';
 import { STAFF_INTERVIEW_ROADMAP_META } from '../../features/system-designs/staff-interview-roadmap/staff-interview-roadmap.meta';
 
+import { ANGULAR_INTERVIEW_META } from '../../features/system-designs/angular-interview/angular-interview.meta';
+import { DOCKER_INTERVIEW_META } from '../../features/system-designs/docker-interview/docker-interview.meta';
+import { ELASTICSEARCH_INTERVIEW_META } from '../../features/system-designs/elasticsearch-interview/elasticsearch-interview.meta';
+import { MICROSERVICES_INTERVIEW_META } from '../../features/system-designs/microservices-interview/microservices-interview.meta';
+import { HLD_INTERVIEW_GUIDE_META } from '../../features/system-designs/hld-interview-guide/hld-interview-guide.meta';
+import { SYSTEM_DESIGN_PRACTICE_META } from '../../features/system-designs/system-design-practice/system-design-practice.meta';
+import { DSA_PRACTICE_META } from '../../features/system-designs/dsa-practice/dsa-practice.meta';
+
 /**
  * The single source of truth for the catalog.
  *
@@ -973,5 +981,37 @@ export const DESIGN_REGISTRY: DesignRegistryEntry[] = [
     meta: STAFF_INTERVIEW_ROADMAP_META,
     load: () =>
       import('../../features/system-designs/staff-interview-roadmap/staff-interview-roadmap.content'),
+  },
+  {
+    meta: ANGULAR_INTERVIEW_META,
+    load: () => import('../../features/system-designs/angular-interview/angular-interview.content'),
+  },
+  {
+    meta: DOCKER_INTERVIEW_META,
+    load: () => import('../../features/system-designs/docker-interview/docker-interview.content'),
+  },
+  {
+    meta: ELASTICSEARCH_INTERVIEW_META,
+    load: () =>
+      import('../../features/system-designs/elasticsearch-interview/elasticsearch-interview.content'),
+  },
+  {
+    meta: MICROSERVICES_INTERVIEW_META,
+    load: () =>
+      import('../../features/system-designs/microservices-interview/microservices-interview.content'),
+  },
+  {
+    meta: HLD_INTERVIEW_GUIDE_META,
+    load: () =>
+      import('../../features/system-designs/hld-interview-guide/hld-interview-guide.content'),
+  },
+  {
+    meta: SYSTEM_DESIGN_PRACTICE_META,
+    load: () =>
+      import('../../features/system-designs/system-design-practice/system-design-practice.content'),
+  },
+  {
+    meta: DSA_PRACTICE_META,
+    load: () => import('../../features/system-designs/dsa-practice/dsa-practice.content'),
   },
 ];

@@ -11,7 +11,7 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$red-palette,
+        primary: mat.$cyan-palette,
         tertiary: mat.$blue-palette,
       ),
       typography: Roboto,
@@ -104,7 +104,7 @@ code {
   z-index: var(--z-toast);
   padding: var(--space-2) var(--space-4);
   background: var(--color-brand);
-  color: #fff;
+  color: var(--color-text-inverse);
   border-radius: var(--radius-md);
   transition: top var(--transition-base);
 

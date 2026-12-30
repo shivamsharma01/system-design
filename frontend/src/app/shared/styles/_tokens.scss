@@ -4,36 +4,37 @@
 
 :root {
   // Brand
-  --color-brand: #e50914;
-  --color-brand-rgb: 229, 9, 20;
-  --color-accent: #2563eb;
+  --color-brand: #087569;
+  --color-brand-rgb: 8, 117, 105;
+  --color-accent: var(--color-brand);
+  --color-tint: #e0f4ef;
 
   // Surfaces
-  --color-bg: #ffffff;
-  --color-bg-subtle: #f7f8fa;
+  --color-bg: #f6f8fa;
+  --color-bg-subtle: #f1f5f7;
   --color-surface: #ffffff;
   --color-surface-raised: #ffffff;
   --color-surface-sunken: #f2f4f7;
   --color-overlay: rgba(17, 24, 39, 0.5);
 
   // Text
-  --color-text: #111827;
-  --color-text-muted: #4b5563;
-  --color-text-subtle: #6b7280;
+  --color-text: #15243a;
+  --color-text-muted: #46576b;
+  --color-text-subtle: #58697d;
   --color-text-inverse: #ffffff;
 
   // Borders / lines
-  --color-border: #e5e7eb;
+  --color-border: #dce4ea;
   --color-border-strong: #d1d5db;
 
   // Semantic
   --color-info: #2563eb;
   --color-info-bg: #eff6ff;
-  --color-success: #059669;
+  --color-success: #08734e;
   --color-success-bg: #ecfdf5;
-  --color-warning: #d97706;
+  --color-warning: #935207;
   --color-warning-bg: #fffbeb;
-  --color-danger: #dc2626;
+  --color-danger: #b42847;
   --color-danger-bg: #fef2f2;
   --color-tip: #7c3aed;
   --color-tip-bg: #f5f3ff;
@@ -46,9 +47,9 @@
   --code-gutter: #6b7280;
 
   // Difficulty
-  --difficulty-beginner: #059669;
-  --difficulty-intermediate: #d97706;
-  --difficulty-advanced: #dc2626;
+  --difficulty-beginner: #08734e;
+  --difficulty-intermediate: #935207;
+  --difficulty-advanced: #b42847;
 
   // Typography
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -102,9 +103,9 @@
   // Layout
   --layout-max-width: 1440px;
   --content-max-width: 820px;
-  --sidebar-width: 280px;
+  --sidebar-width: 264px;
   --toc-width: 240px;
-  --header-height: 64px;
+  --header-height: 72px;
 
   // Motion
   --transition-fast: 120ms ease;
@@ -119,6 +120,17 @@
 }
 
 [data-theme='dark'] {
+  --color-brand: #5ce0ca;
+  --color-brand-rgb: 92, 224, 202;
+  --color-tint: #153833;
+  --difficulty-beginner: #63e7b6;
+  --difficulty-intermediate: #ffc264;
+  --difficulty-advanced: #ff91a5;
+  --color-success: #63e7b6;
+  --color-danger: #ff91a5;
+  --color-warning: #ffc264;
+  --color-info: #87baff;
+  --color-tip: #c5abff;
   --color-bg: #0d1117;
   --color-bg-subtle: #0b0f15;
   --color-surface: #161b22;

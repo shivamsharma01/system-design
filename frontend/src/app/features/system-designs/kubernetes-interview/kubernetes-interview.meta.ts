@@ -10,7 +10,7 @@ export const KUBERNETES_INTERVIEW_META: DesignMeta = {
   tags: ['kubernetes', 'deployment', 'containers', 'production', 'interview'],
   technologies: ['Kubernetes', 'Docker'],
   difficulty: 'intermediate',
-  readingTimeMin: 7,
+  readingTimeMin: 28,
   status: 'published',
   keywords: ['kubernetes interview', 'pod restart', 'zero downtime', 'graceful shutdown'],
   dateAdded: '2026-07-17',

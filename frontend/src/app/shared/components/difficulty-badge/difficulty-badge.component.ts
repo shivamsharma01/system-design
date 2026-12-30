@@ -24,7 +24,7 @@ const LABELS: Record<Difficulty, string> = {
         border-radius: var(--radius-full);
         font-size: var(--text-xs);
         font-weight: 600;
-        background: var(--color-surface-sunken);
+        background: color-mix(in srgb, var(--c) 9%, var(--color-surface));
         color: var(--c);
       }
       .dot {

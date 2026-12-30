@@ -8,7 +8,8 @@ open-source mix of **ByteByteGo + System Design Primer + a beautiful docs site**
 - ✅ **Data-driven content** — add a design with one command, no boilerplate
 - ✅ Rich blocks: Mermaid diagrams, syntax-highlighted code, KaTeX math,
   callouts, API tables, pros/cons, timelines, YouTube embeds, and more
-- ✅ Global fuzzy search, dark/light themes, auto table-of-contents
+- ✅ Search all topics with Ctrl/Cmd+K, switch light/dark themes, and jump between article sections using the outline or mobile dropdown.
+- ✅ Browse the library by section, filter by category, and sort by popularity, title, or reading time. Copy the catalog URL to share a filtered view.
 - ✅ **Static SPA** — all content ships with the frontend; **Docker** + **CI/CD**
 
 > ⚙️ This repo targets **Angular 21**. See [Known deviations](#known-deviations).
@@ -82,6 +83,7 @@ flowchart LR
 | [LLD catalog](docs/lld-catalog.md) | Low-level design problems backlog |
 | [Design patterns catalog](docs/design-patterns-catalog.md) | Patterns backlog |
 | [Fundamentals catalog](docs/fundamentals-catalog.md) | CAP, delivery semantics, estimation, IDs |
+| [Interview questions catalog](docs/interview-questions-catalog.md) | Technology interview guides |
 
 ## Commands (run inside `frontend/`)
 

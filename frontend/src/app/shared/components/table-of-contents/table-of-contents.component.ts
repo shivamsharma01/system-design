@@ -10,13 +10,26 @@ import { IconComponent } from '../icon/icon.component';
   template: `
     @if (toc.entries().length) {
       <nav class="toc" aria-label="Table of contents">
+        <select
+          #jump
+          aria-label="On this page"
+          (change)="onClick($event, jump.value); jump.value = ''"
+        >
+          <option value="" disabled selected>Jump to a section</option>
+          @for (entry of toc.entries(); track entry.id) {
+            <option [value]="entry.id">
+              {{ entry.title }}
+            </option>
+          }
+        </select>
         <p class="toc__title"><app-icon name="list" [size]="15" /> On this page</p>
         <ul>
           @for (entry of toc.entries(); track entry.id) {
             <li>
               <a
-                [href]="'#' + entry.id"
+                [href]="toc.sectionUrl(entry.id)"
                 [class.active]="toc.activeId() === entry.id"
+                [attr.aria-current]="toc.activeId() === entry.id ? 'location' : null"
                 (click)="onClick($event, entry.id)"
               >
                 {{ entry.title }}
@@ -36,8 +49,8 @@ export class TableOfContentsComponent {
     event.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', `#${id}`);
+      el.scrollIntoView({ block: 'start' });
+      history.replaceState(history.state, '', this.toc.sectionUrl(id));
       this.toc.setActive(id);
     }
   }

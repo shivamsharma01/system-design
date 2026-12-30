@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { MarkdownService } from '../../services/markdown.service';
 
 /**
@@ -7,6 +14,8 @@ import { MarkdownService } from '../../services/markdown.service';
  */
 @Component({
   selector: 'app-markdown',
+  // Markdown inserted via innerHTML does not receive Angular's scoped attributes.
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div class="prose" [innerHTML]="html()"></div>`,
   styleUrl: './markdown.component.scss',

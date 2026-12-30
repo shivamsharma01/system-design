@@ -1,7 +1,7 @@
-.prose {
+app-markdown .prose {
   color: var(--color-text);
   font-family: var(--prose-font, inherit);
-  font-size: var(--text-base);
+  font-size: clamp(1rem, 1.25vw, 1.0625rem);
   line-height: 1.75;
 
   :first-child {
@@ -37,6 +37,9 @@
 
   li {
     margin-bottom: var(--space-2);
+    &::marker {
+      color: var(--color-brand);
+    }
   }
 
   code {
@@ -70,6 +73,10 @@
   }
 
   table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    font-size: 0.9375rem;
     width: 100%;
     border-collapse: collapse;
     margin-bottom: var(--space-4);

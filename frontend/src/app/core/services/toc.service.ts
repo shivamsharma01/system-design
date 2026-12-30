@@ -15,6 +15,10 @@ export class TocService {
   readonly entries = signal<TocEntry[]>([]);
   readonly activeId = signal<string | null>(null);
 
+  sectionUrl(id: string): string {
+    return `${location.pathname}${location.search}#${encodeURIComponent(id)}`;
+  }
+
   setEntries(entries: TocEntry[]): void {
     this.entries.set(entries);
     this.activeId.set(entries[0]?.id ?? null);

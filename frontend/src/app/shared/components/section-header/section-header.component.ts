@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { TocService } from '../../../core/services/toc.service';
 import { IconComponent } from '../icon/icon.component';
 
 /** Heading for a content section, with a hoverable anchor link to its id. */
@@ -11,7 +12,7 @@ import { IconComponent } from '../icon/icon.component';
       <h2 class="section-header__title">
         {{ title() }}
         @if (anchor(); as id) {
-          <a class="section-header__anchor" [href]="'#' + id" aria-label="Link to section">
+          <a class="section-header__anchor" [href]="toc.sectionUrl(id)" aria-label="Link to section">
             <app-icon name="link" [size]="16" />
           </a>
         }
@@ -38,7 +39,8 @@ import { IconComponent } from '../icon/icon.component';
         color: var(--color-text-subtle);
         transition: opacity var(--transition-fast);
       }
-      .section-header__title:hover .section-header__anchor {
+      .section-header__title:hover .section-header__anchor,
+      .section-header__anchor:focus-visible {
         opacity: 1;
       }
       .section-header__subtitle {
@@ -49,6 +51,7 @@ import { IconComponent } from '../icon/icon.component';
   ],
 })
 export class SectionHeaderComponent {
+  protected readonly toc = inject(TocService);
   readonly title = input.required<string>();
   readonly subtitle = input<string>();
   readonly anchor = input<string>();

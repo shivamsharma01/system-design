@@ -10,7 +10,7 @@ export const SQL_INTERVIEW_META: DesignMeta = {
   tags: ['sql', 'database', 'window-functions', 'query-optimization', 'interview'],
   technologies: ['SQL', 'PostgreSQL', 'Relational Databases'],
   difficulty: 'intermediate',
-  readingTimeMin: 12,
+  readingTimeMin: 39,
   status: 'published',
   keywords: [
     'SQL interview questions',

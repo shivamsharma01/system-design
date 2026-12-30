@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { APP_CONFIG } from '../../config/app-config';
 import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar.component';
@@ -15,6 +15,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
 })
 export class HeaderComponent {
   protected readonly config = inject(APP_CONFIG);
+  readonly menuOpen = input(false);
 
   /** Emitted when the mobile menu button is pressed. */
   readonly toggleSidebar = output<void>();
